@@ -7,7 +7,7 @@
   <p><img src="hgis/db.jpeg" alt="" width="200" loading="lazy"></p>
   <p>Los cuatro elementos clave de la base de datos relacional son: I. Lugares (elemento nuclear). II. Organización territorial (elemento nuclear). III. Datos agregados (elementos satélite). IV. Fuentes (elemento universal).</p>
   <p>(Cf. también la <a href="tablas_database">lista de tablas</a>).</p>
-  <p>En la geodatabase (<a href="hgis_de_las_indias_gdb">hgis_de_las_indias_gdb</a>) existe además un cierto número de <a href="feature class">feature classes</a> creados independientemente de las tablas en la base de datos relacional.</p>
+  <p>En la geodatabase (<a href="hgis_de_las_indias_gdb">hgis_de_las_indias_gdb</a>) existe además un cierto número de <a href="feature_class">feature classes</a> creados independientemente de las tablas en la base de datos relacional.</p>
   <h2>I.  "Lugares" (gazetteer de lugares).</h2>
   <p><img src="hgis/pueblos_wip_0.jpeg" alt="" width="200" loading="lazy"> Consiste de diferentes tablas con información sobre lugares/poblaciones coloniales. Cada entidad individual (~13.500)  tiene un identificador único (p.e. 2000003 para Guatemala) que la enlaza con una o varias (si cambia un atributo) instancias concretas espacio-temporales (~15.500) en diferentes aspectos.</p>
   <p>Para más información, cf. la entrada <a href="gazetteer">gazetteer</a>.</p>
@@ -50,7 +50,7 @@
   <p><img src="hgis/entidades_0.jpeg" alt="" width="200" loading="lazy">Las entidades administrativas se modelan de forma análoga al gazetteer: a cada "entidad" le corresponden una o varias "instancias": P.e.: "Provincia de Paraguay" (ID= "PRRPPA00") --&gt; 1701-1783 "Gobernación de Paraguay"; 1784-1808 "Intendencia de Paraguay".</p>
   <h4>IIb. Geometría base (LCG)</h4>
   <p><img src="hgis/lcgacapulco.jpeg" alt="" width="200" loading="lazy">El núcleo espacial de la base consiste en un archivo .shp que cubre todo el continente americano, dividido en polígonos.  Cada polígono tiene un identificador único (p.e.  "Acapulco Oeste="NEMX01"; "Acapulco Este" = "NEMX02").</p>
-  <p>Para entender la metodología de la división en estos partidos, véase el artículo sobre el <a href="concepto LCG">concepto LCG</a>.</p>
+  <p>Para entender la metodología de la división en estos partidos, véase el artículo sobre el <a href="concepto_lcg">concepto LCG</a>.</p>
   <h4>IIc. Tablas de enlace para los niveles administrativos</h4>
   <p>Se enlazan las entidades con las geometrías en cada <a href="servicio-territorios">nivel administrativo reconstruido</a> (virreinato, provincia, partido, etc....) para determinados períodos.</p>
   <p>P.e. <strong>TABLA JURISDICCIONES</strong></p>
@@ -81,7 +81,7 @@
     </table>
   </div>
   <p>En otras palabras, ambos polígonos perenecieron a la entidad JUNEMXAC (Gobierno de Acapulco) durante todo el período (1701-1808).</p>
-  <p>Para más detalles y ejemplos, cf. la entrada <a href="entidades administrativas">entidades administrativas</a>.</p>
+  <p>Para más detalles y ejemplos, cf. la entrada <a href="entidades_administrativas">entidades administrativas</a>.</p>
   <h2>III. Datos agregados</h2>
   <p>Es sencillo preparar todo tipo de datos con Excel con lugares o territorios de HGIS de las Indias para que se puedan procesar con un workflow estandarizado. Existe un video-tutorial sobre cómo <a href="https://www.youtube.com/watch?v=jz5OFdvfrn4" class="external-link">preparar datos</a>. Además, tenemos una <a href="https://www.hgis-indias.net/images/files/Plantilla_Datos_agregados.xlsx" class="external-link">plantilla Excel</a> que puede ayudar o guiar el proceso.</p>
   <p>En el <a href="WebGIS">WebGIS</a>, las diferentes capas de datos agregados (como universidades, demografía de ciudades, etc.) se visualizan esencialmente en el servicio <a href="servicio-datos-agregados">Datos agregados</a>.</p>

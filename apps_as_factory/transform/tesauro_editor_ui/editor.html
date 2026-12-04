@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor del tesauro</title>
+<link rel="stylesheet" href="/ui/editor.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="side-head">
+      <strong>Tesauro</strong>
+      <button id="btn-new" type="button" title="Nuevo concepto">+ Nuevo</button>
+    </div>
+    <input id="search" type="search" placeholder="Buscar término o ID…" autocomplete="off">
+    <select id="cat-filter"><option value="">Todas las categorías</option></select>
+    <ul id="concept-list"></ul>
+    <div class="side-foot"><button id="btn-validate" type="button">Validar todo el archivo</button></div>
+  </aside>
+
+  <main id="main">
+    <div id="empty" class="empty">Elija un concepto a la izquierda o cree uno nuevo.</div>
+
+    <form id="form" hidden autocomplete="off" onsubmit="return false">
+      <div class="topbar">
+        <h1 id="title">—</h1>
+        <span id="dirty" hidden>● sin guardar</span>
+        <span class="spacer"></span>
+        <button type="button" id="btn-preview">Vista previa</button>
+        <a id="btn-site" target="_blank" rel="noopener">En el sitio ↗</a>
+        <button type="button" id="btn-raw">XML</button>
+        <button type="button" id="btn-delete" class="danger">Borrar</button>
+        <button type="button" id="btn-save" class="primary">Guardar <kbd>Ctrl+S</kbd></button>
+      </div>
+      <div id="messages"></div>
+
+      <section class="card grid">
+        <label>ID <input name="id" required pattern="[A-Za-z0-9][A-Za-z0-9_.\-]*" title="letras, cifras, _ . - (sin espacios)"></label>
+        <label>Estado
+          <select name="status"><option value="published">publicado</option><option value="draft">borrador (oculto)</option></select>
+        </label>
+        <label>Etiqueta ES <input name="label_es" required></label>
+        <label>Label EN <input name="label_en"></label>
+        <label class="wide">Otras etiquetas ES <input name="alt_es" placeholder="separadas por ;"></label>
+        <label class="wide">Other labels EN <input name="alt_en" placeholder="separated by ;"></label>
+        <div class="wide"><span class="lbl">Categorías principales
+          <button type="button" id="btn-add-cat" title="Definir una nueva categoría (código de 3 letras)">+ categoría</button></span>
+          <div id="categories" class="checks"></div></div>
+      </section>
+
+      <section class="card">
+        <div class="rel-grid">
+          <div><span class="lbl">Término(s) genérico(s) (padres)</span><div class="tags" data-rel="broader"></div></div>
+          <div><span class="lbl">Hermanos explícitos</span><div class="tags" data-rel="sibling"></div></div>
+          <div><span class="lbl">Relacionados</span><div class="tags" data-rel="related"></div></div>
+        </div>
+        <p class="derived" id="derived"></p>
+      </section>
+
+      <section class="card">
+        <div class="tabs" id="section-tabs">
+          <button type="button" data-sec="encyclopedic:es" class="active">Artículo (ES)</button>
+          <button type="button" data-sec="database:es">En la base de datos (ES)</button>
+          <button type="button" data-sec="encyclopedic:en">Article (EN)</button>
+          <button type="button" data-sec="database:en">In the database (EN)</button>
+        </div>
+        <div class="toolbar" id="toolbar">
+          <span class="grp">
+            <button type="button" data-cmd="p" title="Párrafo normal">¶</button>
+            <button type="button" data-cmd="h2" title="Título nivel 1">T1</button>
+            <button type="button" data-cmd="h3" title="Título nivel 2">T2</button>
+            <button type="button" data-cmd="h4" title="Título nivel 3">T3</button>
+          </span>
+          <span class="grp">
+            <button type="button" data-cmd="bold" title="Negrita (Ctrl+B)"><b>N</b></button>
+            <button type="button" data-cmd="italic" title="Cursiva (Ctrl+I)"><i>K</i></button>
+            <button type="button" data-cmd="underline" title="Subrayado (Ctrl+U)"><u>S</u></button>
+            <button type="button" data-cmd="mark" title="Resaltar"><mark>R</mark></button>
+            <button type="button" data-cmd="superscript" title="Superíndice">x²</button>
+            <button type="button" data-cmd="clear" title="Quitar formato del texto seleccionado">⌫ft</button>
+          </span>
+          <span class="grp">
+            <button type="button" data-cmd="ul" title="Lista con viñetas">• Lista</button>
+            <button type="button" data-cmd="ol" title="Lista numerada">1. Lista</button>
+            <button type="button" data-cmd="quote" title="Cita en bloque">❝ Cita</button>
+            <button type="button" data-cmd="box" title="Caja destacada (activar/quitar)">▢ Caja</button>
+            <button type="button" data-cmd="table" title="Insertar tabla">▦ Tabla</button>
+            <button type="button" data-cmd="image" title="Insertar imagen">🖼</button>
+          </span>
+          <span class="grp">
+            <button type="button" data-cmd="note" title="Nota al pie: se inserta después de la selección o en el cursor">¹ Nota</button>
+            <button type="button" data-cmd="link-concept" title="Enlace a otro concepto">→ Concepto</button>
+            <button type="button" data-cmd="link-territory" title="Enlace a un territorio">→ Territorio</button>
+            <button type="button" data-cmd="link-place" title="Enlace a un lugar">→ Lugar</button>
+            <button type="button" data-cmd="link-source" title="Enlace a una fuente">→ Fuente</button>
+            <button type="button" data-cmd="link-url" title="Enlace externo">→ URL</button>
+          </span>
+        </div>
+        <div id="editors"></div>
+        <div id="context" class="context"></div>
+      </section>
+
+      <section class="card">
+        <div class="biblio-head">
+          <span class="lbl">Bibliografía</span>
+          <button type="button" id="btn-add-source">+ Fuente de la tabla</button>
+          <button type="button" id="btn-add-text">+ Cita como texto</button>
+        </div>
+        <ol id="biblio"></ol>
+      </section>
+    </form>
+  </main>
+
+  <aside id="preview-pane" hidden>
+    <div class="preview-head">
+      <strong>Vista previa</strong>
+      <select id="preview-lang"><option value="es">ES</option><option value="en">EN</option></select>
+      <button type="button" id="btn-preview-refresh">↻</button>
+      <button type="button" id="btn-preview-close">✕</button>
+    </div>
+    <div id="preview-problems"></div>
+    <article id="preview"></article>
+  </aside>
+</div>
+
+<!-- picker dialog (concepts, territories, places, sources) -->
+<dialog id="picker">
+  <form method="dialog" class="picker-form" onsubmit="return false">
+    <h3 id="picker-title">Elegir</h3>
+    <input id="picker-q" type="search" placeholder="Buscar…" autocomplete="off">
+    <ul id="picker-results"></ul>
+    <div class="picker-extra" id="picker-extra"></div>
+    <div class="dlg-buttons"><button type="button" id="picker-cancel">Cancelar</button></div>
+  </form>
+</dialog>
+
+<dialog id="raw-dialog">
+  <form method="dialog" class="raw-form" onsubmit="return false">
+    <h3>XML del concepto</h3>
+    <p class="hint">Edición directa para casos especiales. Se valida al guardar; el formulario se recarga después.</p>
+    <textarea id="raw-text" spellcheck="false"></textarea>
+    <div id="raw-messages"></div>
+    <div class="dlg-buttons">
+      <button type="button" id="raw-cancel">Cancelar</button>
+      <button type="button" id="raw-save" class="primary">Guardar XML</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/ui/editor.js"></script>
+</body>
+</html>

@@ -103,7 +103,7 @@ BIO_FIELD_META = [
 # territory
 # Entidad id. Source (Fuente) is required on every box.
 LT_SCHEMA = ['gz_id', 'name_attest', 'iglesia_cat', 'category', 'categoria_esp', 'capital',
-             'foreignurl', 'claim', 'Desde', 'Hasta', 'Fuente',
+             'foreignurl', 'claim', 'change', 'Desde', 'Hasta', 'Fuente',
              'IPAddress', 'User name', 'User email', 'Comment']
 
 # kind -> editable columns shown in that box's form.
@@ -119,6 +119,10 @@ LT_KIND_FIELDS = {
     'tr_url':      ['foreignurl'],
     'tr_claim':    ['claim'],
     'tr_source':   ['Fuente', 'foreignurl'],
+    # thesaurus terms (gz_id holds the concept id)
+    'te_change':   ['change', 'Fuente'],
+    'te_claim':    ['claim'],
+    'te_source':   ['Fuente', 'foreignurl'],
 }
 # Required editable fields per box. Fuente is mandatory for data corrections and
 # for the source box; the URL and article-claim boxes are self-referential (the
@@ -129,14 +133,17 @@ LT_REQUIRED = {
     'pl_claim': ['claim'], 'pl_source': ['Fuente'],
     'tr_name': ['name_attest', 'Fuente'], 'tr_capital': ['capital', 'Fuente'],
     'tr_url': ['foreignurl'], 'tr_claim': ['claim'], 'tr_source': ['Fuente'],
+    'te_change': ['change'], 'te_claim': ['claim'], 'te_source': ['Fuente'],
 }
 LT_PLACE_KINDS = {'pl_name', 'pl_church', 'pl_category', 'pl_url', 'pl_claim', 'pl_source'}
 LT_TERR_KINDS = {'tr_name', 'tr_capital', 'tr_url', 'tr_claim', 'tr_source'}
+LT_TERM_KINDS = {'te_change', 'te_claim', 'te_source'}
 # kind -> title/desc translation-key suffix (shared where the wording matches).
 LT_LABEL = {'pl_name': 'name', 'tr_name': 'name', 'pl_church': 'church',
             'pl_category': 'category', 'tr_capital': 'capital',
             'pl_url': 'url', 'tr_url': 'url', 'pl_claim': 'claim', 'tr_claim': 'claim',
-            'pl_source': 'source', 'tr_source': 'source'}
+            'pl_source': 'source', 'tr_source': 'source',
+            'te_change': 'change', 'te_claim': 'claim', 'te_source': 'biblio'}
 
 # Column -> (es_label, en_label, es_hint, en_hint) for the form fields.
 LT_FIELD_META = {
@@ -155,6 +162,9 @@ LT_FIELD_META = {
                     'URL de otro sitio con información', 'URL of another site with information'),
     'claim':       ('Reclamar / proponer artículo', 'Claim / propose an article',
                     '¿Desea redactar un artículo enciclopédico? Descríbalo', 'Would you like to write an encyclopedic article? Describe it'),
+    'change':      ('Cambio propuesto', 'Proposed change',
+                    'Qué debería corregirse, añadirse o cambiarse en la entrada (texto, relaciones, categorías…)',
+                    'What should be corrected, added or changed in the entry (text, relations, categories…)'),
     'Desde':       ('Desde (año)', 'From (year)', 'Solo el año', 'Year only'),
     'Hasta':       ('Hasta (año)', 'To (year)', 'Solo el año', 'Year only'),
     'Fuente':      ('Fuente', 'Source',
@@ -230,7 +240,7 @@ SOURCE_TYPE_MENU = {
     'online_other': ('Fuente en línea (no académica)', 'Online source (non-academic)'),
 }
 _SOURCE_TYPE_BY_KEY = {s[0]: s for s in SOURCE_TYPES}
-LT_SOURCE_KINDS = {'pl_source', 'tr_source'}
+LT_SOURCE_KINDS = {'pl_source', 'tr_source', 'te_source'}
 
 SRC_MATRIX_FILE = 'ris_source_fields_by_type.csv'      # under data/guidebooks
 SRC_TYPES_FILE = 'ris_source_types.csv'                 # under data/guidebooks
@@ -810,9 +820,13 @@ def _src_store(recs, name, email, comment, entity_id, entity_name, scope, fname=
 def _lt_handle(entity, entity_id, entity_name, scope, kind):
     """Shared GET(form)/POST(store) logic for place and territory boxes."""
     is_source = kind in LT_SOURCE_KINDS
+    endpoint, id_key = {'place': ('enciclopedia.place_suggest', 'place_id'),
+                        'territory': ('enciclopedia.territory_suggest', 'territory_id'),
+                        'term': ('enciclopedia.tesauro_suggest', 'term_id')}[scope]
     if request.method == 'GET':
         suffix = LT_LABEL[kind]
         return render_template('lt_suggest_form.html', kind=kind, scope=scope,
+                               form_action=url_for(endpoint, **{id_key: entity_id, 'kind': kind}),
                                entity=entity, entity_id=entity_id, entity_name=entity_name,
                                field_meta=[] if is_source else _lt_field_meta(kind),
                                place_categories=PL_CATEGORIES,
@@ -822,9 +836,6 @@ def _lt_handle(entity, entity_id, entity_name, scope, kind):
                                source_types=SOURCE_TYPES, source_type_menu=SOURCE_TYPE_MENU,
                                source_fields=_src_form_fields() if is_source else [],
                                challenge=make_challenge(), turnstile_sitekey=turnstile_site_key(), msg=request.args.get('msg', ''))
-
-    endpoint = 'enciclopedia.place_suggest' if scope == 'place' else 'enciclopedia.territory_suggest'
-    id_key = 'place_id' if scope == 'place' else 'territory_id'
 
     def _done(code):   # PRG: reload the form page with a status banner
         return redirect(url_for(endpoint, **{id_key: entity_id, 'kind': kind, 'msg': code}))
@@ -873,6 +884,19 @@ def territory_suggest(territory_id, kind):
         abort(404)
     name = ent.get('Nombre') or territory_id
     return _lt_handle(ent, territory_id, name, 'territory', kind)
+
+
+@bp.route('/tesauro/<term_id>/suggest/<kind>', methods=['GET', 'POST'])
+def tesauro_suggest(term_id, kind):
+    """Suggest changes / bibliography for a thesaurus term, or offer to write its article."""
+    if kind not in LT_TERM_KINDS:
+        abort(404)
+    from .routes import _tesauro
+    thes = _tesauro()
+    concept = thes.get(term_id) if thes is not None else None
+    if concept is None or concept.status == 'draft':
+        abort(404)
+    return _lt_handle({'id': term_id}, term_id, concept.label('es'), 'term', kind)
 
 
 # ============================================================================

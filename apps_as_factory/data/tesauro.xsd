@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Schema for data/tesauro.xml - the HGIS de las Indias thesaurus.
+
+  One <concept> per term. Element names follow TEI where a TEI equivalent
+  exists (head, p, note, list/item, table/row/cell, quote, bibl, ref, hi),
+  so a TEI export later is a straightforward rename.
+
+  Children and siblings are NOT stored: they are derived from <broader>
+  (whoever names me as broader is my child; whoever shares a broader with me
+  is my sibling). <sibling> adds an explicit, non-hierarchical sibling.
+
+  Concept references (broader/sibling/related/ref@concept) must name an
+  existing concept id - enforced by the xs:keyref constraints at the bottom.
+  A link whose target does not exist (yet) is written <ref missing="old_target">;
+  it renders as plain text and the checker lists it.
+
+  Validate:  py -3.9 transform/tesauro_validate.py
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:xml="http://www.w3.org/XML/1998/namespace"
+           elementFormDefault="qualified">
+
+  <xs:import namespace="http://www.w3.org/XML/1998/namespace"
+             schemaLocation="tesauro-xml.xsd"/>
+
+  <!-- ===== simple types ===== -->
+  <xs:simpleType name="conceptId">
+    <xs:restriction base="xs:string">
+      <!-- letters, digits, _ . - ; e.g. alcaldia_mayor, nivel-provincia, s.d., OFM -->
+      <xs:pattern value="[A-Za-z0-9][A-Za-z0-9_.\-]*"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Category codes are defined in <categoryDefs> at the top of tesauro.xml
+       (geo, rel, pol, mil, eco, dbc, ...); new ones can be added there. -->
+  <xs:simpleType name="categoryCode">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[a-z]{2,8}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="lang">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="es"/>
+      <xs:enumeration value="en"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="nonEmpty">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- ===== inline content (mixed) ===== -->
+  <xs:group name="inline">
+    <xs:choice>
+      <xs:element ref="hi"/>
+      <xs:element ref="ref"/>
+      <xs:element ref="note"/>
+      <xs:element ref="q"/>
+      <xs:element ref="graphic"/>
+      <xs:element ref="lb"/>
+    </xs:choice>
+  </xs:group>
+
+  <xs:complexType name="inlineContent" mixed="true">
+    <xs:group ref="inline" minOccurs="0" maxOccurs="unbounded"/>
+  </xs:complexType>
+
+  <xs:element name="hi">
+    <xs:complexType mixed="true">
+      <xs:group ref="inline" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:attribute name="rend" use="required">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="b"/>      <!-- bold -->
+            <xs:enumeration value="i"/>      <!-- italic -->
+            <xs:enumeration value="u"/>      <!-- underline -->
+            <xs:enumeration value="mark"/>   <!-- highlight -->
+            <xs:enumeration value="sup"/>
+            <xs:enumeration value="sub"/>
+            <xs:enumeration value="code"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Link. Exactly one target attribute is expected (the validator checks that):
+       concept   = thesaurus concept id  (+ optional anchor)
+       territory = encyclopedia territory id, place = place id, source = fuente id
+       url       = external URL
+       missing   = old target that does not exist; rendered as plain text -->
+  <xs:element name="ref">
+    <xs:complexType mixed="true">
+      <xs:group ref="inline" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:attribute name="concept" type="conceptId"/>
+      <xs:attribute name="anchor" type="xs:string"/>
+      <xs:attribute name="territory" type="nonEmpty"/>
+      <xs:attribute name="place" type="nonEmpty"/>
+      <xs:attribute name="source" type="nonEmpty"/>
+      <xs:attribute name="url" type="nonEmpty"/>
+      <xs:attribute name="missing" type="nonEmpty"/>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Footnote, written where its marker goes; numbered when the page renders.
+       @source/@loc optionally cite a fuente from the source table. -->
+  <xs:element name="note">
+    <xs:complexType mixed="true">
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element ref="hi"/>
+        <xs:element ref="ref"/>
+        <xs:element ref="q"/>
+        <xs:element ref="lb"/>
+      </xs:choice>
+      <xs:attribute name="source" type="nonEmpty"/>
+      <xs:attribute name="loc" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="q" type="inlineContent"/>
+
+  <xs:element name="lb">
+    <xs:complexType/>
+  </xs:element>
+
+  <xs:element name="graphic">
+    <xs:complexType>
+      <xs:attribute name="url" type="nonEmpty" use="required"/>
+      <xs:attribute name="width" type="xs:positiveInteger"/>
+      <xs:attribute name="alt" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- ===== block content ===== -->
+  <xs:group name="block">
+    <xs:choice>
+      <xs:element name="p" type="inlineContent"/>
+      <xs:element ref="list"/>
+      <xs:element ref="table"/>
+      <xs:element ref="quote"/>
+      <xs:element ref="box"/>
+    </xs:choice>
+  </xs:group>
+
+  <xs:element name="list">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="item" maxOccurs="unbounded">
+          <xs:complexType mixed="true">
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
+              <xs:group ref="inline"/>
+              <xs:element ref="list"/>
+            </xs:choice>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="type" default="bulleted">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="bulleted"/>
+            <xs:enumeration value="ordered"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="table">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="row" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="cell" maxOccurs="unbounded">
+                <xs:complexType mixed="true">
+                  <xs:group ref="inline" minOccurs="0" maxOccurs="unbounded"/>
+                  <xs:attribute name="role">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:enumeration value="head"/>
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="cols" type="xs:positiveInteger"/>
+                  <xs:attribute name="rows" type="xs:positiveInteger"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="quote">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:group ref="block" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Highlighted box (the old wiki-box asides). -->
+  <xs:element name="box">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:group ref="block" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- A heading with its content. Nesting depth = heading level (max 3, checked by the validator). -->
+  <xs:element name="div">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="head" type="inlineContent"/>
+        <xs:group ref="block" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element ref="div" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- ===== concept ===== -->
+  <xs:complexType name="refOnly">
+    <xs:attribute name="ref" type="conceptId" use="required"/>
+  </xs:complexType>
+
+  <xs:element name="concept">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="label" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:simpleContent>
+              <xs:extension base="nonEmpty">
+                <xs:attribute ref="xml:lang" use="required"/>
+              </xs:extension>
+            </xs:simpleContent>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="altLabel" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:simpleContent>
+              <xs:extension base="nonEmpty">
+                <xs:attribute ref="xml:lang" use="required"/>
+              </xs:extension>
+            </xs:simpleContent>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="categories" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="category" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:attribute name="ref" type="categoryCode" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="relations" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="broader" type="refOnly" minOccurs="0" maxOccurs="unbounded"/>
+              <xs:element name="sibling" type="refOnly" minOccurs="0" maxOccurs="unbounded"/>
+              <xs:element name="related" type="refOnly" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <!-- encyclopedic text, then how the term is used in the database; one per language -->
+        <xs:element name="section" minOccurs="0" maxOccurs="4">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:group ref="block" minOccurs="0" maxOccurs="unbounded"/>
+              <xs:element ref="div" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+            <xs:attribute name="type" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="encyclopedic"/>
+                  <xs:enumeration value="database"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute ref="xml:lang" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="bibliography" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <!-- either @source (fuenteID / FuenteID from data/fuentes.csv) or a full citation as text -->
+              <xs:element name="bibl" maxOccurs="unbounded">
+                <xs:complexType mixed="true">
+                  <xs:choice minOccurs="0" maxOccurs="unbounded">
+                    <xs:element ref="hi"/>
+                    <xs:element ref="ref"/>
+                    <xs:element ref="q"/>
+                  </xs:choice>
+                  <xs:attribute name="source" type="nonEmpty"/>
+                  <xs:attribute name="loc" type="xs:string"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="id" type="conceptId" use="required"/>
+      <xs:attribute name="status" default="published">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="published"/>
+            <xs:enumeration value="draft"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="thesaurus">
+    <xs:complexType>
+      <xs:sequence>
+        <!-- the main categories: code + label per language -->
+        <xs:element name="categoryDefs">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="categoryDef" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="label" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:simpleContent>
+                          <xs:extension base="nonEmpty">
+                            <xs:attribute ref="xml:lang" use="required"/>
+                          </xs:extension>
+                        </xs:simpleContent>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="code" type="categoryCode" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element ref="concept" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attribute name="version" type="xs:string"/>
+    </xs:complexType>
+    <xs:key name="categoryKey">
+      <xs:selector xpath="categoryDefs/categoryDef"/>
+      <xs:field xpath="@code"/>
+    </xs:key>
+    <xs:keyref name="categoryRef" refer="categoryKey">
+      <xs:selector xpath="concept/categories/category"/>
+      <xs:field xpath="@ref"/>
+    </xs:keyref>
+    <xs:key name="conceptKey">
+      <xs:selector xpath="concept"/>
+      <xs:field xpath="@id"/>
+    </xs:key>
+    <xs:keyref name="broaderRef" refer="conceptKey">
+      <xs:selector xpath="concept/relations/broader"/>
+      <xs:field xpath="@ref"/>
+    </xs:keyref>
+    <xs:keyref name="siblingRef" refer="conceptKey">
+      <xs:selector xpath="concept/relations/sibling"/>
+      <xs:field xpath="@ref"/>
+    </xs:keyref>
+    <xs:keyref name="relatedRef" refer="conceptKey">
+      <xs:selector xpath="concept/relations/related"/>
+      <xs:field xpath="@ref"/>
+    </xs:keyref>
+    <xs:keyref name="inlineConceptRef" refer="conceptKey">
+      <xs:selector xpath=".//ref"/>
+      <xs:field xpath="@concept"/>
+    </xs:keyref>
+  </xs:element>
+</xs:schema>

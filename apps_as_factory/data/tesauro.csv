@@ -1,110 +1,122 @@
-ID;termino-es;term-en
-agregado;Agregado;Aggregate
-alcaldia_mayor;Alcaldía mayor;Alcaldia mayor
-anexo;Anexo;Annex
-arzobispado;Arzobispado;Archbishopric
-audiencia;Audiencia;Audiencia
-base_de_datos;Base de datos;Database
-cabecera;Cabecera;Head town
-cabildo;Cabildo;Cabildo
-capilla;Capilla;Chapel
-capitania_general;Capitania general;Captaincy-General
-ciudad;Ciudad;City
-comandancia_general;Comandancia general;Commandancy-General
-concepto_lcg;Concepto lcg;LCG Concept
-corregimiento;Corregimiento;Corregimiento
-cronologia;Cronologia;Chronology
-curato;Curato;Parish
-dos_republicas;Dos repúblicas;Two republics
-entidades_administrativas;Entidades administrativas;Administrative entities
-entidades_atipicas;Entidades atipicas;Atypical entities
-ermita;Ermita;Hermit
-feature_class;Feature class;Feature class
-fronteras;Fronteras;Frontiers
-fuerte;Fuerte;Fort
-gazetteer;Gazetteer;Gazetteer
-genericos;Genericos;Generics
-gentil;Gentil;Gentile
-gobernacion;Gobernacion;Gobernación
-hgis_de_las_indias_gdb;Hgis de las Indias gdb;Hgis de las Indias gdb
-intendencia;Intendencia;Intendencia
-jurisdiccion;Jurisdicción;Jurisdiction
-jurisdiccion_militar;Jurisdicción militar;Military jurisdiction
-lcg;Lcg;LCG
-localidad;Localidad;Locality
-mision;Mision;Mission
-mision_cabecera;Mision cabecera;Head mission
-mision_capital;Mision capital;Capital mission
-mision_efimera;Mision efimera;Ephemeral mission
-mision_visita;Mision visita;Visit
-misiones;Misiones;Missions
-nivel-audiencia;Nivel-audiencia;Nivel-audiencia
-nivel-extranjero;Nivel-extranjero;Nivel-extranjero
-nivel-intendencia;Nivel-intendencia;Nivel-intendencia
-nivel-jurisdiccion;Nivel-jurisdiccion;Nivel-jurisdiccion
-nivel-obispado;Nivel-obispado;Nivel-obispado
-nivel-partido;Nivel-partido;Nivel-partido
-nivel-principal;Nivel-principal;Nivel-principal
-nivel-provincia;Nivel-provincia;Nivel-provincia
-nivel-senorio;Nivel-senorio;Nivel-senorio
-nivel-virreinato;Nivel-virreinato;Nivel-virreinato
-obispado;Obispado;Bishopric
-partido;Partido;District
-poblacion;Poblacion;Settlement
-pueblo;Pueblo;Pueblo
-ramos_de_gobierno;Ramos de gobierno;Branches of government
-rural;Rural;Rural
-sagrario;Sagrario;Diocesan parish
-santuario;Santuario;Asanctuary
-s.d.;sine dato;sine dato
-senorio;Señorío;Fiefdom
-subdelegacion;Subdelegación;Subdelegacion
-tenencia;Tenencia;Tenencia
-the_geom_gdb;The geom gdb;The geom gdb
-viceparroquia;Viceparroquia;Viceparish
-villa;Villa;Town
-virreinato;Virreinato;Viceroyalty
-workflow_database;Workflow database;Database workflow
-dubleta;Dubleta;Doublette
-plaza;Plaza;Stronghold
-presidio;Presidio;Presidio
-real_de_minas;Real de minas;Real de minas
-asiento;Asiento;Asiento
-asiento_de_minas;Asiento de minas;Mining asiento
-sitio;Sitio;Sitio
-puesto;Puesto;Puesto
-mineral;Mineral;Mineral
-playa;Playa;Beach
-valle;Valle;Valley
-congregacion;Congregación;Congregacion
-fortin;Fortín;Outpost
-vigia;Vigía;Sentinel
-castillo;Castillo;Castle
-pueblo_de_indios;Pueblo de indios;Indian pueblo
-pueblo_de_libres;Pueblo de libres;Freemen pueblo
-rancheria;Ranchería;Rancheria
-demonimo;Demónimo;Demonym
-palenque;Palenque;Palenque
-parroquia;Parroquia;Urban parish
-barrio;Barrio;Barrio
-villa_imperial;Villa imperial;Villa imperial
-posta;Posta;Post station
-tambo;Tambo;Tambo
-convento;Convento;Convent
-hospital;Hospital;Hospital
-ingenio;Ingenio;Sugar mill
-molino;Molino;Mill
-obraje;Obraje;Workshop
-paraje;Paraje;Spot
-puente;Puente;Bridge
-puerto;Puerto;Port
-trapiche;Trapiche;Trapiche mill
-arruinado;Arruinado;Ruins
-hacienda;Hacienda;Hacienda
-estancia;Estancia;Estancia
-rancho;Rancho;Ranch
-pago;Pago;Pago
-hato;Hato;Cattle ranch
-parcialidad;Parcialidad;Fraction
-republica;República;Republic
-cuartel;Cuartel;Quarter
+ID;termino-es;term-en;parents;parents;related to;;;;;;
+agregado;Agregado;Aggregate;;entidades_administrativas;;;;;pol;;
+alcaldia_mayor;Alcaldía mayor;Alcaldia mayor;;entidades_administrativas;;;;geo;pol;;
+anexo;Anexo;Annex;iglesia_cat;;;;rel;;;;
+arzobispado;Arzobispado;Archbishopric;;entidades_administrativas;;;rel;geo;pol;;
+audiencia;Audiencia;Audiencia;;entidades_administrativas;;;;;pol;;
+base_de_datos;Base de datos;Database;;;;dbc;;;;;
+cabecera;Cabecera;Head town;;;republica;;;geo;pol;;
+cabildo;Cabildo;Cabildo;;;republica;;;;pol;;
+capilla;Capilla;Chapel;iglesia_cat;;;;rel;geo;;;
+capitania_general;Capitania general;Captaincy-General;;entidades_administrativas;;;;geo;;mil;
+ciudad;Ciudad;City;;tipos_de_asentamientos;;;;geo;;;
+comandancia_general;Comandancia general;Commandancy-General;;entidades_administrativas;;;;geo;pol;mil;
+concepto_lcg;Concepto lcg;LCG Concept;;;;dbc;;;;;
+corregimiento;Corregimiento;Corregimiento;;entidades_administrativas;;;;geo;pol;;
+cronologia;Cronologia;Chronology;;;;dbc;;;;;
+curato;Curato;Parish;iglesia_cat;;;;rel;;;;
+dos_republicas;Dos repúblicas;Two republics;;;;;;;pol;;
+entidades_administrativas;Entidades administrativas;Administrative entities;;;;dbc;;geo;pol;;
+entidades_atipicas;Entidades atipicas;Atypical entities;;entidades_administrativas;;dbc;;geo;pol;;
+ermita;Ermita;Hermit;localidad/iglesia_cat ;;;;rel;;;;
+feature_class;Feature class;Feature class;;;;dbc;;;;;
+fronteras;Fronteras;Frontiers;;;;;;geo;;mil;
+fuerte;Fuerte;Fort;localidad/poblacion;tipos_de_asentamientos;;;;;;mil;
+gazetteer;Gazetteer;Gazetteer;;;;dbc;;;;;
+genericos;Genericos;Generics;;;;dbc;;;;;
+gentil;Gentil;Gentile;iglesia_cat;;;;rel;;;;
+gobernacion;Gobernacion;Gobernación;;entidades_administrativas;;;;geo;pol;;
+hgis_de_las_indias_gdb;Hgis de las Indias gdb;Hgis de las Indias gdb;;;;dbc;;;;;
+intendencia;Intendencia;Intendencia;;entidades_administrativas;;;;geo;pol;;eco
+jurisdiccion;Jurisdicción;Jurisdiction;;entidades_administrativas;;;;geo;pol;;
+jurisdiccion_militar;Jurisdicción militar;Military jurisdiction;;entidades_administrativas;;;;geo;pol;mil;
+lcg;Lcg;LCG;;;;dbc;;;;;
+localidad;Localidad;Locality;;tipos_de_asentamientos;;;;geo;;;
+mision;Mision;Mission;iglesia_cat;;;;rel;;;;
+mision_cabecera;Mision cabecera;Head mission;iglesia_cat;;;;rel;;;;
+mision_capital;Mision capital;Capital mission;iglesia_cat;;;;rel;;;;
+mision_efimera;Mision efimera;Ephemeral mission;iglesia_cat;;;;rel;;;;
+mision_visita;Mision visita;Visit;iglesia_cat;;;;rel;;;;
+misiones;Misiones;Missions;;entidades_administrativas;;;rel;geo;pol;;
+nivel-audiencia;Nivel-audiencia;Nivel-audiencia;;;;dbc;;;;;
+nivel-extranjero;Nivel-extranjero;Nivel-extranjero;;;;dbc;;;;;
+nivel-intendencia;Nivel-intendencia;Nivel-intendencia;;;;dbc;;;;;
+nivel-jurisdiccion;Nivel-jurisdiccion;Nivel-jurisdiccion;;;;dbc;;;;;
+nivel-obispado;Nivel-obispado;Nivel-obispado;;;;dbc;;;;;
+nivel-partido;Nivel-partido;Nivel-partido;;;;dbc;;;;;
+nivel-principal;Nivel-principal;Nivel-principal;;;;dbc;;;;;
+nivel-provincia;Nivel-provincia;Nivel-provincia;;;;dbc;;;;;
+nivel-senorio;Nivel-senorio;Nivel-senorio;;;;dbc;;;;;
+nivel-virreinato;Nivel-virreinato;Nivel-virreinato;;;;dbc;;;;;
+obispado;Obispado;Bishopric;;entidades_administrativas;;;rel;geo;pol;;
+partido;Partido;District;;entidades_administrativas;;;;geo;pol;;
+poblacion;Poblacion;Settlement;;tipos_de_asentamientos;;;;geo;;;
+pueblo;Pueblo;Pueblo;;tipos_de_asentamientos;;;;geo;;;
+ramos_de_gobierno;Ramos de gobierno;Branches of government;;;;;;;pol;;
+rural;Rural;Rural;;tipos_de_asentamientos;;;;geo;;;
+sagrario;Sagrario;Diocesan parish;iglesia_cat;entidades_religiosas;;;rel;;;;
+santuario;Santuario;Sanctuary;localidad/iglesia_cat ;entidades_religiosas;;;rel;;;;
+s.d.;sine dato;sine dato;;;;dbc;;;;;
+senorio;Señorío;Fiefdom;;entidades_administrativas;;;;geo;pol;;
+subdelegacion;Subdelegación;Subdelegacion;;entidades_administrativas;;;;geo;pol;;eco
+tenencia;Tenencia;Tenencia;;entidades_administrativas;;;;geo;pol;;
+the_geom_gdb;The geom gdb;The geom gdb;;;;dbc;;;;;
+viceparroquia;Viceparroquia;Viceparish;iglesia_cat;entidades_religiosas;;;rel;;;;
+villa;Villa;Town;;tipos_de_asentamientos;;;;geo;;;
+virreinato;Virreinato;Viceroyalty;;entidades_administrativas;;;;geo;pol;;
+workflow_database;Workflow database;Database workflow;;;;dbc;;;;;
+dubleta;Dubleta;Doublette;;;;dbc;;;;;
+plaza;Plaza;Stronghold;poblacion/villa/ciudad;;;;;geo;;mil;
+presidio;Presidio;Presidio;poblacion/villa/ciudad;;;;;geo;;mil;
+real_de_minas;Real de minas;Real de minas;poblacion/villa/ciudad;;;;;geo;;;eco
+asiento;Asiento;Asiento;poblacion;;;;;geo;;;eco
+asiento_de_minas;Asiento de minas;Mining asiento;poblacion/villa/ciudad;;;;;geo;;;eco
+sitio;Sitio;Sitio;localidad/poblacion;;paraje;;;geo;;;
+puesto;Puesto;Puesto;poblacion;;;;;geo;;;
+mineral;Mineral;Mineral;localidad/poblacion;;;;;geo;;;eco
+playa;Playa;Beach;poblacion;;;;;geo;;;
+valle;Valle;Valley;poblacion;;;;;geo;;;
+congregacion;Congregación;Congregacion;poblacion;;;;;geo;;;
+fortin;Fortín;Outpost;fuerte;;;;;geo;;mil;
+vigia;Vigía;Sentinel;fuerte;;;;;geo;;mil;
+castillo;Castillo;Castle;fuerte;;;;;geo;;mil;
+pueblo_de_indios;Pueblo de indios;Indian pueblo;pueblo;;;;;geo;;;
+pueblo_de_libres;Pueblo de libres;Freemen pueblo;pueblo;;;;;geo;;;
+rancheria;Ranchería;Rancheria;poblacion/pueblo;;pueblo_de_indios;;;geo;;;
+demonimo;Demónimo;Demonym;pueblo;;pueblo_de_indios;;;geo;;;
+palenque;Palenque;Palenque;poblacion/pueblo;;pueblo_de_libres;;;geo;;;
+parroquia;Parroquia;Urban parish;parcialidad;;barrio;;;geo;;;
+barrio;Barrio;Barrio;parcialidad;;;;;geo;;;
+villa_imperial;Villa imperial;Villa imperial;villa;;;;;geo;;;
+posta;Posta;Post station;localidad/poblacion/institucion;;;;;geo;;;
+tambo;Tambo;Tambo;localidad/poblacion/institucion;;;;;geo;;;
+convento;Convento;Convent;localidad/institucion;;;;rel;geo;;;
+hospital;Hospital;Hospital;localidad/institucion;;;;rel;geo;;;
+ingenio;Ingenio;Sugar mill;localidad;;molino;;;geo;;;eco
+molino;Molino;Mill;localidad;;;;;geo;;;eco
+obraje;Obraje;Workshop;localidad;;;;;geo;;;eco
+paraje;Paraje;Spot;localidad;;;;;geo;;;
+puente;Puente;Bridge;localidad;;;;;geo;;;eco
+puerto;Puerto;Port;localidad;;;;;geo;;;eco
+trapiche;Trapiche;Trapiche mill;localidad;;;;;geo;;;eco
+arruinado;Arruinado;Ruins;localidad;;;;;geo;;;
+hacienda;Hacienda;Hacienda;localidad;;;;;geo;;;eco
+estancia;Estancia;Estancia;localidad;;;;;geo;;;eco
+rancho;Rancho;Ranch;localidad;;;;;geo;;;eco
+pago;Pago;Pago;localidad;;partido;;;geo;;;
+hato;Hato;Cattle ranch;localidad;;;;;geo;;;eco
+parcialidad;Parcialidad;Fraction;;tipos_de_asentamientos;;;;geo;;;
+republica;República;Republic;;;;soc;;;;;
+cuartel;Cuartel;Quarter;parcialidad;;;;;;;;
+institucion;Institución;Institution;;;;dbc;;;;;
+tipos_de_asentamientos;Tipos de asentamientos;Settlement types;;;;dbc;;geo;;;
+orden_religiosa;Orden religiosa;Religious Order;;;;dbc;rel;;;;
+SJ;Jesuitas;Jesuits;orden_religiosa;;;;rel;;;;
+Secular;Clero secular;Secular clergy;orden_religiosa;;;;rel;;;;
+OP;Domínicos;Dominicans;orden_religiosa;;;;rel;;;;
+OSA;Agustinos;Augustinians;orden_religiosa;;;;rel;;;;
+OdeMerc;Mercedarios;Mercedarians;orden_religiosa;;;;rel;;;;
+OFM;Franciscanos;Franciscans;orden_religiosa;;;;rel;;;;
+OFMCap;Capuchinos;Capucins;orden_religiosa;;OFM;;rel;;;;
+iglesia_cat;Organización parroquial;Parish Organization;;;;dbc;rel;;;;
+OFMRec;Franciscanos recoletos;Franciscan Recollects;orden_religiosa;;OFM;;rel;;;;

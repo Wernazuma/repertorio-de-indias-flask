@@ -1,63 +1,114 @@
 {% extends "enc_base.html" %}
+{# Thesaurus concept page, rendered from data/tesauro.xml (enciclopedia/tesauro_xml.py).
+   `page` is the dict built by tesauro_xml.render_page(); its *html values are safe Markup. #}
 
-{%- set src = lemma or row -%}
-{%- set display = (src['term-en'] if src and lang == 'en' and src['term-en'] else (src['termino-es'] if src else term_display)) -%}
-{% macro tlink(rel) -%}
-  <a href="/apps/enciclopedia/tesauro/{{ rel['termino-es'] | replace(' ', '_') }}">{{ rel['term-en'] if lang == 'en' and rel['term-en'] else rel['termino-es'] }}</a>
+{% macro links(items) -%}
+  {% for it in items %}<a href="{{ it.url }}">{{ it.label }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
 {%- endmacro %}
 
-{% block title %}{{ display }}{% endblock %}
-{% block header_h1 %}{{ display }}{% endblock %}
+{% block title %}{{ term_display }}{% endblock %}
+{% block header_h1 %}{{ term_display }}{% endblock %}
 
 {% block enc_head %}
-<script>
-  function includeHTML() {
-    var z = document.getElementsByTagName("*");
-    for (var i = 0; i < z.length; i++) {
-      var elmnt = z[i];
-      var file = elmnt.getAttribute("w3-include-html");
-      if (file) {
-        var xhttp = new XMLHttpRequest();
-        xhttp.onreadystatechange = function () {
-          if (this.readyState == 4) {
-            if (this.status == 200) { elmnt.innerHTML = this.responseText; }
-            if (this.status == 404) { elmnt.innerHTML = "Page not found."; }
-            elmnt.removeAttribute("w3-include-html");
-            includeHTML();
-          }
-        };
-        xhttp.open("GET", file, true);
-        xhttp.send();
-        return;
-      }
-    }
-  }
-  document.addEventListener("DOMContentLoaded", includeHTML);
-</script>
+<style>
+  .tesauro-meta { font-size: var(--step--1); margin: 0 0 var(--sp-3); }
+  .tesauro-meta dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem .75rem; margin: 0; }
+  .tesauro-meta dt { color: var(--muted, #777); }
+  .tesauro-meta dd { margin: 0; }
+  .tesauro-id { font-size: var(--step--1); color: var(--muted, #777); margin: -.5rem 0 var(--sp-3); }
+  .tesauro-cat { display: inline-block; padding: .05rem .5rem; margin: 0 .25rem .2rem 0; border-radius: 999px;
+                 border: 1px solid var(--border, rgba(0,0,0,.15)); font-size: var(--step--1); }
+  .tesauro-text aside.tesauro-box { background: var(--surface-2, rgba(0,0,0,.035));
+      border-left: 3px solid var(--accent, #999); border-radius: 6px; padding: .25rem 1rem; margin: 0 0 var(--sp-3); }
+  .tesauro-text blockquote { margin: 0 0 var(--sp-3) 1rem; padding-left: 1rem;
+      border-left: 2px solid var(--border, rgba(0,0,0,.15)); font-style: italic; }
+  .tesauro-text .table-wrapper { overflow-x: auto; margin: 0 0 var(--sp-3); }
+  .tesauro-text table { border-collapse: collapse; font-size: var(--step--1); }
+  .tesauro-text th, .tesauro-text td { border: 1px solid var(--border, rgba(0,0,0,.15)); padding: .2rem .5rem; text-align: left; }
+  .tesauro-text img { max-width: 100%; height: auto; }
+  .tesauro-text .ref-missing { text-decoration: underline dotted; text-decoration-color: var(--muted, #aaa); }
+  .tesauro-section-db { margin-top: var(--sp-4); padding-top: var(--sp-2); border-top: 1px solid var(--border, rgba(0,0,0,.12)); }
+  .tesauro-notes, .tesauro-biblio { font-size: var(--step--1); }
+  .tesauro-notes ol { padding-left: 1.5rem; }
+  .tesauro-biblio ul { padding-left: 1.2rem; }
+  .tesauro-biblio li { margin-bottom: .3rem; }
+  .tesauro-suggest { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 var(--sp-3); }
+  .tesauro-suggest .suggest-btn { margin-top: 0; }
+  .lang-hint { font-size: var(--step--1); color: var(--muted, #777); background: var(--surface-2, rgba(0,0,0,.03));
+      border-left: 3px solid var(--accent, #999); padding: .5rem .75rem; border-radius: 6px; margin: 0 0 var(--sp-3); }
+</style>
 {% endblock %}
 
 {% block enc_content %}
-<div class="tesauro-nav" style="font-size: small;">
-  <p>
-    {% if parent %}{{ tlink(parent) }} &rsaquo; {% endif %}
-    <strong>{{ display }}</strong>
-    {% if children %} &rsaquo;
-      {% for ch in children %}{{ tlink(ch) }}{% if not loop.last %}, {% endif %}{% endfor %}
+{% if page is none %}
+  <h1>{{ term_display }}</h1>
+  <p>{{ t('tesauro_no_entry') }}</p>
+  <p><a href="{{ url_for('enciclopedia.tesauro_index') }}">{{ t('enc_card_thesaurus') }}</a></p>
+{% else %}
+  <h1>{{ page.label }}</h1>
+  <p class="tesauro-id">ID:{{ page.id }}{% if page.alt_labels %} · {{ page.alt_labels | join(' · ') }}{% endif %}</p>
+
+  <div class="tesauro-meta">
+    <dl>
+      {% if page.categories %}
+      <dt>{{ t('tesauro_categories') }}</dt>
+      <dd>{% for c in page.categories %}<span class="tesauro-cat">{{ c.label }}</span>{% endfor %}</dd>
+      {% endif %}
+      {% if page.broader %}<dt>{{ t('tesauro_broader') }}</dt><dd>{{ links(page.broader) }}</dd>{% endif %}
+      {% if page.children %}<dt>{{ t('tesauro_narrower') }}</dt><dd>{{ links(page.children) }}</dd>{% endif %}
+      {% if page.siblings %}<dt>{{ t('tesauro_siblings') }}</dt><dd>{{ links(page.siblings) }}</dd>{% endif %}
+      {% if page.related %}<dt>{{ t('related_terms') }}</dt><dd>{{ links(page.related) }}</dd>{% endif %}
+    </dl>
+  </div>
+
+  <p class="tesauro-suggest">
+    <a class="suggest-btn" target="_blank" rel="noopener"
+       href="{{ url_for('enciclopedia.tesauro_suggest', term_id=page.id, kind='te_change') }}">{{ t('sug_btn_change') }}</a>
+    <a class="suggest-btn" target="_blank" rel="noopener"
+       href="{{ url_for('enciclopedia.tesauro_suggest', term_id=page.id, kind='te_source') }}">{{ t('sug_btn_biblio') }}</a>
+    {% if not page.sections %}
+    <a class="suggest-btn" target="_blank" rel="noopener"
+       href="{{ url_for('enciclopedia.tesauro_suggest', term_id=page.id, kind='te_claim') }}">{{ t('sug_btn_claim') }}</a>
     {% endif %}
   </p>
-  <p>{{ t('related_terms') }}:
-    {% for rel in related %}{{ tlink(rel) }}{% if not loop.last %}, {% endif %}{% endfor %}
-  </p>
-</div>
 
-{% if article_exists %}
-  <hr/>
-  {% if lang == 'en' %}
-  <p class="lang-hint" style="font-size: var(--step--1); color: var(--muted, #777);
-     background: var(--surface-2, rgba(0,0,0,.03)); border-left: 3px solid var(--accent, #999);
-     padding: .5rem .75rem; border-radius: 6px; margin: 0 0 var(--sp-3);">{{ t('spanish_only_hint') }}</p>
+  {% if page.sections %}
+    {% if lang == 'en' and page.spanish_fallback %}
+      <p class="lang-hint">{{ t('spanish_only_hint') }}</p>
+    {% endif %}
+    <div class="tesauro-text">
+      {% for s in page.sections %}
+        <div class="tesauro-section tesauro-section-{{ 'db' if s.type == 'database' else 'enc' }}">
+          {% if s.title %}<h2 id="section-{{ s.type }}">{{ s.title }}</h2>{% endif %}
+          {{ s.html }}
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="tesauro-id">{{ t('tesauro_stub') }}</p>
   {% endif %}
-  <div w3-include-html="{{ url_for('enciclopedia.tesauro_article', filename=term_slug ~ '.html') }}"></div>
+
+  {% if page.footnotes %}
+  <section class="tesauro-notes" aria-label="{{ t('tesauro_notes') }}">
+    <h2>{{ t('tesauro_notes') }}</h2>
+    <ol>
+      {% for n in page.footnotes %}
+      <li id="fn-{{ loop.index }}">{{ n }} <a href="#fnref-{{ loop.index }}" aria-label="↩">↩</a></li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  {% if page.bibliography %}
+  <section class="tesauro-biblio">
+    <h2>{{ t('tesauro_bibliography') }}</h2>
+    <ul>
+      {% for b in page.bibliography %}
+      <li>{{ b.html }}{% if b.url %} <a href="{{ b.url }}" title="{{ t('tesauro_source_link') }}">↗</a>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
 {% endif %}
 {% endblock %}
 

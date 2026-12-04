@@ -122,7 +122,7 @@
       {% for inf in infotable_data %}
         <a href="/apps/enciclopedia/tesauro/{{ inf.tipo | replace(' ', '_') }}">{{ inf.tipo }}</a>
         de {{ inf.Label }}, {{ timespan(inf.START, inf.END) }}
-        <a href="javascript:void(0)" onclick='showRawRow(event, {{ inf|tojson }}, {{ t("instances")|tojson }})' style="font-size: small;">{{ t('more') }}</a><br/>
+        <a href="javascript:void(0)" onclick='showRawRow(event, {{ more_popup('instance', inf, inf.Label, inf.Entidad)|tojson }}, {{ t("instances")|tojson }})' style="font-size: small;">{{ t('more') }}</a><br/>
       {% endfor %}
     </div>
 
@@ -132,7 +132,7 @@
       {% for cp in capital_terr_data %}
         <a href="../place/{{ cp.gz_id }}">{{ cp.Cabecera }}</a>,
         {{ timespan(cp.start, cp.end_) }}
-        <a href="javascript:void(0)" onclick='showRawRow(event, {{ cp|tojson }}, {{ t("capitals")|tojson }})' style="font-size: small;">{{ t('more') }}</a><br/>
+        <a href="javascript:void(0)" onclick='showRawRow(event, {{ more_popup('capital', cp, cp.Label, cp.Entidad_ID, 'territory', [('place', cp.Cabecera ~ ' (' ~ cp.gz_id ~ ')', url_for('enciclopedia.place_detail', place_id=cp.gz_id))])|tojson }}, {{ t("capitals")|tojson }})' style="font-size: small;">{{ t('more') }}</a><br/>
       {% endfor %}
     </div>
 

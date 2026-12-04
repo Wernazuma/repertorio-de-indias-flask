@@ -272,5 +272,23 @@
   "nf_title": "Not found",
   "nf_heading": "Page not found",
   "nf_body": "The record you are looking for does not exist or may have been moved.",
-  "nf_back": "Back to the encyclopedia"
+  "nf_back": "Back to the encyclopedia",
+
+  "tesauro_categories": "Categories",
+  "tesauro_broader": "Broader term",
+  "tesauro_narrower": "Narrower terms",
+  "tesauro_siblings": "Sibling terms",
+  "tesauro_notes": "Notes",
+  "tesauro_bibliography": "Bibliography",
+  "tesauro_source_link": "Source record",
+  "tesauro_stub": "This term has no article yet.",
+  "tesauro_no_entry": "This term is not (yet) in the thesaurus.",
+  "tesauro_all_categories": "All",
+  "sug_btn_change": "✎ Suggest changes",
+  "sug_btn_biblio": "+ Suggest bibliography",
+  "sug_title_change": "Suggest changes",
+  "sug_title_biblio": "Suggest bibliography",
+  "sug_desc_change": "Tell us what should be corrected, added or changed in the thesaurus entry “{name}”. If you can, cite the source backing the change.",
+  "sug_desc_biblio": "Suggest a work or source for the bibliography of “{name}”. First choose the type of resource; the form will then ask for the matching bibliographic details.",
+  "src_related_term": "Related thesaurus term"
 }

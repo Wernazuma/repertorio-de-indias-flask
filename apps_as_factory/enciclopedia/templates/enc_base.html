@@ -31,6 +31,17 @@
                  'onclick="var p=document.getElementById(\'rawrow-pop\'); if(p)p.parentNode.removeChild(p);">&times;</button>';
       if (title) html += '<div class="rawrow-title">' + rawrowEscape(title) + '</div>';
       html += '<table class="rawrow-table">';
+      if (obj && Object.prototype.toString.call(obj.rows) === '[object Array]') {
+        // Structured popup (popups.py): rows of {k, parts:[{t, href?}]}.
+        obj.rows.forEach(function (r) {
+          var cell = (r.parts || []).map(function (p) {
+            var txt = rawrowEscape(p.t == null ? '' : p.t);
+            return p.href ? '<a href="' + rawrowEscape(p.href) + '">' + txt + '</a>' : txt;
+          }).join('');
+          html += '<tr><th>' + rawrowEscape(r.k) + '</th><td>' + cell + '</td></tr>';
+        });
+        obj = {};
+      }
       for (var k in obj) {
         if (!Object.prototype.hasOwnProperty.call(obj, k)) continue;
         var v = obj[k];

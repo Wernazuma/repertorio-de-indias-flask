@@ -272,5 +272,23 @@
   "nf_title": "No encontrado",
   "nf_heading": "Página no encontrada",
   "nf_body": "El registro que busca no existe o puede haber sido trasladado.",
-  "nf_back": "Volver a la enciclopedia"
+  "nf_back": "Volver a la enciclopedia",
+
+  "tesauro_categories": "Categorías",
+  "tesauro_broader": "Término genérico",
+  "tesauro_narrower": "Términos específicos",
+  "tesauro_siblings": "Términos hermanos",
+  "tesauro_notes": "Notas",
+  "tesauro_bibliography": "Bibliografía",
+  "tesauro_source_link": "Ficha de la fuente",
+  "tesauro_stub": "Este término aún no tiene artículo.",
+  "tesauro_no_entry": "Este término no está (todavía) en el tesauro.",
+  "tesauro_all_categories": "Todas",
+  "sug_btn_change": "✎ Sugerir cambios",
+  "sug_btn_biblio": "+ Sugerir bibliografía",
+  "sug_title_change": "Sugerir cambios",
+  "sug_title_biblio": "Sugerir bibliografía",
+  "sug_desc_change": "Indíquenos qué debería corregirse, añadirse o cambiarse en la entrada «{name}» del tesauro. Si puede, cite la fuente que respalda el cambio.",
+  "sug_desc_biblio": "Sugiera una obra o fuente para la bibliografía de «{name}». Elija primero el tipo de recurso; el formulario le pedirá después los datos bibliográficos correspondientes.",
+  "src_related_term": "Término del tesauro relacionado"
 }

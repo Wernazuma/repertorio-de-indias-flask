@@ -4,3 +4,4 @@ numpy
 python-dateutil
 fuzzywuzzy
 python-Levenshtein
+lxml

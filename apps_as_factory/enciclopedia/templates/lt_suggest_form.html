@@ -45,7 +45,7 @@
   {% elif msg == 'senderror' %}<p class="sf-banner" style="border-left:3px solid #c0563a; background:var(--surface-2,rgba(0,0,0,.03));">{{ t('suggest_senderror') }}</p>{% endif %}
 
   <p class="hint" style="color:var(--muted,#777);">{{ t(desc_key, name=entity_name) }}</p>
-  {% if source_classes %}
+  {% if source_classes and scope in ('place', 'territory') %}
     <p class="sf-bulknote">{{ t('src_bulk_intro') }}
       <a href="{{ url_for('enciclopedia.' ~ scope ~ '_sources_bulk', entity_id=entity_id) }}">{{ t('src_bulk_link') }}</a></p>
   {% endif %}
@@ -68,7 +68,7 @@
   {% endmacro %}
 
   <form class="sf-form" method="post"
-        action="{% if scope == 'place' %}{{ url_for('enciclopedia.place_suggest', place_id=entity_id, kind=kind) }}{% else %}{{ url_for('enciclopedia.territory_suggest', territory_id=entity_id, kind=kind) }}{% endif %}">
+        action="{{ form_action }}">
     {{ contact() }}
 
     {% if source_classes %}

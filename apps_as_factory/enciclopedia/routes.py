@@ -628,24 +628,16 @@ def _random_previews():
             'subtitle': _last_office(o.get('OficialID')),
             'url': f"/apps/enciclopedia/people/persIndias{o.get('OficialID')}",
         })
-    tdir = os.path.join(current_app.root_path, 'data', 'tesauro')
-    if os.path.isdir(tdir):
-        files = [f for f in os.listdir(tdir) if f.lower().endswith('.html')]
-        if files:
-            slug = random.choice(files)[:-5]
-            lemma = lemma_by_id.get(slug)
-            if lemma:
-                en = (lemma.get('term-en') or '').strip()
-                es = (lemma.get('termino-es') or '').strip()
-                title = (en if resolve_locale() == 'en' and en else es) or slug.replace('_', ' ')
-            else:
-                title = slug.replace('_', ' ')
-            items.append({
-                'kind_key': 'enc_card_thesaurus',
-                'title': title,
-                'subtitle': '',
-                'url': f"/apps/enciclopedia/tesauro/{slug}",
-            })
+    thes = _tesauro()
+    with_text = [c for c in thes.published() if c.has_text()] if thes is not None else []
+    if with_text:
+        c = random.choice(with_text)
+        items.append({
+            'kind_key': 'enc_card_thesaurus',
+            'title': c.label(resolve_locale()),
+            'subtitle': '',
+            'url': f"/apps/enciclopedia/tesauro/{c.id}",
+        })
     return items
 
 
@@ -1364,23 +1356,6 @@ def institucion_detail(InstID):
                            article_exists=article_exists)
 
 
-# Controlled-vocabulary term relations (parent / child / related). The CSV is
-# coming; load it gracefully so the term pages work (with empty relations) until
-# it exists. Fields: ID, termino-es, term-en, parent, related.
-try:
-    tesauro_relaciones_csv = read_csv('data/tesauro_relaciones.csv')
-except (FileNotFoundError, OSError):
-    tesauro_relaciones_csv = []
-tesauro_by_id = {t.get('ID', '').strip(): t for t in tesauro_relaciones_csv if t.get('ID')}
-
-# Index of lemmata, built from the data/tesauro/*.html filenames (tesauro.csv:
-# ID, termino-es, term-en). Drives the thesaurus index and the display names.
-try:
-    tesauro_lemmata_csv = read_csv('data/tesauro.csv')
-except (FileNotFoundError, OSError):
-    tesauro_lemmata_csv = []
-lemma_by_id = {t.get('ID', '').strip(): t for t in tesauro_lemmata_csv if t.get('ID')}
-
 # Indigenous peoples (pueblos indígenas): a thesaurus-like domain. Each row keys an
 # optional HTML snippet in data/pueblos_indigenas/<peopleID>.html.
 try:
@@ -1390,51 +1365,71 @@ except (FileNotFoundError, OSError):
 pueblos_by_id = {p.get('peopleID', '').strip(): p for p in pueblos_csv if p.get('peopleID')}
 
 
-def _tesauro_lookup(slug):
-    """Match a URL slug (spaces written as _) against ID / termino-es / term-en."""
-    key = slug.replace('_', ' ').strip().lower()
-    for t in tesauro_relaciones_csv:
-        if (t.get('ID', '').strip() == slug
-                or t.get('termino-es', '').strip().lower() == key
-                or t.get('term-en', '').strip().lower() == key):
-            return t
-    return None
+# Thesaurus (tesauro): one structured XML database, data/tesauro.xml, validated
+# by data/tesauro.xsd. Loaded through enciclopedia/tesauro_xml.py, which caches
+# the parse and reloads it when the file changes (edits made with the local
+# editor show up without a restart). Children and siblings are derived from
+# the <broader> relations.
+from . import tesauro_xml as _tx
+
+
+def _tesauro():
+    """The parsed thesaurus, or None if data/tesauro.xml is missing."""
+    path, _xsd = _tx.data_paths(current_app.root_path)
+    try:
+        return _tx.load(path)
+    except (OSError, IOError):
+        return None
+
+
+def _source_short(row):
+    """'Surname year' for footnote citations of a source row."""
+    author = (row.get('author') or row.get('editor') or '').split(';')[0].strip()
+    surname = author.split(',')[0].strip() if author else (row.get('short_title') or row.get('title') or '')[:40]
+    year = (row.get('year') or '').strip()
+    return ' '.join(x for x in (surname, year) if x)
+
+
+def _resolve_source_for_tesauro(lang):
+    from .citation import format_citation
+
+    def resolve(sid):
+        row, _dup = _find_source(sid)
+        if row is None:
+            return None
+        return {'html': format_citation(row, lang), 'short': _source_short(row)}
+    return resolve
 
 
 @bp.route('/tesauro')
 def tesauro_index():
-    lemmata = sorted(tesauro_lemmata_csv, key=lambda t: t.get('termino-es', '').lower())
-    return render_template('tesauro_index.html', lemmata=lemmata)
+    lang = resolve_locale()
+    thes = _tesauro()
+    concepts = []
+    if thes is not None:
+        for c in thes.published():
+            concepts.append({'id': c.id, 'label': c.label(lang), 'has_text': c.has_text(),
+                             'categories': c.categories})
+    concepts.sort(key=lambda c: _tx._fold(c['label']))
+    used = {k for c in concepts for k in c['categories']}
+    categories = [{'code': k, 'label': v[0 if lang == 'es' else 1]}
+                  for k, v in thes.categories.items() if k in used] if thes is not None else []
+    return render_template('tesauro_index.html', concepts=concepts, categories=categories)
 
 
 @bp.route('/tesauro/<term>')
 def tesauro_detail(term):
-    row = _tesauro_lookup(term)
-    lemma = lemma_by_id.get(term) or lemma_by_id.get(term.lower())
-    parent = tesauro_by_id.get((row.get('parent') or '').strip()) if row else None
-    children = [t for t in tesauro_relaciones_csv
-                if row and (t.get('parent') or '').strip() == (row.get('ID') or '').strip()]
-    related = []
-    if row and row.get('related'):
-        for rid in re.split(r'[;,@]', row['related']):
-            rid = rid.strip()
-            if rid and rid in tesauro_by_id and rid != (row.get('ID') or '').strip():
-                related.append(tesauro_by_id[rid])
-
-    # Term article HTML lives in data/tesauro/<slug>.html (files are lowercase).
-    slug = term
-    tdir = os.path.join(current_app.root_path, 'data', 'tesauro')
-    article_exists = os.path.isfile(os.path.join(tdir, f'{slug}.html'))
-    if not article_exists and os.path.isfile(os.path.join(tdir, f'{slug.lower()}.html')):
-        slug = slug.lower()
-        article_exists = True
-
-    return render_template('tesauro_detail.html', term=term, term_slug=slug,
-                           term_display=term.replace('_', ' '), row=row, lemma=lemma,
-                           parent=parent, children=children, related=related,
-                           article_exists=article_exists)
+    lang = resolve_locale()
+    thes = _tesauro()
+    concept = thes.lookup(term) if thes is not None else None
+    if concept is None or concept.status == 'draft':
+        return render_template('tesauro_detail.html', page=None,
+                               term_display=term.replace('_', ' ')), 404
+    page = _tx.render_page(thes, concept.id, lang, _resolve_source_for_tesauro(lang))
+    return render_template('tesauro_detail.html', page=page, term_display=page['label'])
 
 
+# Images referenced by <graphic url="..."> in the thesaurus (relative to data/tesauro/).
 @bp.route('/data/tesauro/<path:filename>')
 def tesauro_article(filename):
     directory = os.path.join(current_app.root_path, 'data', 'tesauro')
@@ -1793,3 +1788,12 @@ def historia_institucion(filename):
         abort(404)
 
 
+
+
+# "More" popups on place / territory pages (see popups.py).
+from .popups import more_popup as _more_popup
+
+
+@bp.app_context_processor
+def _inject_more_popup():
+    return {'more_popup': _more_popup}

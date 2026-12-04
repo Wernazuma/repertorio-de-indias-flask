@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "arca-dev",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd /d D:\\Documents\\GitHub\\repertorio-de-indias-flask\\apps_as_factory && set ARCA_DEBUG=1 && py -3.9 app.py"],
+      "port": 5000
+    }
+  ]
+}

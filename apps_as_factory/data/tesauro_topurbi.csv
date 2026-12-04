@@ -1,0 +1,131 @@
+ID;termino-es;match;topurbi_id;topurbi_label;topurbi_jerarquia;topurbi_url;getty_aat;nota;revisar
+agregado;Agregado;none;;;;;;;
+alcaldia_mayor;Alcaldía mayor;exactMatch;Alcaldía_mayor;Alcaldía mayor;Alcaldía mayor < Provincia < District;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Alcald%C3%ADa_mayor;http://vocab.getty.edu/page/aat/300000774;;
+alcaldia_mayor;Alcaldía mayor;closeMatch;Alcaldía;Alcaldía;Alcaldía mayor < Provincia < District;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Alcald%C3%ADa;http://vocab.getty.edu/page/aat/300000774;TopUrbi: forma abreviada usada por Alcedo;
+anexo;Anexo;none;;;;;;;
+arzobispado;Arzobispado;exactMatch;Arzobispado;Arzobispado;Obispado < Obispado < District;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Arzobispado;http://vocab.getty.edu/page/aat/300000799;;
+audiencia;Audiencia;exactMatch;Audiencia;Audiencia;Audiencia < Audiencia < District;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Audiencia;http://vocab.getty.edu/page/aat/300387107;;
+audiencia;Audiencia;closeMatch;Presidencia;Presidencia;Audiencia < Audiencia < District;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Presidencia;http://vocab.getty.edu/page/aat/300387107;TopUrbi: sinónimo de Audiencia;
+base_de_datos;Base de datos;none;;;;;;;
+cabecera;Cabecera;relatedMatch;Cabecera;Cabecera;Capital < Capital < Settlement;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Cabecera;http://vocab.getty.edu/page/aat/300008410;"Tesauro: distrito de la capital; TopUrbi: lugar principal (asentamiento)";x
+cabildo;Cabildo;relatedMatch;República;República;República < República < District;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Rep%C3%BAblica;http://vocab.getty.edu/page/aat/300128207;TopUrbi República = instituciones/comunidad a nivel municipal;x
+capilla;Capilla;exactMatch;Capilla;Capilla;Capilla < Iglesia < Structure;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Capilla;http://vocab.getty.edu/page/aat/300004590;;
+capitania_general;Capitania general;closeMatch;Capitanía_General;Capitanía General;Capitanía General < Provincia < District;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Capitan%C3%ADa_General;http://vocab.getty.edu/page/aat/300055502;"Tesauro: sobre todo competencia militar; TopUrbi: división administrativa y militar";
+ciudad;Ciudad;exactMatch;Ciudad;Ciudad;Ciudad < Urbs < Settlement;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Ciudad;http://vocab.getty.edu/page/aat/300008389;;
+comandancia_general;Comandancia general;exactMatch;Comandancia_General;Comandancia General;Capitanía General < Provincia < District;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Comandancia_General;http://vocab.getty.edu/page/aat/300055502;;
+concepto_lcg;Concepto lcg;none;;;;;;;
+corregimiento;Corregimiento;exactMatch;Corregimiento;Corregimiento;Corregimiento < Provincia < District;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Corregimiento;http://vocab.getty.edu/page/aat/300000774;;
+cronologia;Cronologia;none;;;;;;;
+curato;Curato;closeMatch;Curato;Curato;Curato < Distrito < District;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Curato;http://vocab.getty.edu/page/aat/300000773;"Tesauro: lugar cabecera de curato; TopUrbi: distrito";
+curato;Curato;narrowMatch;Doctrina;Doctrina;Curato < Distrito < District;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Doctrina;http://vocab.getty.edu/page/aat/300000773;curato incluye parroquias de blancos y doctrinas de indios;
+dos_republicas;Dos repúblicas;relatedMatch;República;República;República < República < District;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Rep%C3%BAblica;http://vocab.getty.edu/page/aat/300128207;;
+entidades_administrativas;Entidades administrativas;closeMatch;Territory;Territory;Territory < Geography < Meta;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Territory;http://vocab.getty.edu/page/aat/300387575;TopUrbi: categoría superior (Meta) de divisiones territoriales;x
+entidades_atipicas;Entidades atipicas;none;;;;;;;
+ermita;Ermita;exactMatch;Hermita;Hermita;Capilla < Iglesia < Structure;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Hermita;http://vocab.getty.edu/page/aat/300000640;grafía antigua en TopUrbi;
+feature_class;Feature class;none;;;;;;;
+fronteras;Fronteras;exactMatch;Frontera;Frontera;Frontera < Territorio < District;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Frontera;http://vocab.getty.edu/page/aat/300387507;;
+fuerte;Fuerte;exactMatch;Fuerte;Fuerte;Fuerte < Fuerte < Structure;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Fuerte;http://vocab.getty.edu/page/aat/300008791;;
+gazetteer;Gazetteer;none;;;;;;;
+genericos;Genericos;none;;;;;;;
+gentil;Gentil;closeMatch;Gentil;Gentil;Salvaje < Indio < Social;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Gentil;http://vocab.getty.edu/page/aat/300017437;"Tesauro: categoría de lugares sin población cristiana; TopUrbi: atributo de grupos indígenas";
+gobernacion;Gobernacion;exactMatch;Gobierno;Gobierno;Gobierno < Provincia < District;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Gobierno;http://vocab.getty.edu/page/aat/300055502;el tesauro usa gobernación = gobierno;
+hgis_de_las_indias_gdb;Hgis de las Indias gdb;none;;;;;;;
+intendencia;Intendencia;none;;;;;;;
+jurisdiccion;Jurisdicción;exactMatch;Jurisdicción;Jurisdicción;Jurisdicción < Jurisdicción < District;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Jurisdicci%C3%B3n;http://vocab.getty.edu/page/aat/300000774;;
+jurisdiccion_militar;Jurisdicción militar;none;;;;;;;
+lcg;Lcg;none;;;;;;;
+localidad;Localidad;none;;;;;;;
+mision;Mision;exactMatch;Misión;Misión;Pueblo < Pueblo < Settlement;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Misi%C3%B3n;http://vocab.getty.edu/page/aat/300008486;;
+mision;Mision;relatedMatch;Reducción;Reducción;Pueblo < Pueblo < Settlement;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Reducci%C3%B3n;http://vocab.getty.edu/page/aat/300008486;;x
+mision_cabecera;Mision cabecera;broadMatch;Misión;Misión;Pueblo < Pueblo < Settlement;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Misi%C3%B3n;http://vocab.getty.edu/page/aat/300008486;;
+mision_capital;Mision capital;broadMatch;Misión;Misión;Pueblo < Pueblo < Settlement;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Misi%C3%B3n;http://vocab.getty.edu/page/aat/300008486;;
+mision_efimera;Mision efimera;broadMatch;Misión;Misión;Pueblo < Pueblo < Settlement;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Misi%C3%B3n;http://vocab.getty.edu/page/aat/300008486;;
+mision_visita;Mision visita;broadMatch;Misión;Misión;Pueblo < Pueblo < Settlement;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Misi%C3%B3n;http://vocab.getty.edu/page/aat/300008486;;
+misiones;Misiones;relatedMatch;Misión;Misión;Pueblo < Pueblo < Settlement;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Misi%C3%B3n;http://vocab.getty.edu/page/aat/300008486;"Tesauro: provincia/territorio de misiones; TopUrbi: asentamiento";
+nivel-audiencia;Nivel-audiencia;none;;;;;;;
+nivel-extranjero;Nivel-extranjero;none;;;;;;;
+nivel-intendencia;Nivel-intendencia;none;;;;;;;
+nivel-jurisdiccion;Nivel-jurisdiccion;none;;;;;;;
+nivel-obispado;Nivel-obispado;none;;;;;;;
+nivel-partido;Nivel-partido;none;;;;;;;
+nivel-principal;Nivel-principal;none;;;;;;;
+nivel-provincia;Nivel-provincia;none;;;;;;;
+nivel-senorio;Nivel-senorio;none;;;;;;;
+nivel-virreinato;Nivel-virreinato;none;;;;;;;
+obispado;Obispado;exactMatch;Obispado;Obispado;Obispado < Obispado < District;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Obispado;http://vocab.getty.edu/page/aat/300000799;;
+partido;Partido;exactMatch;Partido;Partido;Partido < Partido < District;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Partido;http://vocab.getty.edu/page/aat/300000705;;
+poblacion;Poblacion;closeMatch;Población;Población;Pueblo < Pueblo < Settlement;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Poblaci%C3%B3n;http://vocab.getty.edu/page/aat/300008372;"Tesauro: asentamiento que no es ciudad, villa ni de la república de indios; TopUrbi: asentamiento de tipo poco especificado";
+pueblo;Pueblo;exactMatch;Pueblo;Pueblo;Pueblo < Pueblo < Settlement;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Pueblo;http://vocab.getty.edu/page/aat/300008372;;
+ramos_de_gobierno;Ramos de gobierno;none;;;;;;;
+rural;Rural;none;;;;;;;
+sagrario;Sagrario;none;;;;;;;
+santuario;Santuario;exactMatch;Santuario;Santuario;Santuario < Iglesia < Structure;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Santuario;http://vocab.getty.edu/page/aat/300004575;;
+s.d.;sine dato;none;;;;;;;
+senorio;Señorío;exactMatch;Señorío;Señorío;Señorío < Señorío < District;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Se%C3%B1or%C3%ADo;http://vocab.getty.edu/page/aat/300310709;;
+senorio;Señorío;narrowMatch;Ducado;Ducado;Ducado < Señorío < District;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Ducado;http://vocab.getty.edu/page/aat/300235088;;
+senorio;Señorío;narrowMatch;Marquesado;Marquesado;Marquesado < Señorío < District;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Marquesado;http://vocab.getty.edu/page/aat/300310709;;
+senorio;Señorío;narrowMatch;Mayorazgo;Mayorazgo;Mayorazgo < Señorío < District;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Mayorazgo;http://vocab.getty.edu/page/aat/300055596;;
+subdelegacion;Subdelegación;none;;;;;;;
+tenencia;Tenencia;exactMatch;Tenencia;Tenencia;Partido < Partido < District;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Tenencia;http://vocab.getty.edu/page/aat/300000705;;
+the_geom_gdb;The geom gdb;none;;;;;;;
+viceparroquia;Viceparroquia;none;;;;;;;
+villa;Villa;exactMatch;Villa;Villa;Villa < Urbs < Settlement;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Villa;http://vocab.getty.edu/page/aat/300008375;;
+virreinato;Virreinato;none;;;;;;;
+workflow_database;Workflow database;none;;;;;;;
+dubleta;Dubleta;none;;;;;;;
+plaza;Plaza;relatedMatch;Plaza_De_Armas;Plaza De Armas;Presidio < Fuerte < Settlement;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Plaza_De_Armas;http://vocab.getty.edu/page/aat/300008455;"TopUrbi: espacio central de la ciudad (bajo Presidio); tesauro: plaza (militar)";x
+presidio;Presidio;exactMatch;Presidio;Presidio;Presidio < Fuerte < Settlement;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Presidio;http://vocab.getty.edu/page/aat/300008455;;
+real_de_minas;Real de minas;exactMatch;Real;Real;Real < Real < Settlement;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Real;http://vocab.getty.edu/page/aat/300008464;;
+asiento;Asiento;exactMatch;Asiento;Asiento;Asiento < Pueblo < Settlement;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Asiento;http://vocab.getty.edu/page/aat/300008464;;
+asiento_de_minas;Asiento de minas;exactMatch;Asiento_de_minas;Asiento de minas;Real < Real < Settlement;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Asiento_de_minas;http://vocab.getty.edu/page/aat/300008464;;
+sitio;Sitio;closeMatch;Sitio;Sitio;Sitio < Sitio < Natural_Feature;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Sitio;http://vocab.getty.edu/page/aat/300008372;"TopUrbi lo clasifica como Natural_Feature; tesauro bajo localidad/población";x
+puesto;Puesto;closeMatch;Puesto;Puesto;Puesto < Puesto < Structure;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Puesto;http://vocab.getty.edu/page/aat/300000809;TopUrbi: también avanzada militar;
+mineral;Mineral;exactMatch;Mineral;Mineral;Mineral < Mineral < Structure;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Mineral;http://vocab.getty.edu/page/aat/300264846;;
+playa;Playa;exactMatch;Playa;Playa;Playa < Playa < Natural_Feature;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Playa;http://vocab.getty.edu/page/aat/300008816;;
+valle;Valle;exactMatch;Valle;Valle;Valle < Valle < Natural_Feature;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Valle;http://vocab.getty.edu/page/aat/300008761;;
+congregacion;Congregación;closeMatch;Reducción;Reducción;Pueblo < Pueblo < Settlement;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Reducci%C3%B3n;http://vocab.getty.edu/page/aat/300008486;congregación ~ reducción de indios;x
+fortin;Fortín;closeMatch;Fuertecillo;Fuertecillo;Fuerte < Fuerte < Structure;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Fuertecillo;http://vocab.getty.edu/page/aat/300006910;pequeña fortaleza;
+vigia;Vigía;exactMatch;Vigía;Vigía;Vigía < Fuerte < Structure;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Vig%C3%ADa;http://vocab.getty.edu/page/aat/300134522;;
+castillo;Castillo;exactMatch;Castillo;Castillo;Castillo < Fuerte < Structure;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Castillo;http://vocab.getty.edu/page/aat/300006888;;
+pueblo_de_indios;Pueblo de indios;exactMatch;Pueblo_de_indios;Pueblo de indios;Pueblo < Pueblo < Settlement;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Pueblo_de_indios;http://vocab.getty.edu/page/aat/300008372;;
+pueblo_de_libres;Pueblo de libres;broadMatch;Pueblo;Pueblo;Pueblo < Pueblo < Settlement;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Pueblo;http://vocab.getty.edu/page/aat/300008372;;
+pueblo_de_libres;Pueblo de libres;relatedMatch;Libre;Libre;Casta < Social Category < Social;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Libre;http://vocab.getty.edu/page/aat/300055480;TopUrbi Libre = categoría castiza;
+rancheria;Ranchería;exactMatch;Ranchería;Ranchería;Ranchería < Ranchería < Settlement;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Rancher%C3%ADa;http://vocab.getty.edu/page/aat/300257104;;
+demonimo;Demónimo;none;;;;;;;
+palenque;Palenque;relatedMatch;Cimarrón;Cimarrón;Cimarrón < Social Category < Social;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Cimarr%C3%B3n;;palenque = asentamiento de cimarrones;
+parroquia;Parroquia;exactMatch;Parroquia;Parroquia;Curato < Partido < District;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Parroquia;http://vocab.getty.edu/page/aat/300387092;;
+barrio;Barrio;exactMatch;Barrio;Barrio;Barrio < Barrio < Settlement;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Barrio;http://vocab.getty.edu/page/aat/300000762;;
+villa_imperial;Villa imperial;broadMatch;Villa;Villa;Villa < Urbs < Settlement;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Villa;http://vocab.getty.edu/page/aat/300008375;;
+posta;Posta;relatedMatch;Hospedería;Hospedería;Hospedería < Hospedería < Structure;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Hospeder%C3%ADa;http://vocab.getty.edu/page/aat/300007166;;x
+tambo;Tambo;relatedMatch;Hospedería;Hospedería;Hospedería < Hospedería < Structure;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Hospeder%C3%ADa;http://vocab.getty.edu/page/aat/300007166;tambo = alojamiento en camino;x
+convento;Convento;exactMatch;Convento;Convento;Convento < Convento < Structure;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Convento;http://vocab.getty.edu/page/aat/300000635;;
+hospital;Hospital;exactMatch;Hospital;Hospital;Hospital < Hospital < Structure;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Hospital;http://vocab.getty.edu/page/aat/300343473;;
+ingenio;Ingenio;exactMatch;Ingenio;Ingenio;Molino < Industry < Structure;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Ingenio;http://vocab.getty.edu/page/aat/300006232;;
+molino;Molino;exactMatch;Molino;Molino;Molino < Industry < Structure;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Molino;http://vocab.getty.edu/page/aat/300264626;;
+obraje;Obraje;exactMatch;Obraje;Obraje;Obraje < Industry < Structure;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Obraje;http://vocab.getty.edu/page/aat/300264603;;
+paraje;Paraje;exactMatch;Paraje;Paraje;Paraje < Sitio < Natural_Feature;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Paraje;http://vocab.getty.edu/page/aat/300000809;;
+puente;Puente;exactMatch;Puente;Puente;Puente < Puente < Structure;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Puente;http://vocab.getty.edu/page/aat/300007836;;
+puerto;Puerto;exactMatch;Puerto;Puerto;Puerto < Puerto < Natural_Feature;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Puerto;http://vocab.getty.edu/page/aat/300008678;;
+trapiche;Trapiche;exactMatch;Trapiche;Trapiche;Molino < Industry < Structure;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Trapiche;http://vocab.getty.edu/page/aat/300264626;;
+arruinado;Arruinado;none;;;;;;;
+hacienda;Hacienda;exactMatch;Hacienda;Hacienda;Hacienda < Hacienda < Structure;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Hacienda;http://vocab.getty.edu/page/aat/300000231;;
+estancia;Estancia;exactMatch;Estancia;Estancia;Estancia < Hacienda < Structure;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Estancia;http://vocab.getty.edu/page/aat/300000231;;
+rancho;Rancho;exactMatch;Rancho;Rancho;Rancho < Hacienda < Structure;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Rancho;http://vocab.getty.edu/page/aat/300008372;;
+pago;Pago;none;;;;;;;
+hato;Hato;exactMatch;Hato;Hato;Rancho < Hacienda < Structure;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Hato;http://vocab.getty.edu/page/aat/300000241;;
+parcialidad;Parcialidad;relatedMatch;Parcialidad;Parcialidad;Tribu < Nación < Social;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Parcialidad;http://vocab.getty.edu/page/aat/300049946;"Tesauro: subdivisión de un asentamiento; TopUrbi: grupo social, división de una nación";x
+parcialidad;Parcialidad;closeMatch;Barrio;Barrio;Barrio < Barrio < Settlement;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Barrio;http://vocab.getty.edu/page/aat/300000762;;x
+republica;República;exactMatch;República;República;República < República < District;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Rep%C3%BAblica;http://vocab.getty.edu/page/aat/300128207;;
+cuartel;Cuartel;exactMatch;Cuartel;Cuartel;Barrio < Barrio < Settlement;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Cuartel;http://vocab.getty.edu/page/aat/300000762;;
+institucion;Institución;closeMatch;Institution;Institution;Social < Social < Meta;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Institution;http://vocab.getty.edu/page/aat/300026004;TopUrbi: categoría superior (Meta);x
+tipos_de_asentamientos;Tipos de asentamientos;closeMatch;Settlement;Settlement;Settlement < Geography < Meta;https://topurbi.huma-num.fr/glossary.html?search=&category=All#Settlement;http://vocab.getty.edu/page/aat/300008347;TopUrbi: categoría superior (Meta);
+orden_religiosa;Orden religiosa;none;;;;;;;
+SJ;Jesuitas;none;;;;;;;
+Secular;Clero secular;none;;;;;;;
+OP;Domínicos;none;;;;;;;
+OSA;Agustinos;none;;;;;;;
+OdeMerc;Mercedarios;none;;;;;;;
+OFM;Franciscanos;none;;;;;;;
+OFMCap;Capuchinos;none;;;;;;;
+iglesia_cat;Organización parroquial;none;;;;;;;
+OFMRec;Franciscanos recoletos;none;;;;;;;
