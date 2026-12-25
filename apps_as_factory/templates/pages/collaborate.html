@@ -2,8 +2,8 @@
 {% set active = 'arca' %}
 {% block title %}Collaborate — ARCA{% endblock %}
 
-{% set ROLE_NAMES = {'cs': 'Citizen Scientist', 'teacher': 'Teacher', 'peer': 'Peer Academic', 'inst': 'Institution'} %}
-{% set ROLE_ORDER = ['cs', 'teacher', 'peer', 'inst'] %}
+{% set ROLE_NAMES = {'cs': 'Citizen Scientist', 'teacher': 'Teacher', 'peer': 'Peer Academic', 'inst': 'Institution', 'dev': 'Data Scientist'} %}
+{% set ROLE_ORDER = ['cs', 'teacher', 'peer', 'inst', 'dev'] %}
 {% set EFFORT = {'green': 'Light touch', 'yellow': 'Hands-on', 'red': 'Deep dive'} %}
 
 {% set cards = [
@@ -24,7 +24,7 @@
 
   {'title': 'Link/showcase your collection/index', 'color': 'red', 'sym': 'sync',
    'body': ['You have a collection or index of archival records, images, maps, texts related to places and spaces covered by our system? Link your collection,keywords, and controlled vocabulary to our IDs - or let us help you do it. Let us link to your collection items from our encyclopedic resource and possibly via a web application.'],
-   'link': ['bring', 'team'], 'roles': {'inst': 1, 'peer': 2}},
+   'link': ['bring', 'team'], 'roles': {'inst': 1, 'peer': 2, 'dev': 2}},
    
   {'title': 'Review information on places', 'color': 'green', 'sym': 'review',
    'body': ['Not all information on places is fully researched, and there may always be a mistake. You know a place was a parish before we say it was? You know a foundation date for a place without specific beginning? You know an attested variant name for a place? Submit your suggestions.'],
@@ -33,11 +33,15 @@
 
   {'title': 'Contribute data tables', 'color': 'green', 'sym': 'datatables',
    'body': ['This is what we are looking for most — which is why we add this call here, too: Bring us your data! If you already have data, the process is quite straight-forward; if you want to create data with ARCA in mind, there are guidelines for best practice.'],
-   'link': 'bring', 'roles': {'peer': 1, 'inst': 3}},
+   'link': 'bring', 'roles': {'peer': 1, 'inst': 3, 'dev': 2}},
 
   {'title': 'Contribute complementary geodata', 'color': 'green', 'sym': 'geodata',
    'body': ['If you already have geodata on any subject you feel falls into our scope, please tell us about it and think about using ARCA as a repository or HGIS de las Indias as a form of distribution/access.'],
-   'link': 'team', 'roles': {'peer': 2}},
+   'link': 'team', 'roles': {'peer': 2, 'dev': 3}},
+
+  {'title': 'Contribute code & tooling', 'color': 'yellow', 'sym': 'code',
+   'body': ['ARCA and HGIS de las Indias are built in the open. If you write code, help improve the matching engine, the data converters, or the maps — or build open tooling around our IDs and data: a reconciliation client, analysis notebooks, a plugin for your GIS. Tell us what you want to build and we will help you plug in.'],
+   'link': 'team', 'roles': {'dev': 1, 'peer': 3}},
 
   {'title': 'Suggest bibliography', 'color': 'green', 'sym': 'bibliography',
    'body': ['If you know of primary or secondary sources related/dedicated to a colonial space or place — like a manuscript map of a province, a historical description, or a chorographic/historical-geographic study, suggest it as additional bibliography.'],
@@ -65,16 +69,16 @@
 
   {'title': 'Sync your resource', 'color': 'yellow', 'sym': 'sync',
    'body': ['If you have your own database that overlaps ours, think about correlating your IDs with our IDs to match them up. Use the “Bring your data” workflow for the task and contact us for implementation of the ID-mapping.'],
-   'link': 'bring', 'roles': {'cs': 3, 'peer': 3, 'inst': 1}},
+   'link': 'bring', 'roles': {'cs': 3, 'peer': 3, 'inst': 1, 'dev': 1}},
 
   {'title': 'Partner with ARCA', 'color': 'red', 'sym': 'partner',
    'body': ['If you plan a project or have funding in an area beyond the currently covered scope of ARCA, but within its theoretical scope of “History of the Americas”, consider teaming up and become a part or partner of ARCA.',
             'Whether to expand the spatiotemporal framework to early colonial times, into the national period of a country or to precolumbian times, outside of the Spanish sphere; whether to build a canonical database on epidemics, religious orders, population, prices, hospitals, indigenous peoples — you name it. Please, do not hesitate to contact us and explore possibilities.'],
-   'link': 'team', 'roles': {'peer': 1, 'inst': 1}},
+   'link': 'team', 'roles': {'peer': 1, 'inst': 1, 'dev': 2}},
 
   {'title': 'Your idea', 'color': 'all', 'sym': 'idea',
    'body': ['If you have an idea on how to collaborate or contribute that is not covered here, please do not hesitate to contact us.'],
-   'link': 'team', 'roles': {'cs': 9, 'teacher': 9, 'peer': 9, 'inst': 9}},
+   'link': 'team', 'roles': {'cs': 9, 'teacher': 9, 'peer': 9, 'inst': 9, 'dev': 9}},
 ] %}
 
 {# --- task symbols (stroke inherits the card's effort colour) --- #}
@@ -110,6 +114,8 @@
   <circle cx="19" cy="24" r="9"/><circle cx="29" cy="24" r="9"/>
 {%- elif name == 'idea' -%}
   <path d="M24 6a12 12 0 0 0-7 21.7c1.3 1 2 2.3 2 3.8V33h10v-1.5c0-1.5.7-2.8 2-3.8A12 12 0 0 0 24 6Z"/><line x1="20" y1="38" x2="28" y2="38"/><line x1="21.5" y1="42" x2="26.5" y2="42"/>
+{%- elif name == 'code' -%}
+  <polyline points="18,16 10,24 18,32"/><polyline points="30,16 38,24 30,32"/><line x1="27" y1="13" x2="21" y2="35"/>
 {%- endif -%}
 </svg>
 {%- endmacro %}
@@ -171,6 +177,15 @@
     <span class="role-name">Institution</span>
     <span class="role-sub">Archive / Library</span>
   </button>
+  <button type="button" class="role-btn" data-role="dev" aria-pressed="false">
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <polyline points="18,16 10,24 18,32"/>
+      <polyline points="30,16 38,24 30,32"/>
+      <line x1="27" y1="13" x2="21" y2="35"/>
+    </svg>
+    <span class="role-name">Data Scientist</span>
+    <span class="role-sub">Developer / Digital Humanist</span>
+  </button>
 </div>
 <p class="role-hint" id="collab-hint">Showing every form of collaboration. Choose a role
   above to see the ones that fit it best, most relevant first. The colour marks the level
@@ -178,6 +193,13 @@
   <span style="color:#3f9b63;font-weight:700;">light touch</span> ·
   <span style="color:#d19a26;font-weight:700;">hands-on</span> ·
   <span style="color:#c0563a;font-weight:700;">deep dive</span>.</p>
+
+{# Quick-jump list: filled by JS when a role is chosen, so you can jump straight
+   to a matching card instead of scrolling the whole grid. #}
+<nav class="role-quicklinks" id="collab-quicklinks" aria-label="Jump to a form of collaboration" hidden>
+  <span class="ql-label">Jump to</span>
+  <ul class="ql-list"></ul>
+</nav>
 
 {# Footer link definitions: key -> [href, label, external?]. A card's `link`
    may be one key or a list of keys. #}
@@ -192,7 +214,7 @@
 
 <div class="card-grid duo" id="collab-grid">
   {% for c in cards %}
-  <article class="card collab-card col-{{ c.color }}"
+  <article id="card-{{ loop.index }}" class="card collab-card col-{{ c.color }}"
     {% for r in ROLE_ORDER if r in c.roles %}data-{{ r }}="{{ c.roles[r] }}" {% endfor %}>
     <div class="collab-head">
       <span class="collab-sym">{{ csym(c.sym) }}</span>
@@ -237,10 +259,33 @@
 (function () {
   var grid = document.getElementById('collab-grid');
   var hint = document.getElementById('collab-hint');
+  var quick = document.getElementById('collab-quicklinks');
+  var quickList = quick ? quick.querySelector('.ql-list') : null;
   var buttons = Array.prototype.slice.call(document.querySelectorAll('.role-btn'));
   var cards = Array.prototype.slice.call(grid.querySelectorAll('.collab-card'));
   cards.forEach(function (c, i) { c.dataset.order = i; });
   var active = null;
+
+  function colorClass(card) {
+    var m = card.className.match(/col-[a-z]+/);
+    return m ? m[0] : '';
+  }
+
+  function fillQuicklinks(visible) {
+    if (!quickList) { return; }
+    quickList.innerHTML = '';
+    visible.forEach(function (card) {
+      var h3 = card.querySelector('h3');
+      var a = document.createElement('a');
+      a.href = '#' + card.id;
+      a.className = ('ql-link ' + colorClass(card)).trim();
+      a.textContent = h3 ? h3.textContent : card.id;
+      var li = document.createElement('li');
+      li.appendChild(a);
+      quickList.appendChild(li);
+    });
+    quick.hidden = visible.length === 0;
+  }
 
   function apply() {
     cards.forEach(function (card) {
@@ -252,6 +297,7 @@
       cards.sort(function (a, b) { return a.dataset.order - b.dataset.order; })
            .forEach(function (c) { c.classList.remove('is-hidden'); grid.appendChild(c); });
       hint.style.display = '';
+      if (quick) { quick.hidden = true; }
       return;
     }
     var visible = cards.filter(function (c) { return c.dataset[active] != null; });
@@ -262,6 +308,7 @@
     visible.forEach(function (c) { c.classList.remove('is-hidden'); grid.appendChild(c); });
     hidden.forEach(function (c) { c.classList.add('is-hidden'); });
     hint.style.display = 'none';
+    fillQuicklinks(visible);
   }
 
   buttons.forEach(function (btn) {

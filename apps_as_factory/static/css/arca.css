@@ -295,6 +295,28 @@ p { margin: 0; }
   background: var(--surface-2); box-shadow: var(--shadow); }
 .role-hint { color: var(--muted); font-size: var(--step--1); margin: 0 0 var(--sp-3); }
 
+/* quick-jump list: shown (via JS) once a role is picked, to jump to a card */
+.role-quicklinks { display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 6px 16px; margin: 0 0 var(--sp-3); padding: var(--sp-2) var(--sp-3);
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--radius); }
+.role-quicklinks[hidden] { display: none; }
+.role-quicklinks .ql-label { font-size: var(--step--1); font-weight: 700;
+  text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.ql-list { list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.ql-list a { display: inline-flex; align-items: center; gap: 8px;
+  font-size: var(--step--1); color: var(--ink); text-decoration: none; }
+.ql-list a:hover { color: var(--accent); text-decoration: underline; }
+.ql-list a::before { content: ""; flex: none; width: 9px; height: 9px;
+  border-radius: 50%; background: var(--border); }
+.ql-list a.col-green::before  { background: #3f9b63; }
+.ql-list a.col-yellow::before { background: #d19a26; }
+.ql-list a.col-red::before    { background: #c0563a; }
+.ql-list a.col-all::before {
+  background: linear-gradient(180deg, #3f9b63 0 33%, #d19a26 33% 66%, #c0563a 66% 100%); }
+.collab-card { scroll-margin-top: 90px; }
+
 .collab-card { border-left: 5px solid var(--collab, var(--border)); }
 .collab-card.col-green  { --collab: #3f9b63; }
 .collab-card.col-yellow { --collab: #d19a26; }
