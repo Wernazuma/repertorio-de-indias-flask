@@ -317,6 +317,67 @@ p { margin: 0; }
   background: linear-gradient(180deg, #3f9b63 0 33%, #d19a26 33% 66%, #c0563a 66% 100%); }
 .collab-card { scroll-margin-top: 90px; }
 
+/* ---- interact page: uniform resource cards ---- */
+.interact-grid { grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); }
+.interact-card { display: flex; flex-direction: column; gap: 6px; scroll-margin-top: 90px; }
+.interact-sym { width: 46px; height: 46px; border-radius: 50%; margin-bottom: 4px;
+  display: flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent); }
+.interact-sym svg { width: 27px; height: 27px; stroke: var(--accent); fill: none;
+  stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.interact-card h3 { margin: 0; }
+.interact-card p { margin: 0; color: var(--muted); font-size: var(--step--1); }
+.interact-card .go { margin-top: auto; padding-top: 10px; }
+.interact-card .go-muted { color: var(--muted); }
+.interact-badge { font-size: var(--step--1); font-weight: 700; text-transform: uppercase;
+  letter-spacing: .04em; color: var(--muted); border: 1px solid var(--border);
+  border-radius: 999px; padding: 1px 8px; vertical-align: middle; white-space: nowrap; }
+
+/* ---- home: split layout (pillars + visual teaser) ---- */
+.home-split { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--sp-5); align-items: start; }
+.home-main .hero { margin-bottom: var(--sp-4); }
+.home-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-3); }
+.home-pillar { display: flex; flex-direction: column; gap: 4px; }
+.home-pillar h3 { margin: 0; }
+.home-pillar p { margin: 0; color: var(--muted); font-size: var(--step--1); }
+.home-pillar .go { margin-top: auto; padding-top: 8px; }
+.home-teaser { display: flex; flex-direction: column; gap: var(--sp-3); }
+.home-rotator { position: relative; aspect-ratio: 4 / 3; border-radius: 10px;
+  overflow: hidden; border: 1px solid var(--border); background: var(--surface-2); }
+.home-rotator .hr-img { position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; opacity: 0; transition: opacity .8s ease; }
+.home-rotator .hr-img.on { opacity: 1; }
+.home-rotator .hr-caption { position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 7px 11px; font-size: var(--step--1); color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .62)); }
+.home-random-heading { font-size: var(--step--1); text-transform: uppercase;
+  letter-spacing: .08em; color: var(--muted); margin: 0 0 .3rem; }
+@media (max-width: 900px) { .home-split { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .home-pillars { grid-template-columns: 1fr; } }
+
+/* ---- random-entry carousel (shared by home + encyclopedia landing) ---- */
+.enc-carousel { position: relative; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface-2); min-height: 6.5rem; overflow: hidden; }
+.enc-slide { display: none; text-decoration: none; color: inherit; padding: var(--sp-3) 2.6rem; }
+.enc-slide.active { display: block; }
+.enc-slide .enc-kind { display: inline-block; font-size: var(--step--1); font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .3rem; }
+.enc-slide .enc-title { display: block; font-family: var(--serif, inherit);
+  font-size: var(--step-1); line-height: 1.2; }
+.enc-slide .enc-meta { font-size: var(--step--1); font-weight: 400; color: var(--muted);
+  margin-left: .4rem; white-space: nowrap; }
+.enc-slide .enc-sub { display: block; font-size: var(--step--1); color: var(--muted); margin-top: .25rem; }
+.enc-nav { position: absolute; top: 0; bottom: 0; width: 2.2rem; border: none; cursor: pointer;
+  background: transparent; color: var(--muted); font-size: 1.6rem; line-height: 1; }
+.enc-nav:hover { color: inherit; }
+.enc-prev { left: 0; } .enc-next { right: 0; }
+.enc-dots { position: absolute; bottom: .5rem; left: 0; right: 0; text-align: center; }
+.enc-dots span { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin: 0 3px;
+  background: var(--muted); opacity: .4; }
+.enc-dots span.on { opacity: 1; }
+
 .collab-card { border-left: 5px solid var(--collab, var(--border)); }
 .collab-card.col-green  { --collab: #3f9b63; }
 .collab-card.col-yellow { --collab: #d19a26; }

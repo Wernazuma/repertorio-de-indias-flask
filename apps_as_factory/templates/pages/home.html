@@ -3,57 +3,113 @@
 {% block title %}ARCA — Archive &amp; Resource Center for the Americas{% endblock %}
 
 {% block content %}
-<div class="hero">
-  <span class="eyebrow">Historical GIS · Spanish America, 1500–1808</span>
-  <h1>A hub and shared framework for the history of the Americas</h1>
-  <p class="lead">ARCA compiles, connects, and distributes historical resources and
-    datasets related to the Americas, expanding on the work of
-    <i>HGIS de las Indias</i>, focussing on colonial Spanish America.</p>
-  <p class="hero-actions">
-    <a class="btn" href="{{ url_for('arca_hub') }}">Learn about ARCA</a>
-    <a class="btn secondary" href="{{ url_for('atlas') }}">Learn about HGIS-Indias</a>
-  </p>
-</div>
+<div class="home-split">
 
-<div class="section-head">
-  <h2>What you can do here</h2>
-  <span class="rule"></span>
-</div>
-<div class="card-grid duo">
-  <a class="card" href="{{ url_for('atlas') }}">
-    <img class="card-media" src="{{ url_for('static', filename='images/cards/atlas.png') }}" alt="">
-    <h3>Browse the Atlas</h3>
-    <p>Historical maps and the interactive WebGIS of HGIS de las Indias.</p>
-    <span class="go">Atlas →</span>
-  </a>
-  <a class="card" href="{{ url_for('enciclopedia.index') }}">
-    <img class="card-media" src="{{ url_for('static', filename='images/cards/encyclopedia.png') }}" alt="">
-    <h3>Explore the Encyclopedia</h3>
-    <p>Search places, territories, and people; read the sources behind each record.</p>
-    <span class="go">Encyclopedia →</span>
-  </a>
-  <a class="card" href="{{ url_for('datasets') }}">
-    <img class="card-media" src="{{ url_for('static', filename='images/cards/dataverse.png') }}" alt="">
-    <h3>Discover Datasets</h3>
-    <p>Browse and download the open datasets that underpin ARCA.</p>
-    <span class="go">Datasets →</span>
-  </a>
-  <a class="card" href="{{ url_for('bring_your_data') }}">
-    <img class="card-media" src="{{ url_for('static', filename='images/cards/joindata.png') }}" alt="">
-    <h3>Join your Data</h3>
-    <p>Upload, transform, and match your own data against the gazetteer.</p>
-    <span class="go">Geodata workflow →</span>
-  </a>
-</div>
+  <div class="home-main">
+    <div class="hero">
+      <span class="eyebrow">Historical GIS · Spanish America, 1500–1808</span>
+      <h1>A hub and shared framework for the history of the Americas</h1>
+      <p class="lead">ARCA compiles, connects, and distributes historical resources and
+        datasets related to the Americas, expanding on the work of
+        <i>HGIS de las Indias</i>, focussing on colonial Spanish America.</p>
+      <p class="hero-actions">
+        <a class="btn" href="{{ url_for('arca_hub') }}">Learn about ARCA</a>
+        <a class="btn secondary" href="{{ url_for('atlas') }}">Learn about HGIS-Indias</a>
+      </p>
+    </div>
 
-<div class="section-head" style="margin-top: var(--sp-5);">
-  <h2>Announcements</h2>
-  <span class="rule"></span>
-  <a class="eyebrow" style="text-decoration:none;" href="{{ url_for('news') }}">News / Blog →</a>
+    <div class="home-pillars">
+      <a class="home-pillar" href="{{ url_for('interact') }}">
+        <h3>Explore</h3>
+        <p>Browse the atlas, search the encyclopedia, and dig into the data.</p>
+        <span class="go">See everything you can do →</span>
+      </a>
+      <a class="home-pillar" href="{{ url_for('collaborate') }}">
+        <h3>Contribute</h3>
+        <p>Add places, review records, bring data, or partner with ARCA.</p>
+        <span class="go">Ways to collaborate →</span>
+      </a>
+      <a class="home-pillar" href="{{ url_for('datasets') }}">
+        <h3>Build on the data</h3>
+        <p>Open datasets and IDs you can reuse, cite, and connect to.</p>
+        <span class="go">Discover datasets →</span>
+      </a>
+    </div>
+  </div>
+
+  <aside class="home-teaser" aria-label="Highlights">
+    <div class="home-rotator" id="homeRotator">
+      {% set teaser_images = [
+        ['images/figures/historical_fig1_new_spain.gif', 'New Spain'],
+        ['images/cards/card_apps_explorative.png', 'Explorative GIS'],
+        ['images/figures/historical_fig2_paraguay_buenosaires.gif', 'Paraguay & Buenos Aires'],
+        ['images/cards/card_apps_urban.png', 'Urban GIS'],
+        ['images/figures/historical_fig3_cercado_huarochiri.gif', 'Cercado de Huarochirí']
+      ] %}
+      {% for src, cap in teaser_images %}
+      <img class="hr-img{% if loop.first %} on{% endif %}"
+           src="{{ url_for('static', filename=src) }}" alt="{{ cap }}">
+      {% endfor %}
+      <span class="hr-caption" id="homeRotatorCaption">{{ teaser_images[0][1] }}</span>
+    </div>
+
+    {% if carousel %}
+    <p class="home-random-heading">From the Encyclopedia</p>
+    <div class="enc-carousel" id="homeCarousel">
+      {% for item in carousel %}
+      <a class="enc-slide{% if loop.first %} active{% endif %}" href="{{ item.url }}">
+        <span class="enc-kind">{{ t(item.kind_key) }}</span>
+        <span class="enc-title">{{ item.title }}{% if item.meta %}<span class="enc-meta">{{ item.meta }}</span>{% endif %}</span>
+        {% if item.subtitle %}<span class="enc-sub">{{ item.subtitle }}</span>{% endif %}
+      </a>
+      {% endfor %}
+      <button type="button" class="enc-nav enc-prev" aria-label="Previous">&lsaquo;</button>
+      <button type="button" class="enc-nav enc-next" aria-label="Next">&rsaquo;</button>
+      <div class="enc-dots">{% for item in carousel %}<span{% if loop.first %} class="on"{% endif %}></span>{% endfor %}</div>
+    </div>
+    {% endif %}
+  </aside>
+
 </div>
-<div class="placeholder-note">
-  <span>📣</span>
-  <span><strong>No announcements yet.</strong> Project news and blog posts will
-    appear here — see <a href="{{ url_for('news') }}">News / Blog</a>.</span>
-</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  /* rotating image teaser */
+  (function () {
+    var root = document.getElementById('homeRotator');
+    if (!root) return;
+    var imgs = root.querySelectorAll('.hr-img');
+    var cap = document.getElementById('homeRotatorCaption');
+    if (imgs.length < 2) return;
+    var i = 0;
+    setInterval(function () {
+      imgs[i].classList.remove('on');
+      i = (i + 1) % imgs.length;
+      imgs[i].classList.add('on');
+      if (cap) { cap.textContent = imgs[i].getAttribute('alt') || ''; }
+    }, 5000);
+  })();
+
+  /* random Encyclopedia entries carousel (same behaviour as the Encyclopedia home) */
+  (function () {
+    var root = document.getElementById('homeCarousel');
+    if (!root) return;
+    var slides = root.querySelectorAll('.enc-slide');
+    var dots = root.querySelectorAll('.enc-dots span');
+    if (slides.length < 2) return;
+    var i = 0, timer;
+    function show(n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+      dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
+    }
+    function next() { show(i + 1); }
+    function start() { timer = setInterval(next, 6000); }
+    function reset() { clearInterval(timer); start(); }
+    root.querySelector('.enc-next').addEventListener('click', function (e) { e.preventDefault(); next(); reset(); });
+    root.querySelector('.enc-prev').addEventListener('click', function (e) { e.preventDefault(); show(i - 1); reset(); });
+    start();
+  })();
+</script>
 {% endblock %}
