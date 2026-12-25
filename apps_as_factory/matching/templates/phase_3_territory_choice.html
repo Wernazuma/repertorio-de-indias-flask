@@ -66,6 +66,8 @@
     .btn-skip { background: #f4f5f7; }
     .btn-reject-all { background: #fff; color: #a00; border-color: #d99; font-weight: 600; margin-left: 0.4em; }
     .btn-reject-all:hover { background: #ffe3e3; }
+    .apply-all { display: inline-flex; align-items: center; gap: 0.35em; font-size: 0.82em; color: #333; background: #eef4ff; border: 1px solid #c3d6f5; border-radius: 5px; padding: 0.35em 0.6em; cursor: pointer; }
+    .apply-all input { margin: 0; cursor: pointer; }
     .btn-undo { background: transparent; border: none; padding: 0.3em 0.2em; color: #0056b3;
       font-size: 0.85em; cursor: pointer; text-decoration: underline; }
     .btn-undo:hover { color: #00408a; }
@@ -218,6 +220,12 @@
 
         <div class="actionbar">
           <button type="button" class="btn-primary" id="btnAdopt">✓ Adopt selected</button>
+          {% if same_context_count > 1 %}
+          <label class="apply-all" title="When you adopt an Indias ID (a candidate or 'Adopt by ID'), assign it to every still-pending row that shares this row's label and reference territorial context.">
+            <input type="checkbox" name="apply_same_context" id="applyAll" value="1">
+            Apply to all {{ same_context_count }} rows with this label &amp; context
+          </label>
+          {% endif %}
           <button type="button" class="btn-reject" id="btnReject" title="No candidate matches — locate the place manually on the map">✗ None match — not in the database</button>
           <button type="button" class="btn-skip" id="btnSkip">→ Skip (decide later)</button>
           <button type="button" class="btn-reject-all" id="btnRejectAll">✗✗ Reject all remaining</button>

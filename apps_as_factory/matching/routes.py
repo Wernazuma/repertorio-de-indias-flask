@@ -1127,17 +1127,32 @@ def _best_toponym(lc, cand):
     return best_field, best
 
 
-def _search_relegated(ref_label, region_code, province, district, central, ciudadvilla, limit=20):
+def _search_relegated(ref_label, region_code, province, district, central, ciudadvilla,
+                      bbox=None, limit=20):
     """Search the gazetteer for candidates within the chosen territory + place-type
     filters, ranked by toponym field (nombre>label>variante) and saint match.
 
     No fuzzy cut-off is applied: the relegated label can be misleading (e.g.
     "Curato de la Catedral" is actually "Charcas"), so every place in the chosen
-    territory is offered, just ranked by name similarity."""
+    territory is offered, just ranked by name similarity.
+
+    ``bbox`` is the optional global bounding box [west, south, east, north] the
+    user drew on the constraints map; when present, candidates whose coordinates
+    fall outside it (or that have no coordinates) are dropped, mirroring the
+    Phase 1 global constraint so the box also binds the manual-resolution draw."""
     ref, saints = _load_gaz()
     lc = clean_toponym(str(ref_label or ""))
     if not lc:
         return []
+
+    # Parse the optional bounding box once into (west, south, east, north).
+    box = None
+    if bbox and len(bbox) == 4:
+        try:
+            w, s, e, n = (float(x) for x in bbox)
+            box = (min(w, e), min(s, n), max(w, e), max(s, n))
+        except (TypeError, ValueError):
+            box = None
 
     df = ref
     if district and district != "Unknown":
@@ -1175,6 +1190,13 @@ def _search_relegated(ref_label, region_code, province, district, central, ciuda
         gzi = int(gz)
         if gzi in seen:
             continue
+        clat, clon = _to_coord(c.get("lat")), _to_coord(c.get("lon"))
+        if box is not None:
+            # Drawn bounding box is a hard spatial filter: a candidate must have
+            # coordinates and fall inside the box to be offered.
+            if (clat is None or clon is None
+                    or not (box[1] <= clat <= box[3] and box[0] <= clon <= box[2])):
+                continue
         field, score = _best_toponym(lc, c)
         if field is None:
             field, score = "label", 0  # no name match, but still listed (ranked low)
@@ -1210,8 +1232,8 @@ def _search_relegated(ref_label, region_code, province, district, central, ciuda
             "match_score": round(score / 100, 3),
             "saint_status": saint_status,
             "rank": rank,
-            "lat": _to_coord(c.get("lat")),
-            "lon": _to_coord(c.get("lon")),
+            "lat": clat,
+            "lon": clon,
         })
     # Two tiers: strong name matches (score >= 0.6) ranked by toponym+saint;
     # everything else (label can be misleading) listed alphabetically by label.
@@ -1392,6 +1414,29 @@ def _terr_filter_args(src):
     }
 
 
+# Temporal ref_ columns are NOT part of the "territorial context": two rows for the
+# same place in different years share one context and should resolve to one gz_id.
+_REF_CONTEXT_EXCLUDE = {"ref_start", "ref_end", "ref_end_"}
+
+
+def _ref_context_cols(df):
+    """The ref_ columns that define a row's label + territorial context (ref_Label
+    plus every ref_ field except the temporal start/end)."""
+    return [c for c in df.columns
+            if c.startswith("ref_") and c.lower() not in _REF_CONTEXT_EXCLUDE]
+
+
+def _ref_context_key(row, cols):
+    """A hashable, case-insensitive signature of a row's reference context, so two
+    input rows with the same label and the same territorial context compare equal."""
+    key = []
+    for c in cols:
+        v = row.get(c)
+        s = "" if (v is None or (isinstance(v, float) and pd.isna(v))) else str(v).strip().casefold()
+        key.append((c, s))
+    return tuple(key)
+
+
 @bp.route("/territory_choice/<prefix>", methods=["GET", "POST"])
 def territory_choice(prefix):
     processing_path = os.path.join(UPLOAD_FOLDER, f"{prefix}_processing.csv")
@@ -1433,6 +1478,16 @@ def territory_choice(prefix):
 
         if rowID is not None:
             mask = (df["rowID"] == rowID) & (df["phase_1a_outcome"] == "relegated")
+            # Optional: apply this adoption to EVERY still-relegated row that shares
+            # this row's label + reference territorial context, not just this one.
+            apply_all = bool(request.form.get("apply_same_context"))
+            if action == "adopt" and apply_all:
+                cur = df[df["rowID"] == rowID]
+                if not cur.empty:
+                    ctx_cols = _ref_context_cols(df)
+                    key = _ref_context_key(cur.iloc[0], ctx_cols)
+                    same_ctx = df.apply(lambda r: _ref_context_key(r, ctx_cols) == key, axis=1)
+                    mask = same_ctx & (df["phase_1a_outcome"] == "relegated")
             if action == "adopt" and request.form.get("choice"):
                 try:
                     gz = int(request.form.get("choice"))
@@ -1441,6 +1496,7 @@ def territory_choice(prefix):
                 if gz is not None:
                     ref_df, _ = _load_gaz()
                     grow = ref_df[ref_df["_gz"] == gz]
+                    n_rows = int(mask.sum())
                     df.loc[mask, "gz_id"] = gz
                     df.loc[mask, "phase_1a_outcome"] = "adopted_relegated"
                     if not grow.empty:
@@ -1448,6 +1504,8 @@ def territory_choice(prefix):
                         df.loc[mask, "lugar_label"] = str(g0.get("lugar_label", "") or "")
                         df.loc[mask, "lugar_partido_generico"] = str(g0.get("lugar_partido_generico", "") or "")
                         df.loc[mask, "lugar_provincia_generica"] = str(g0.get("lugar_provincia_generica", "") or "")
+                    if apply_all and n_rows > 1:
+                        flash(f"Adopted Indias ID {gz} for {n_rows} rows sharing this label & territory context.")
                     decided = True
             elif action == "adopt_new":
                 # Place not in the database: manual coordinates + place type.
@@ -1504,6 +1562,14 @@ def territory_choice(prefix):
             if pd.notna(val) and str(val).strip():
                 ref_info[col] = str(val)
 
+    # How many still-relegated rows share this row's label + territorial context,
+    # so the "apply to all" checkbox is offered only when there are siblings.
+    ctx_cols = _ref_context_cols(df)
+    cur_key = _ref_context_key(case, ctx_cols)
+    relegated_now = df[df["phase_1a_outcome"] == "relegated"]
+    same_context_count = int(sum(
+        _ref_context_key(r, ctx_cols) == cur_key for _, r in relegated_now.iterrows()))
+
     filters = _terr_filter_args(request.args)
     # On a fresh entry (no filter args) default the territory to the constraints.
     fresh = not any(k in request.args for k in ("region", "province", "district", "central", "ciudadvilla"))
@@ -1532,6 +1598,7 @@ def territory_choice(prefix):
     candidates = _search_relegated(
         search_term, filters["region"], filters["province"], filters["district"],
         filters["central"] == "1", filters["ciudadvilla"] == "1",
+        bbox=constraints.get("bbox"),
     )
 
     # Cross-row awareness: which candidate places are already adopted for ANOTHER
@@ -1587,6 +1654,7 @@ def territory_choice(prefix):
         district_options=district_options,
         place_types=PLACE_TYPES,
         candidates=candidates,
+        same_context_count=same_context_count,
         candidates_json=json.dumps(candidates),
         identified_json=json.dumps(_identified_places(prefix)),
         table_context=_submitted_context(prefix, current_row_id, span=2),
