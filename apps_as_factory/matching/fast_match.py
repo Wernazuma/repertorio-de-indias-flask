@@ -358,10 +358,16 @@ def _all_territory_blob(ref_df):
 
 def _places_for_value(ref_df, value):
     """Index labels of gazetteer places carrying ``value`` in ANY territorial
-    column (whole-word), or None if nothing matches."""
+    column (whole-word), or None if nothing matches. MEMOISED per value so the
+    regex scan runs at most once per distinct territory value on a page."""
+    cache = ref_df.attrs.setdefault("_places_for_value", {})
+    if value in cache:
+        return cache[value]
     blob = _all_territory_blob(ref_df)
     present = blob.str.contains(r"\b" + re.escape(value) + r"\b", regex=True, na=False)
-    return set(ref_df.index[present]) if present.any() else None
+    result = set(ref_df.index[present]) if present.any() else None
+    cache[value] = result
+    return result
 
 
 # A level's centroid is trusted once it is backed by at least this many places;
@@ -369,41 +375,31 @@ def _places_for_value(ref_df, value):
 _MIN_CONTAINER_PLACES = 3
 
 
-def _value_centroid(ref_df, value):
-    """(centroid, place_count) for a named territory ``value`` — the median
-    (lat, lon) of every gazetteer place carrying it in any territorial column,
-    or (None, 0) if none do. MEMOISED per value on ``ref_df.attrs``: the
-    gazetteer scan (a regex over all rows) runs at most once per distinct value,
-    so a disambiguation page with many rows sharing a province does not re-scan
-    the same jurisdiccion/partido once per row."""
-    cache = ref_df.attrs.setdefault("_terr_centroid", {})
-    hit = cache.get(value)
-    if hit is not None:
-        return hit
-    ids = _places_for_value(ref_df, value)
-    result = (None, 0)
-    if ids:
-        gl, go = _ref_latlon_numeric(ref_df)
-        idx = list(ids)
-        clat = gl.loc[idx].dropna()
-        clon = go.loc[idx].dropna()
-        if len(clat) and len(clon):
-            result = ((float(clat.median()), float(clon.median())),
-                      min(len(clat), len(clon)))
-    cache[value] = result
-    return result
+def _centroid_of(ref_df, ids):
+    """Median (lat, lon) of the given gazetteer rows, or (None, count)."""
+    gl, go = _ref_latlon_numeric(ref_df)
+    idx = list(ids)
+    clat = gl.loc[idx].dropna()
+    clon = go.loc[idx].dropna()
+    if len(clat) and len(clon):
+        return (float(clat.median()), float(clon.median())), min(len(clat), len(clon))
+    return None, 0
 
 
 def row_reference_point(row, ref_df):
     """The (lat, lon) an input row is expected to sit near, for proximity ranking:
 
       1. the row's OWN coordinates (ref_lat / ref_lon) when it supplied them;
-      2. otherwise the median centroid of the FINEST territory the row names,
-         located by matching that value across ALL gazetteer territorial columns
-         (not just the same-named level) so a vocabulary mismatch — input
-         "Jurisdiccion Azangaro" vs gazetteer "Partido Azangaro" — still finds the
-         real, well-populated cluster. The median resists a few stray rows; a
-         level backed by < _MIN_CONTAINER_PLACES is only used as a last resort.
+      2. otherwise the median centroid of the gazetteer places that satisfy the
+         row's territorial context. Every level the row names (jurisdiccion,
+         obispado, region, …) is located across ALL gazetteer territorial columns
+         (so a vocabulary mismatch — input "Jurisdiccion Azangaro" vs gazetteer
+         "Partido Azangaro" — still finds the cluster), then those row-sets are
+         INTERSECTED from the finest level outward. A clue is only folded in while
+         the intersection stays backed by >= _MIN_CONTAINER_PLACES, so a second
+         clue PINS an ambiguous toponym — "Santa Fe" + "Obispado Buenos Aires"
+         lands in the Río de la Plata, not at same-named Santa Fe de Bogotá — yet
+         a clue that would wipe the set out (a mismatch) is simply skipped.
 
     Returns None when neither coordinates nor a locatable container is available.
     """
@@ -413,18 +409,33 @@ def row_reference_point(row, ref_df):
         return (lat, lon)
     if "lat" not in ref_df.columns or "lon" not in ref_df.columns:
         return None
-    weak = None  # a thin (< min) centroid, kept only if nothing better turns up
+
+    acc = None            # running intersection of clue row-sets (>= min)
+    weak = None           # a thin (< min) finest centroid, last-resort fallback
     for level, fields in _TERRITORY_LEVELS:
         val = _input_value_at_level(row, level, fields)
         if not val:
             continue
-        centroid, count = _value_centroid(ref_df, val)
-        if centroid is None:
+        ids = _places_for_value(ref_df, val)
+        if not ids:
             continue
-        if count >= _MIN_CONTAINER_PLACES:
+        if acc is None:
+            centroid, count = _centroid_of(ref_df, ids)
+            if count >= _MIN_CONTAINER_PLACES:
+                acc = ids
+            elif weak is None and centroid is not None:
+                weak = centroid
+            continue
+        nxt = acc & ids
+        # Fold this coarser clue in only if it keeps a well-populated cluster;
+        # otherwise it conflicts with (or doesn't refine) the finer context — skip it.
+        if len(nxt) >= _MIN_CONTAINER_PLACES:
+            acc = nxt
+
+    if acc is not None:
+        centroid, _ = _centroid_of(ref_df, acc)
+        if centroid is not None:
             return centroid
-        if weak is None:
-            weak = centroid
     return weak
 
 
