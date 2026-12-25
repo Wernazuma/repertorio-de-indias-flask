@@ -13,12 +13,9 @@
   'enc':       [url_for('enciclopedia.index'), 'Open the Encyclopedia →', false],
   'thesaurus': [url_for('enciclopedia.tesauro_index'), 'Open the Thesaurus →', false],
   'arca':      [url_for('arca_hub'), 'About ARCA →', false],
-  'hgis':      [url_for('atlas_page', slug='project-history'), 'About HGIS-Indias →', false],
   'datasets':  [url_for('datasets'), 'Browse datasets →', false],
   'bring':     [url_for('bring_your_data'), 'Start the workflow →', false],
-  'collab':    [url_for('collaborate'), 'Ways to collaborate →', false],
-  'news':      [url_for('news'), 'Read the news →', false],
-  'team':      [url_for('team'), 'Meet the team →', false]
+  'collab':    [url_for('collaborate'), 'Ways to collaborate →', false]
 } %}
 
 {% set cards = [
@@ -38,10 +35,6 @@
    'body': ['What ARCA is, where it comes from, and how it connects resources for the history of the Americas.'],
    'roles': {'general': 2, 'cs': 2, 'teacher': 3, 'peer': 3, 'inst': 1, 'dev': 3}},
 
-  {'title': 'Learn about HGIS-Indias', 'sym': 'hgis', 'link': 'hgis',
-   'body': ['The project behind the gazetteer: its scope, history, and the historical and technical methodology.'],
-   'roles': {'general': 2, 'cs': 2, 'teacher': 2, 'peer': 2, 'inst': 3, 'dev': 3}},
-
   {'title': 'Discover Datasets', 'sym': 'datasets', 'link': 'datasets',
    'body': ['Browse and download the open datasets that underpin ARCA, published on the Yale Dataverse.'],
    'roles': {'general': 3, 'teacher': 3, 'peer': 1, 'inst': 1, 'dev': 1}},
@@ -58,14 +51,6 @@
   {'title': 'Collaborate', 'sym': 'collaborate', 'link': 'collab',
    'body': ['Many ways to work with us — from light-touch contributions to partnerships. Filter the forms by your role.'],
    'roles': {'general': 2, 'cs': 1, 'teacher': 1, 'peer': 1, 'inst': 1, 'dev': 1}},
-
-  {'title': 'News / Blog', 'sym': 'news', 'link': 'news',
-   'body': ['Project news, releases, and posts about the data and the people behind it.'],
-   'roles': {'general': 2, 'cs': 2, 'teacher': 3, 'peer': 3, 'inst': 3, 'dev': 3}},
-
-  {'title': 'Meet the team / Contact', 'sym': 'team', 'link': 'team',
-   'body': ['Who we are, and how to reach us about collaboration, data, or anything else.'],
-   'roles': {'general': 3, 'cs': 3, 'teacher': 3, 'peer': 2, 'inst': 1, 'dev': 2}},
 ] %}
 
 {# --- card symbols (stroke inherits the accent) --- #}
@@ -79,8 +64,6 @@
   <circle cx="12" cy="24" r="4"/><circle cx="34" cy="13" r="4"/><circle cx="34" cy="35" r="4"/><path d="M16 22l14-7M16 26l14 7"/>
 {%- elif name == 'arca' -%}
   <circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="6"/>
-{%- elif name == 'hgis' -%}
-  <path d="M24 8 8 15l16 7 16-7Z"/><path d="M8 23l16 7 16-7"/><path d="M8 31l16 7 16-7"/>
 {%- elif name == 'datasets' -%}
   <ellipse cx="24" cy="12" rx="13" ry="5"/><path d="M11 12v12c0 2.8 5.8 5 13 5s13-2.2 13-5V12"/><path d="M11 24v12c0 2.8 5.8 5 13 5s13-2.2 13-5V24"/>
 {%- elif name == 'query' -%}
@@ -89,10 +72,6 @@
   <path d="M12 32v6h24v-6"/><path d="M24 31V10m0 0l-7 7m7-7l7 7"/>
 {%- elif name == 'collaborate' -%}
   <circle cx="19" cy="24" r="9"/><circle cx="29" cy="24" r="9"/>
-{%- elif name == 'news' -%}
-  <path d="M10 20v8l20 8V12L10 20Z"/><path d="M30 16v16l6 2V14Z"/><path d="M14 28v6a3 3 0 0 0 6 0v-2.5"/>
-{%- elif name == 'team' -%}
-  <circle cx="17" cy="18" r="5"/><path d="M8 34c0-6 4-9 9-9s9 3 9 9"/><circle cx="33" cy="20" r="4.5"/><path d="M25.5 34c0-5.5 3.5-8 7.5-8s7.5 2.5 7.5 8"/>
 {%- endif -%}
 </svg>
 {%- endmacro %}
@@ -163,12 +142,6 @@
   </button>
 </div>
 
-{# Quick-jump list: filled by JS when a role is chosen, to jump straight to a card. #}
-<nav class="role-quicklinks" id="interact-quicklinks" aria-label="Jump to a resource" hidden>
-  <span class="ql-label">Jump to</span>
-  <ul class="ql-list"></ul>
-</nav>
-
 <div class="section-head">
   <h1>Our resources</h1>
   <span class="rule"></span>
@@ -196,43 +169,15 @@
 <script>
 (function () {
   var grid = document.getElementById('interact-grid');
-  var hint = document.getElementById('interact-hint');
-  var quick = document.getElementById('interact-quicklinks');
-  var quickList = quick ? quick.querySelector('.ql-list') : null;
   var buttons = Array.prototype.slice.call(document.querySelectorAll('.role-btn'));
   var cards = Array.prototype.slice.call(grid.querySelectorAll('.interact-card'));
   cards.forEach(function (c, i) { c.dataset.order = i; });
   var active = null;
 
-  function fillQuicklinks(visible) {
-    if (!quickList) { return; }
-    quickList.innerHTML = '';
-    visible.forEach(function (card) {
-      var h3 = card.querySelector('h3');
-      var a = document.createElement('a');
-      a.href = '#' + card.id;
-      a.className = 'ql-link';
-      var label = card.id;
-      if (h3) {
-        var clone = h3.cloneNode(true);
-        var badge = clone.querySelector('.interact-badge');
-        if (badge) { badge.remove(); }
-        label = clone.textContent.replace(/\s+/g, ' ').trim();
-      }
-      a.textContent = label;
-      var li = document.createElement('li');
-      li.appendChild(a);
-      quickList.appendChild(li);
-    });
-    quick.hidden = visible.length === 0;
-  }
-
   function apply() {
     if (!active) {
       cards.sort(function (a, b) { return a.dataset.order - b.dataset.order; })
            .forEach(function (c) { c.classList.remove('is-hidden'); grid.appendChild(c); });
-      if (hint) { hint.style.display = ''; }
-      if (quick) { quick.hidden = true; }
       return;
     }
     var visible = cards.filter(function (c) { return c.dataset[active] != null; });
@@ -242,8 +187,6 @@
     });
     visible.forEach(function (c) { c.classList.remove('is-hidden'); grid.appendChild(c); });
     hidden.forEach(function (c) { c.classList.add('is-hidden'); });
-    if (hint) { hint.style.display = 'none'; }
-    fillQuicklinks(visible);
   }
 
   buttons.forEach(function (btn) {
