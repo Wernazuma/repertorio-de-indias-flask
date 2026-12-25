@@ -40,8 +40,8 @@
    'link': 'team', 'roles': {'peer': 2, 'dev': 3}},
 
   {'title': 'Contribute code & tooling', 'color': 'yellow', 'sym': 'code',
-   'body': ['ARCA and HGIS de las Indias are built in the open. If you write code, help improve the matching engine, the data converters, or the maps — or build open tooling around our IDs and data: a reconciliation client, analysis notebooks, a plugin for your GIS. Tell us what you want to build and we will help you plug in.'],
-   'link': 'team', 'roles': {'dev': 1, 'peer': 3}},
+   'body': ['ARCA and HGIS de las Indias are built in the open. Fork the repository to improve the matching engine, the data converters, or the maps — or build open tooling around our IDs and data: a reconciliation client, analysis notebooks, a plugin for your GIS. Tell us what you want to build and we will help you plug in.'],
+   'link': ['repo', 'team'], 'roles': {'dev': 1, 'peer': 3}},
 
   {'title': 'Suggest bibliography', 'color': 'green', 'sym': 'bibliography',
    'body': ['If you know of primary or secondary sources related/dedicated to a colonial space or place — like a manuscript map of a province, a historical description, or a chorographic/historical-geographic study, suggest it as additional bibliography.'],
@@ -209,7 +209,8 @@
   'enc':   [url_for('enciclopedia.index'), 'Encyclopedia →', false],
   'placesearch': [url_for('enciclopedia.place_search'), 'Search places →', false],
   'terrsearch':  [url_for('enciclopedia.territory_search'), 'Search territories →', false],
-  'edit':  ['https://ehess.maps.arcgis.com/apps/instant/webeditor/index.html?appid=1a34c29a53924737a68874bd3b7b13e9', 'Open the editor ↗', true]
+  'edit':  ['https://ehess.maps.arcgis.com/apps/instant/webeditor/index.html?appid=1a34c29a53924737a68874bd3b7b13e9', 'Open the editor ↗', true],
+  'repo':  ['https://github.com/Wernazuma/repertorio-de-indias-flask', 'Fork us on GitHub ↗', true]
 } %}
 
 <div class="card-grid duo" id="collab-grid">
