@@ -1478,16 +1478,18 @@ def territory_choice(prefix):
 
         if rowID is not None:
             mask = (df["rowID"] == rowID) & (df["phase_1a_outcome"] == "relegated")
-            # Optional: apply this adoption to EVERY still-relegated row that shares
-            # this row's label + reference territorial context, not just this one.
+            # Optional: apply THIS decision (adopt an ID, mark not-in-database, or
+            # reject) to EVERY still-relegated row that shares this row's label +
+            # reference territorial context, not just this one.
             apply_all = bool(request.form.get("apply_same_context"))
-            if action == "adopt" and apply_all:
+            if apply_all and action in ("adopt", "adopt_new", "reject"):
                 cur = df[df["rowID"] == rowID]
                 if not cur.empty:
                     ctx_cols = _ref_context_cols(df)
                     key = _ref_context_key(cur.iloc[0], ctx_cols)
                     same_ctx = df.apply(lambda r: _ref_context_key(r, ctx_cols) == key, axis=1)
                     mask = same_ctx & (df["phase_1a_outcome"] == "relegated")
+            bulk_n = int(mask.sum())
             if action == "adopt" and request.form.get("choice"):
                 try:
                     gz = int(request.form.get("choice"))
@@ -1496,7 +1498,6 @@ def territory_choice(prefix):
                 if gz is not None:
                     ref_df, _ = _load_gaz()
                     grow = ref_df[ref_df["_gz"] == gz]
-                    n_rows = int(mask.sum())
                     df.loc[mask, "gz_id"] = gz
                     df.loc[mask, "phase_1a_outcome"] = "adopted_relegated"
                     if not grow.empty:
@@ -1504,8 +1505,8 @@ def territory_choice(prefix):
                         df.loc[mask, "lugar_label"] = str(g0.get("lugar_label", "") or "")
                         df.loc[mask, "lugar_partido_generico"] = str(g0.get("lugar_partido_generico", "") or "")
                         df.loc[mask, "lugar_provincia_generica"] = str(g0.get("lugar_provincia_generica", "") or "")
-                    if apply_all and n_rows > 1:
-                        flash(f"Adopted Indias ID {gz} for {n_rows} rows sharing this label & territory context.")
+                    if apply_all and bulk_n > 1:
+                        flash(f"Adopted Indias ID {gz} for {bulk_n} rows sharing this label & territory context.")
                     decided = True
             elif action == "adopt_new":
                 # Place not in the database: manual coordinates + place type.
@@ -1518,11 +1519,15 @@ def territory_choice(prefix):
                     df.loc[mask, "manual_lat"] = lat
                     df.loc[mask, "manual_lon"] = lon
                     df.loc[mask, "manual_category"] = ptype
+                    if apply_all and bulk_n > 1:
+                        flash(f"Saved this new place for {bulk_n} rows sharing this label & territory context.")
                     decided = True
                 else:
                     flash("New place needs coordinates and a place type.")
             elif action == "reject":
                 df.loc[mask, "phase_1a_outcome"] = "rejected_relegated"
+                if apply_all and bulk_n > 1:
+                    flash(f"Rejected {bulk_n} rows sharing this label & territory context.")
                 decided = True
             # action == "skip": leave as relegated
 
@@ -1746,6 +1751,94 @@ def _derive_place(gz_id, start, end):
     return out
 
 
+def _coord_key(lat, lon):
+    """A hashable identity for a coordinate, tolerant of float noise. None when
+    either part is missing (so coordinate-less slices never merge together)."""
+    if lat is None or lon is None:
+        return None
+    return (round(float(lat), 6), round(float(lon), 6))
+
+
+def _derive_place_periods(gz_id, start, end):
+    """One or more coordinate *periods* for a gz_id over the row's [start, end].
+
+    gz_info_1 can hold several time-sliced coordinate records for one place. When
+    the row's temporal scope overlaps slices with DISTINCT coordinates, each
+    distinct coordinate becomes its own period, its validity clipped to the
+    overlap — so the caller can emit one output row per period. Example: a
+    1701-1750 row over slices 1701-1720 @X and 1721-1790 @Y yields 1701-1720 @X
+    and 1721-1750 @Y. Consecutive slices that share one coordinate are merged into
+    a single period (so an unchanging place still produces exactly one row, as
+    before), and the merged period carries the latest slice's attributes. When the
+    row has no time fields, the slices' own spans are used unclipped. Falls back to
+    the gz_entidades base entry (a single, undated period) when there is no
+    overlapping chronology.
+
+    Returns a non-empty list of dicts with the same keys as _derive_place plus
+    coord_start / coord_end (ints, or "" when unknown)."""
+    g = _gzinfo()
+    sl = g[g["_gz"] == gz_id]
+    if not sl.empty:
+        sub = sl
+        if start is not None and end is not None:
+            sub = sl[(sl["_start"] <= end) & (sl["_end"] >= start)]
+        if not sub.empty:
+            sub = sub.sort_values(["_start", "_end"])
+            periods = []
+            for _, s in sub.iterrows():
+                lat = _to_coord(s.get("lat"))
+                lon = _to_coord(s.get("lon"))
+                s0, e0 = _to_year(s.get("_start")), _to_year(s.get("_end"))
+                cs = max(s0, start) if (s0 is not None and start is not None) else (start if start is not None else s0)
+                ce = min(e0, end) if (e0 is not None and end is not None) else (end if end is not None else e0)
+                attrs = dict(
+                    cert=str(s.get("cert", "") or ""),
+                    iglesia_cat=str(s.get("iglesia_cat", "") or ""),
+                    categoria=str(s.get("categoria", "") or ""),
+                    categoria_esp=str(s.get("categoria_especial", "") or ""),
+                )
+                key = _coord_key(lat, lon)
+                if periods and key is not None and periods[-1]["_key"] == key:
+                    # Same coordinate as the previous slice: extend its validity
+                    # window and adopt the later slice's attributes.
+                    prev = periods[-1]
+                    if cs is not None and (prev["coord_start"] == "" or cs < prev["coord_start"]):
+                        prev["coord_start"] = cs
+                    if ce is not None and (prev["coord_end"] == "" or ce > prev["coord_end"]):
+                        prev["coord_end"] = ce
+                    prev.update(attrs)
+                    continue
+                periods.append({
+                    "_key": key,
+                    "lat_y": lat if lat is not None else "",
+                    "lon_x": lon if lon is not None else "",
+                    "source": "gz_info_1",
+                    "coord_start": cs if cs is not None else "",
+                    "coord_end": ce if ce is not None else "",
+                    **attrs,
+                })
+            for p in periods:
+                p.pop("_key", None)
+            if periods:
+                return periods
+
+    # Fallback: gz_entidades base (no overlapping chronology) -> one period.
+    base = {"lat_y": "", "lon_x": "", "cert": "", "iglesia_cat": "",
+            "categoria": "", "categoria_esp": "", "source": "none",
+            "coord_start": "", "coord_end": ""}
+    ent = _entidades()
+    er = ent[pd.to_numeric(ent["gz_id"], errors="coerce") == gz_id]
+    if not er.empty:
+        e0 = er.iloc[0]
+        base.update(
+            lat_y=_to_coord(e0.get("lat")) or "",
+            lon_x=_to_coord(e0.get("lon")) or "",
+            categoria=str(e0.get("categoria", "") or ""),
+            source="gz_entidades",
+        )
+    return [base]
+
+
 # The citation users must confirm before download, and that ships in every bundle.
 ARCA_CITATION = ("Geodata from HGIS-Indias, retrieved with ARCA workflow "
                  "(www.hgis-indias.net)")
@@ -1792,12 +1885,15 @@ def _with_coord_names(add_df, base_cols):
     """Rename the matched-coordinate columns (internal lat_y/lon_x, where y=lat
     and x=lon) to friendly output names for the results CSV: ``lat``/``lon``,
     or ``matched_lat``/``matched_lon`` when the user's own table already has a
-    lat or lon column, so nothing silently collides on the merge."""
-    lat_name, lon_name = "lat", "lon"
+    lat or lon column, so nothing silently collides on the merge. The temporal
+    validity columns coord_start/coord_end are likewise prefixed if they would
+    collide with a user column."""
     low = {str(c).strip().lower() for c in base_cols}
-    if "lat" in low or "lon" in low:
-        lat_name, lon_name = "matched_lat", "matched_lon"
-    return add_df.rename(columns={"lat_y": lat_name, "lon_x": lon_name})
+    ren = {}
+    ren["lat_y"], ren["lon_x"] = ("matched_lat", "matched_lon") if ("lat" in low or "lon" in low) else ("lat", "lon")
+    for c in ("coord_start", "coord_end"):
+        ren[c] = f"matched_{c}" if c in low else c
+    return add_df.rename(columns={k: v for k, v in ren.items() if k in add_df.columns})
 
 
 def _find_formatted(prefix):
@@ -1818,7 +1914,8 @@ def _resolve_rows(proc):
         s = _to_year(grp["ref_START"].iloc[0]) if "ref_START" in grp.columns else None
         e = _to_year(grp["ref_END"].iloc[0]) if "ref_END" in grp.columns else None
         rec = {"ID": _rid(rid), "gz_id": "", "lat_y": "", "lon_x": "", "cert": "",
-               "iglesia_cat": "", "categoria": "", "categoria_esp": ""}
+               "iglesia_cat": "", "categoria": "", "categoria_esp": "",
+               "coord_start": "", "coord_end": ""}
 
         manual = grp[grp["phase_1a_outcome"] == "manual_new"]
         adopted = grp[grp["phase_1a_outcome"].isin(ADOPTED_OUTCOMES) & grp["_gz"].notna()]
@@ -1829,13 +1926,21 @@ def _resolve_rows(proc):
                 lon_x=_to_coord(m.get("manual_lon")) or "",
                 categoria=str(m.get("manual_category", "") or ""),
             )
+            records.append(rec)
         elif not adopted.empty:
             gz = int(adopted["_gz"].iloc[0])
-            d = _derive_place(gz, s, e)
-            rec.update(gz_id=gz, lat_y=d["lat_y"], lon_x=d["lon_x"], cert=d["cert"],
-                       iglesia_cat=d["iglesia_cat"], categoria=d["categoria"],
-                       categoria_esp=d["categoria_esp"])
-        records.append(rec)
+            # A gz_id may resolve to several distinct coordinate periods across the
+            # row's time span -> one output row per period (same ID, duplicated),
+            # each clipped to its overlap via coord_start / coord_end.
+            for d in _derive_place_periods(gz, s, e):
+                r = dict(rec)
+                r.update(gz_id=gz, lat_y=d["lat_y"], lon_x=d["lon_x"], cert=d["cert"],
+                         iglesia_cat=d["iglesia_cat"], categoria=d["categoria"],
+                         categoria_esp=d["categoria_esp"],
+                         coord_start=d["coord_start"], coord_end=d["coord_end"])
+                records.append(r)
+        else:
+            records.append(rec)
     return pd.DataFrame(records)
 
 
@@ -1846,7 +1951,8 @@ def _build_export(prefix, opt_fields):
     _norm_rowid(proc)
 
     resolved = _resolve_rows(proc)
-    cols = ["ID", "gz_id", "lat_y", "lon_x"] + [f for f in opt_fields if f in OPTIONAL_EXPORT_FIELDS]
+    cols = (["ID", "gz_id", "lat_y", "lon_x", "coord_start", "coord_end"]
+            + [f for f in opt_fields if f in OPTIONAL_EXPORT_FIELDS])
     add_df = resolved[cols]
 
     outdir = os.path.join(UPLOAD_FOLDER, "results", prefix)
@@ -1924,10 +2030,13 @@ def _build_export(prefix, opt_fields):
             z.write(os.path.join(outdir, fn), arcname=fn)
     buf.seek(0)
 
+    # Stats count input places (unique IDs), not the possibly-split output rows.
+    by_id = resolved.drop_duplicates("ID")
     stats = {
-        "total": len(resolved),
-        "with_gz": int((resolved["gz_id"].astype(str).str.strip() != "").sum()),
-        "with_coords": int((resolved["lat_y"].astype(str).str.strip() != "").sum()),
+        "total": int(by_id.shape[0]),
+        "with_gz": int((by_id["gz_id"].astype(str).str.strip() != "").sum()),
+        "with_coords": int((by_id["lat_y"].astype(str).str.strip() != "").sum()),
+        "split_rows": int(len(resolved) - by_id.shape[0]),
         "files": written,
         "formatted_used": os.path.basename(fmt_path) if fmt_path else None,
     }

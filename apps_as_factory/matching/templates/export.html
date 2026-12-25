@@ -64,9 +64,12 @@
       <div class="card">
         <h3>Fields to add to your table</h3>
         <p class="mand">Always added: <code>gz_id</code> · <code>lat</code> · <code>lon</code>
+          · <code>coord_start</code> · <code>coord_end</code>
           <span class="desc">— the matched coordinates (the HGIS place, or the point you
-          placed for a place not in the database). Named <code>matched_lat</code>/<code>matched_lon</code>
-          if your table already has a lat/lon column.</span></p>
+          placed for a place not in the database) and the years those coordinates are
+          valid for. Named <code>matched_lat</code>/<code>matched_lon</code> (and
+          <code>matched_coord_start</code>/<code>matched_coord_end</code>) if your table
+          already has a column of that name.</span></p>
         <div class="opt">
           <label><input type="checkbox" name="cert" value="1" {% if form.get('cert') %}checked{% endif %}> cert <span class="desc">— coordinate certainty</span></label>
           <label><input type="checkbox" name="iglesia_cat" value="1" {% if form.get('iglesia_cat') %}checked{% endif %}> iglesia_cat <span class="desc">— church status</span></label>
@@ -74,8 +77,11 @@
           <label><input type="checkbox" name="categoria_esp" value="1" {% if form.get('categoria_esp') %}checked{% endif %}> categoria_esp <span class="desc">— subcategory</span></label>
         </div>
         <p class="note">
-          Coordinates are taken from the manual input, else the latest <code>gz_info_1</code> slice
+          Coordinates are taken from the manual input, else the <code>gz_info_1</code> slices
           overlapping the row's date range, else <code>gz_entidades</code>.
+          When a place sits at <b>different coordinates in different periods</b> within a
+          row's date range, that row is <b>duplicated</b> — one row per period, with
+          <code>coord_start</code>/<code>coord_end</code> clipped to the overlap.
         </p>
       </div>
 

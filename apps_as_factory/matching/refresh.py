@@ -51,7 +51,8 @@ import pandas as pd
 # --- columns the export builders ADD on top of the user's own table. Stripping
 #     exactly these from a published results CSV recovers the original base table
 #     that the builder merged onto, so we can re-run the merge with fresh coords.
-_PLACES_NON_COORD = ["gz_id", "cert", "iglesia_cat", "categoria", "categoria_esp"]
+_PLACES_NON_COORD = ["gz_id", "cert", "iglesia_cat", "categoria", "categoria_esp",
+                     "coord_start", "coord_end", "matched_coord_start", "matched_coord_end"]
 _TERR_NON_COORD = ["entidad_id", "nivel", "tipo", "start", "end"]
 # The coordinate pair has been named differently over time; detect which one a
 # bundle actually used (so a user's OWN lat/lon column is never mistaken for it).
@@ -87,9 +88,18 @@ def _added_columns(cols, domain):
 
 def _reconstruct_base(results_df, domain):
     """Drop the builder-added columns from a published results CSV, recovering the
-    user's original (formatted or original) base table the builder merged onto."""
+    user's original (formatted or original) base table the builder merged onto.
+
+    A places export may DUPLICATE a row when its place sits at distinct
+    coordinates in distinct periods (see routes._derive_place_periods). Those
+    duplicates differ only in the coordinate/period columns just stripped, so
+    they collapse to one row per input place — which is exactly the base the
+    builder needs to merge onto again (otherwise re-merging would cross-product)."""
     drop = _added_columns(results_df.columns, domain)
-    return results_df.drop(columns=drop, errors="ignore")
+    base = results_df.drop(columns=drop, errors="ignore")
+    if domain == "places":
+        base = base.drop_duplicates().reset_index(drop=True)
+    return base
 
 
 def _domain_of(names):
