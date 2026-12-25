@@ -28,11 +28,11 @@
       <p><a href="#dataverse">Jump to Dataverse →</a></p>
     </section>
     <section class="card da-route">
-      <span class="eyebrow">For custom slices</span>
-      <h2>Live filtered exports</h2>
-      <p>Pull a CSV of exactly the places or territories you need — filtered by name,
-        region, type, period and more — straight from a URL.</p>
-      <p><a href="#exports">Jump to filtered exports →</a></p>
+      <span class="eyebrow">For custom slices &amp; code</span>
+      <h2>Query it yourself</h2>
+      <p>Pull exactly the places, territories, officials or external IDs you need — as
+        CSV straight from a URL, or as <a href="#api">JSON from the API</a>.</p>
+      <p><a href="#exports">Filtered exports →</a> · <a href="#api">JSON API →</a></p>
     </section>
   </div>
 
@@ -123,6 +123,46 @@
     parameters (<code>region</code>, <code>terr_level</code>) are passed more than once,
     e.g. <code>&amp;region=PER&amp;region=QUI</code>.</p>
 
+  {# ---- JSON API ---- #}
+  <div class="section-head" id="api">
+    <h2>JSON API (v1)</h2>
+    <span class="rule"></span>
+  </div>
+  <p>For programmatic use there is a read-only JSON API under <code>/api/v1/</code>. It
+    covers places and territories (the same filters as the CSV exports, but as proper
+    JSON with dot-decimal coordinates), plus <strong>officials/administrators</strong> and
+    <strong>external identifiers</strong>. Every list response is
+    <code>{ "meta": {total, count, limit, offset}, "results": [ … ] }</code>; page with
+    <code>limit</code> &amp; <code>offset</code> (default {{ 1000 }}, max {{ 5000 }} per
+    request). Start at the self-describing index:</p>
+  <pre class="code-block"><code>{{ BASE }}{{ url_for('api.index') }}</code></pre>
+
+  <div class="table-scroll">
+    <table class="arca">
+      <thead><tr><th>Endpoint</th><th>Returns</th><th>Key parameters</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET /api/v1/places</code></td><td>Places (settlements)</td><td>as the places CSV: <code>name</code>, <code>region</code>, <code>terr_name</code>, <code>terr_level</code>, <code>category</code>, <code>church_category</code>, <code>religious_order</code>, <code>year_start</code>/<code>year_end</code></td></tr>
+        <tr><td><code>GET /api/v1/territories</code></td><td>Territories</td><td>as the territory CSV: <code>name</code>, <code>region</code>, <code>tipo</code>, <code>Entidad</code>, <code>year</code>/<code>year_start</code>/<code>year_end</code></td></tr>
+        <tr><td><code>GET /api/v1/officials</code></td><td>Administrators (people)</td><td><code>name</code> (w/ <code>OR</code>), <code>religious_order</code>, <code>active_year</code>, <code>birth_year</code>, <code>death_year</code>; <code>include=offices</code></td></tr>
+        <tr><td><code>GET /api/v1/officials/&lt;id&gt;</code></td><td>One person + offices + external IDs</td><td>—</td></tr>
+        <tr><td><code>GET /api/v1/offices</code></td><td>Tenures — administrators <em>of a territory</em></td><td><code>territory</code> (id or name), <code>title</code>, <code>year</code>/<code>year_start</code>/<code>year_end</code></td></tr>
+        <tr><td><code>GET /api/v1/foreignkeys</code></td><td>External IDs for a record</td><td><code>gz_id=</code> or <code>official_id=</code></td></tr>
+        <tr><td><code>GET /api/v1/resolve</code></td><td>External ID → ARCA place (reconciliation)</td><td><code>id=whg:167886</code> or <code>site=</code>&amp;<code>foreign_id=</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="code-label">Bishops of the diocese of Cuzco (tenure-centric)</p>
+  <pre class="code-block"><code>curl "{{ BASE }}{{ url_for('api.offices') }}?territory=OBPECU00"</code></pre>
+  <p class="code-label">Resolve a World Historical Gazetteer id to an ARCA place</p>
+  <pre class="code-block"><code>curl "{{ BASE }}{{ url_for('api.resolve') }}?id=whg:167886"</code></pre>
+
+  <p class="da-muted">External authorities covered by <code>/foreignkeys</code> and
+    <code>/resolve</code> include the World Historical Gazetteer (<code>whg</code>),
+    Wikidata (<code>wd</code>), Getty TGN (<code>tgn</code>), GeoNames (<code>gn</code>),
+    VIAF and the Library of Congress. The API is open with no key — please cache
+    results and avoid tight request loops; responses are capped per request.</p>
+
   {# ---- Browse interactively ---- #}
   <div class="section-head">
     <h2>Browse it interactively</h2>
@@ -179,10 +219,11 @@
     <h2>On the roadmap</h2>
     <span class="rule"></span>
   </div>
-  <p>A structured JSON / REST query API, and a reconciliation endpoint (for tools like
-    OpenRefine), are planned so the gazetteer can be queried and matched against
-    programmatically. If that would help your work, we&rsquo;d like to hear how you&rsquo;d
-    use it — <a href="{{ url_for('team') }}">get in touch</a> or
+  <p>The <a href="#api">JSON API</a> and a basic reconciliation lookup
+    (<code>/resolve</code>) are now available. Still planned: a full OpenRefine
+    reconciliation service and richer query options. If a particular query or format
+    would help your work, we&rsquo;d like to hear how you&rsquo;d use it —
+    <a href="{{ url_for('team') }}">get in touch</a> or
     <a href="{{ url_for('collaborate') }}">see other ways to collaborate</a>.</p>
 
 </div>

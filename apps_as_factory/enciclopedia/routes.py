@@ -1493,16 +1493,31 @@ def category_detail(gz_id):
 #######################
 ### Download routes ###
 #######################
-@bp.route('/territory/download', methods=['GET'])
-def territory_download():
+def _slice_rows(rows, args):
+    """Optional limit/offset for the CSV download views (default: return all).
+    The JSON API has its own capped paginate(); here nothing is dropped unless
+    the caller explicitly passes limit/offset."""
+    offset = args.get('offset', type=int) or 0
+    if offset > 0:
+        rows = rows[offset:]
+    limit = args.get('limit', type=int)
+    if limit is not None and limit >= 0:
+        rows = rows[:limit]
+    return rows
+
+
+def query_territories(args):
+    """Filter territories by the same parameters as the /territory/download and
+    /territory/search views. Returns the list of output rows (Entidad_ID, tipo,
+    Label, REG, START, END_, Nivel) — shared by the CSV view and the JSON API."""
     # Extract search parameters
-    name_query = request.args.get('name', '').strip()
-    region = request.args.get('region', '').strip()
-    tipo = request.args.get('tipo', '').strip()
-    entidad = request.args.get('Entidad', '').strip()
-    year_start = request.args.get('year_start', type=int)
-    year_end = request.args.get('year_end', type=int)
-    year = request.args.get('year', type=int)
+    name_query = args.get('name', '').strip()
+    region = args.get('region', '').strip()
+    tipo = args.get('tipo', '').strip()
+    entidad = args.get('Entidad', '').strip()
+    year_start = args.get('year_start', type=int)
+    year_end = args.get('year_end', type=int)
+    year = args.get('year', type=int)
 
     if year is not None:
         year_start = year_end = year
@@ -1590,6 +1605,13 @@ def territory_download():
                 'Nivel': territory.get('Nivel_default', '')
             })
 
+    return final_rows
+
+
+@bp.route('/territory/download', methods=['GET'])
+def territory_download():
+    final_rows = _slice_rows(query_territories(request.args), request.args)
+
     # Create CSV in memory
     output = StringIO()
     writer = csv.DictWriter(output, fieldnames=['Entidad_ID', 'tipo', 'Label', 'REG', 'START', 'END_', 'Nivel'], delimiter=';')
@@ -1603,8 +1625,11 @@ def territory_download():
     return response
 
 
-@bp.route('/place/download', methods=['GET'])
-def place_download():
+def query_places(args):
+    """Filter places by the same parameters as the /place/download and
+    /place/search views. Returns the matching gz_info_csv rows (unformatted, in
+    source order) — shared by the CSV view and the JSON API, which format them
+    differently."""
     normalization_cache = {}
 
     def cached_normalize(text):
@@ -1615,17 +1640,17 @@ def place_download():
         return normalization_cache[text]
 
     # Retrieve search parameters
-    name_query = request.args.get('name', '').strip()
-    terr_name = request.args.get('terr_name', '').strip()
-    terr_levels = [l.strip() for l in request.args.getlist('terr_level') if l.strip()]
+    name_query = args.get('name', '').strip()
+    terr_name = args.get('terr_name', '').strip()
+    terr_levels = [l.strip() for l in args.getlist('terr_level') if l.strip()]
     # Generic region narrows by the PLACE's own region code (not the territory's).
-    place_regions = [r.strip() for r in request.args.getlist('region') if r.strip()]
-    year_start = request.args.get('year_start', type=int)
-    year_end = request.args.get('year_end', type=int)
-    category_query = request.args.get('category', '').strip()
-    subcategory_query = request.args.get('subcategory', '').strip()
-    church_category = request.args.get('church_category', '').strip()
-    religious_order = request.args.get('religious_order', '').strip()
+    place_regions = [r.strip() for r in args.getlist('region') if r.strip()]
+    year_start = args.get('year_start', type=int)
+    year_end = args.get('year_end', type=int)
+    category_query = args.get('category', '').strip()
+    subcategory_query = args.get('subcategory', '').strip()
+    church_category = args.get('church_category', '').strip()
+    religious_order = args.get('religious_order', '').strip()
 
     church_category_mappings = {
         'curatos': ['Curato', 'Parroquia', 'Vicaria', 'Sagrario'],
@@ -1694,6 +1719,20 @@ def place_download():
         matching_gz_ids = _places_for_territories(match_ents, matching_gz_ids,
                                                   year_start, year_end)
 
+    # Return the matching gz_info rows in source order (unformatted).
+    return [row for row in gz_info_csv if row.get('gz_id') in matching_gz_ids]
+
+
+# Columns exported by the place CSV download (and the place JSON serializer).
+PLACE_EXPORT_FIELDS = ['gz_id', 'label', 'nombre', 'categoria', 'categoria_especial',
+                       'iglesia_cat', 'servido_por', 'start', 'start_ex', 'end_',
+                       'end_ex', 'lat', 'lon', 'cert']
+
+
+@bp.route('/place/download', methods=['GET'])
+def place_download():
+    rows = _slice_rows(query_places(request.args), request.args)
+
     # Helper function to convert values with proper data types
     def format_value_with_type(key, value):
         if not value or value == '':
@@ -1725,22 +1764,17 @@ def place_download():
         else:
             return convert_decimal_commas(value)
 
-    # Step 4: Build final data from gz_info_csv for matching gz_ids
+    # Step 4: Build final data from the matching rows
     final_rows = []
-    for row in gz_info_csv:
-        if row.get('gz_id') in matching_gz_ids:
-            formatted_row = {}
-            for key in ['gz_id', 'label', 'nombre', 'categoria', 'categoria_especial', 
-                       'iglesia_cat', 'servido_por', 'start', 'start_ex', 'end_', 
-                       'end_ex', 'lat', 'lon', 'cert']:
-                formatted_row[key] = format_value_with_type(key, row.get(key, ''))
-            final_rows.append(formatted_row)
+    for row in rows:
+        formatted_row = {}
+        for key in PLACE_EXPORT_FIELDS:
+            formatted_row[key] = format_value_with_type(key, row.get(key, ''))
+        final_rows.append(formatted_row)
 
     # Create CSV with the requested fields
     output = StringIO()
-    fieldnames = ['gz_id', 'label', 'nombre', 'categoria', 'categoria_especial', 
-                  'iglesia_cat', 'servido_por', 'start', 'start_ex', 'end_', 
-                  'end_ex', 'lat', 'lon', 'cert']
+    fieldnames = PLACE_EXPORT_FIELDS
     writer = csv.DictWriter(output, fieldnames=fieldnames, delimiter=';')
     writer.writeheader()
     for row in final_rows:

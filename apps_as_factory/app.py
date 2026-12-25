@@ -117,11 +117,13 @@ def create_app():
     app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
     # Blueprints importieren und registrieren
     from enciclopedia import bp as enciclopedia_bp
+    from enciclopedia.api import api_bp
     from matching import bp as matching_bp
     from orientation import bp as orientation_bp
     from transform import bp as transform_bp
 
     app.register_blueprint(enciclopedia_bp, url_prefix="/apps/enciclopedia")
+    app.register_blueprint(api_bp, url_prefix="/api/v1")
     app.register_blueprint(matching_bp, url_prefix="/matching")
     app.register_blueprint(orientation_bp, url_prefix="/orientation")
     app.register_blueprint(transform_bp, url_prefix="/transform")
