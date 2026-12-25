@@ -192,7 +192,7 @@ p { margin: 0; }
 
 .section-head { display: flex; align-items: baseline; gap: var(--sp-3);
   margin-bottom: var(--sp-3); flex-wrap: wrap; }
-.section-head h2 { font-size: var(--step-2); }
+.section-head h1, .section-head h2 { font-size: var(--step-2); }
 .rule { flex: 1; height: 1px; background: var(--border-strong);
   align-self: center; min-width: 40px; }
 
