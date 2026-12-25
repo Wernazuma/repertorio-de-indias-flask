@@ -101,11 +101,10 @@
 <div class="hero hero-compact">
   <span class="eyebrow">Interact</span>
   <h1>Use our resources</h1>
-  <p class="lead">Everything you can do with ARCA and HGIS de las Indias — explore,
-    use the data, or contribute. Pick your role to see what fits you best.</p>
+  <p class="lead">Pick your role and see what you can do here.</p>
 </div>
 
-<div class="role-filter" role="group" aria-label="Filter by role">
+<div class="role-filter role-filter--six" role="group" aria-label="Filter by role">
   <button type="button" class="role-btn" data-role="general" aria-pressed="false">
     <svg viewBox="0 0 48 48" aria-hidden="true">
       <circle cx="24" cy="24" r="16"/>
@@ -161,12 +160,9 @@
       <polyline points="30,16 38,24 30,32"/>
       <line x1="27" y1="13" x2="21" y2="35"/>
     </svg>
-    <span class="role-name">Data Scientist</span>
-    <span class="role-sub">Developer / Digital Humanist</span>
+    <span class="role-name">Developer</span>
   </button>
 </div>
-<p class="role-hint" id="interact-hint">Showing everything. Choose a role above to see
-  what fits it best, most relevant first.</p>
 
 {# Quick-jump list: filled by JS when a role is chosen, to jump straight to a card. #}
 <nav class="role-quicklinks" id="interact-quicklinks" aria-label="Jump to a resource" hidden>
@@ -231,7 +227,7 @@
     if (!active) {
       cards.sort(function (a, b) { return a.dataset.order - b.dataset.order; })
            .forEach(function (c) { c.classList.remove('is-hidden'); grid.appendChild(c); });
-      hint.style.display = '';
+      if (hint) { hint.style.display = ''; }
       if (quick) { quick.hidden = true; }
       return;
     }
@@ -242,7 +238,7 @@
     });
     visible.forEach(function (c) { c.classList.remove('is-hidden'); grid.appendChild(c); });
     hidden.forEach(function (c) { c.classList.add('is-hidden'); });
-    hint.style.display = 'none';
+    if (hint) { hint.style.display = 'none'; }
     fillQuicklinks(visible);
   }
 

@@ -297,6 +297,11 @@ p { margin: 0; }
 .role-btn[aria-pressed="true"] { border-color: var(--accent);
   background: var(--surface-2); box-shadow: var(--shadow); }
 .role-hint { color: var(--muted); font-size: var(--step--1); margin: 0 0 var(--sp-3); }
+/* six-role filter: all in one row on wide screens, 3-per-row (3+3) below */
+.role-filter--six { display: grid; grid-template-columns: repeat(6, 1fr); align-items: stretch; }
+.role-filter--six .role-btn { min-width: 0; }
+@media (max-width: 860px) { .role-filter--six { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 460px) { .role-filter--six { grid-template-columns: repeat(2, 1fr); } }
 
 /* quick-jump list: shown (via JS) once a role is picked, to jump to a card */
 .role-quicklinks { display: flex; flex-wrap: wrap; align-items: baseline;
