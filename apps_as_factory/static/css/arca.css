@@ -303,6 +303,33 @@ p { margin: 0; }
 @media (max-width: 860px) { .role-filter--six { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 460px) { .role-filter--six { grid-template-columns: repeat(2, 1fr); } }
 
+/* --- data-access / documentation page --- */
+.doc-prose { max-width: 52rem; }
+.doc-prose p { margin: 0 0 var(--sp-3); }
+.doc-prose h3 { font-size: var(--step-1); margin: var(--sp-4) 0 var(--sp-2); }
+.doc-prose .section-head { margin-top: var(--sp-5); }
+.doc-prose code { font-family: var(--mono); font-size: .88em;
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 5px; padding: .08em .35em; }
+.da-grid { display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-4); margin: var(--sp-2) 0 var(--sp-4); }
+@media (max-width: 620px) { .da-grid { grid-template-columns: 1fr; } }
+.da-route h2 { font-size: var(--step-1); margin: 4px 0 var(--sp-2); }
+.da-route .eyebrow { color: var(--accent); }
+.da-route p:last-child { margin-bottom: 0; }
+.da-note { border-left: 3px solid var(--accent); background: var(--surface-2);
+  padding: var(--sp-3) var(--sp-4); border-radius: 0 var(--radius) var(--radius) 0; }
+.da-muted { color: var(--muted); font-size: var(--step--1); }
+.code-label { font-size: var(--step--1); color: var(--muted); font-weight: 600;
+  margin-bottom: 4px !important; }
+pre.code-block { font-family: var(--mono); font-size: .86rem; line-height: 1.5;
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: var(--sp-3); overflow-x: auto;
+  margin: 0 0 var(--sp-4); }
+pre.code-block code { background: none; border: 0; padding: 0; font-size: inherit;
+  white-space: pre; }
+.doc-prose .table-scroll { margin: 0 0 var(--sp-4); }
+
 /* quick-jump list: shown (via JS) once a role is picked, to jump to a card */
 .role-quicklinks { display: flex; flex-wrap: wrap; align-items: baseline;
   gap: 6px 16px; margin: 0 0 var(--sp-3); padding: var(--sp-2) var(--sp-3);

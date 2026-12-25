@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+{% set active = 'datasets' %}
+{% block title %}Access &amp; retrieve data — ARCA{% endblock %}
+
+{# Canonical base used in copy-paste examples (the live site). #}
+{% set BASE = 'https://www.hgis-indias.net' %}
+{% set place_dl = url_for('enciclopedia.place_download') %}
+{% set terr_dl = url_for('enciclopedia.territory_download') %}
+
+{% block content %}
+<div class="hero hero-compact">
+  <span class="eyebrow">Data</span>
+  <h1>Access &amp; retrieve the data</h1>
+  <p class="lead">Everything behind ARCA and HGIS de las Indias is open. Here are the
+    practical ways to get it — as citable bundles, as live filtered slices, or as
+    stable links you can cite.</p>
+</div>
+
+<div class="doc-prose">
+
+  {# ---- At a glance ---- #}
+  <div class="da-grid">
+    <section class="card da-route">
+      <span class="eyebrow">For reuse &amp; citation</span>
+      <h2>Bulk datasets</h2>
+      <p>Download complete, versioned, citable datasets (with DOIs) from the
+        Indias collection on the Yale Dataverse.</p>
+      <p><a href="#dataverse">Jump to Dataverse →</a></p>
+    </section>
+    <section class="card da-route">
+      <span class="eyebrow">For custom slices</span>
+      <h2>Live filtered exports</h2>
+      <p>Pull a CSV of exactly the places or territories you need — filtered by name,
+        region, type, period and more — straight from a URL.</p>
+      <p><a href="#exports">Jump to filtered exports →</a></p>
+    </section>
+  </div>
+
+  <p class="da-note">All ARCA data is published under
+    <strong>CC-BY-SA 4.0</strong>. Please cite:
+    <em>&ldquo;Geodata from HGIS-Indias, retrieved with ARCA workflow
+    (www.hgis-indias.net)&rdquo;</em>, plus the DOI of any specific Dataverse dataset
+    you use.</p>
+
+  {# ---- Dataverse ---- #}
+  <div class="section-head" id="dataverse">
+    <h2>Bulk datasets — Yale Dataverse</h2>
+    <span class="rule"></span>
+  </div>
+  <p>The gazetteer, territorial geometries and prosopographical tables that power the
+    Encyclopedia and Atlas are published as citable datasets in the
+    <a href="https://dataverse.yale.edu/dataverse/indias-hgis" target="_blank" rel="noopener">Indias
+    collection on the Yale Dataverse ↗</a>. Each dataset has a landing page, a DOI, and
+    downloadable files; open the dataset you want and use the <strong>Download</strong>
+    button (whole dataset or individual files).</p>
+
+  <p>Dataverse also exposes a full REST API, so you can list and fetch datasets
+    programmatically. A few starting points:</p>
+
+  <p class="code-label">Search within the Indias collection</p>
+  <pre class="code-block"><code>https://dataverse.yale.edu/api/search?q=*&amp;subtree=indias-hgis</code></pre>
+
+  <p class="code-label">Download a file by its persistent id (get the DOI from the dataset page)</p>
+  <pre class="code-block"><code>curl -L "https://dataverse.yale.edu/api/access/datafile/:persistentId?persistentId=doi:XX.XXXX/XXXXXX" -o dataset.zip</code></pre>
+
+  <p class="da-muted">See the <a href="https://guides.dataverse.org/en/latest/api/" target="_blank" rel="noopener">Dataverse
+    API guides ↗</a> for the full Search API and Data Access API. DOIs are the stable,
+    citable identifier — prefer them over direct links.</p>
+
+  {# ---- Live filtered exports ---- #}
+  <div class="section-head" id="exports">
+    <h2>Live filtered exports (CSV)</h2>
+    <span class="rule"></span>
+  </div>
+  <p>Two endpoints return a <strong>live CSV slice</strong> of the current gazetteer,
+    driven entirely by URL parameters — no login, no key. They return exactly what the
+    Encyclopedia&rsquo;s search &amp; download would, so you can build a query in the
+    <a href="{{ url_for('enciclopedia.index') }}">Encyclopedia search</a> first, then
+    reuse or script the URL. All filters are optional and combine with AND; omitting
+    them returns everything.</p>
+
+  <h3>Places — <code>/apps/enciclopedia/place/download</code></h3>
+  <div class="table-scroll">
+    <table class="arca">
+      <thead><tr><th>Parameter</th><th>Meaning</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><code>name</code></td><td>Place name / variant (substring). Combine alternatives with <code>OR</code>.</td><td><code>Cuzco OR Cusco</code></td></tr>
+        <tr><td><code>region</code></td><td>Place&rsquo;s own region code. Repeatable.</td><td><code>region=PER</code></td></tr>
+        <tr><td><code>terr_name</code></td><td>Restrict to places within a territory (by name).</td><td><code>Tlaxcala</code></td></tr>
+        <tr><td><code>terr_level</code></td><td>Territory level to match against. Repeatable.</td><td><code>Obispado</code></td></tr>
+        <tr><td><code>category</code></td><td>Place category.</td><td><code>Ciudad</code>, <code>Villa</code>, <code>Pueblo</code></td></tr>
+        <tr><td><code>subcategory</code></td><td>Special category (depends on category).</td><td>—</td></tr>
+        <tr><td><code>church_category</code></td><td>Ecclesiastical role.</td><td><code>curatos</code>, <code>misiones</code>, <code>curatos_misiones</code>, <code>sede_obispado</code></td></tr>
+        <tr><td><code>religious_order</code></td><td>Religious order.</td><td>—</td></tr>
+        <tr><td><code>year_start</code>, <code>year_end</code></td><td>Keep records overlapping this period.</td><td><code>1700</code> … <code>1750</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="code-label">All cities documented between 1700 and 1750</p>
+  <pre class="code-block"><code>{{ BASE }}{{ place_dl }}?category=Ciudad&amp;year_start=1700&amp;year_end=1750</code></pre>
+  <p class="code-label">Parishes/curacies in the diocese of Tlaxcala, as a download</p>
+  <pre class="code-block"><code>curl -L "{{ BASE }}{{ place_dl }}?terr_name=Tlaxcala&amp;church_category=curatos" -o places.csv</code></pre>
+
+  <h3>Territories — <code>/apps/enciclopedia/territory/download</code></h3>
+  <div class="table-scroll">
+    <table class="arca">
+      <thead><tr><th>Parameter</th><th>Meaning</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><code>name</code></td><td>Territory name / variant (substring). Combine alternatives with <code>OR</code>.</td><td><code>Cuzco OR Charcas</code></td></tr>
+        <tr><td><code>region</code></td><td>Regional grouping (full name).</td><td><code>Peru</code>, <code>Quito</code>, <code>Guatemala</code></td></tr>
+        <tr><td><code>tipo</code></td><td>Territory type.</td><td><code>Obispado</code>, <code>Jurisdiccion</code>, <code>Partido</code>, <code>Audiencia</code></td></tr>
+        <tr><td><code>Entidad</code></td><td>Exact entity id (for a single territory).</td><td>—</td></tr>
+        <tr><td><code>year</code></td><td>Single year (shorthand for equal start/end).</td><td><code>1600</code></td></tr>
+        <tr><td><code>year_start</code>, <code>year_end</code></td><td>Keep territories existing in this period.</td><td><code>1550</code> … <code>1650</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="code-label">All dioceses (obispados) in the Peru region, as they stood in 1600</p>
+  <pre class="code-block"><code>{{ BASE }}{{ terr_dl }}?tipo=Obispado&amp;region=Peru&amp;year=1600</code></pre>
+
+  <p class="da-muted">Tip: spaces and accents in values should be URL-encoded
+    (a browser does this for you; in <code>curl</code>, quote the URL). The repeatable
+    parameters (<code>region</code>, <code>terr_level</code>) are passed more than once,
+    e.g. <code>&amp;region=PER&amp;region=QUI</code>.</p>
+
+  {# ---- Browse interactively ---- #}
+  <div class="section-head">
+    <h2>Browse it interactively</h2>
+    <span class="rule"></span>
+  </div>
+  <p>Prefer clicking to scripting? The
+    <a href="{{ url_for('enciclopedia.index') }}">Encyclopedia</a> offers the same
+    filters through a search form (with a download button on each result set), and the
+    <a href="{{ url_for('atlas') }}">Atlas</a> lets you explore places and territories
+    on the map across time.</p>
+
+  {# ---- Stable record URLs ---- #}
+  <div class="section-head">
+    <h2>Stable, citable record URLs</h2>
+    <span class="rule"></span>
+  </div>
+  <p>Every record has a stable URL you can link to from papers, datasets, or your own
+    tools:</p>
+  <div class="table-scroll">
+    <table class="arca">
+      <thead><tr><th>Record</th><th>URL pattern</th></tr></thead>
+      <tbody>
+        <tr><td>Place</td><td><code>/apps/enciclopedia/place/&lt;gz_id&gt;</code></td></tr>
+        <tr><td>Institution</td><td><code>/apps/enciclopedia/instituciones/&lt;InstID&gt;</code></td></tr>
+        <tr><td>Category</td><td><code>/apps/enciclopedia/categoria/&lt;gz_id&gt;</code></td></tr>
+        <tr><td>Indigenous people (pueblo)</td><td><code>/apps/enciclopedia/pueblos/&lt;id&gt;</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  {# ---- Thesaurus ---- #}
+  <div class="section-head">
+    <h2>Controlled vocabulary (Thesaurus)</h2>
+    <span class="rule"></span>
+  </div>
+  <p>The categories and relations behind the data are a controlled vocabulary you can
+    cite and link to. Browse it at
+    <a href="{{ url_for('enciclopedia.tesauro_index') }}">the Thesaurus</a>; each term
+    has its own page at <code>/apps/enciclopedia/tesauro/&lt;term&gt;</code>.</p>
+
+  {# ---- Citations / RIS ---- #}
+  <div class="section-head">
+    <h2>Source citations (RIS)</h2>
+    <span class="rule"></span>
+  </div>
+  <p>Sources referenced across the Encyclopedia have a citation landing page at
+    <code>/apps/enciclopedia/fuentes/&lt;source_id&gt;</code>, and a one-click
+    <strong>RIS export</strong> at
+    <code>/apps/enciclopedia/fuentes/&lt;source_id&gt;/ris</code> for Zotero, EndNote and
+    other reference managers.</p>
+
+  {# ---- Roadmap ---- #}
+  <div class="section-head">
+    <h2>On the roadmap</h2>
+    <span class="rule"></span>
+  </div>
+  <p>A structured JSON / REST query API, and a reconciliation endpoint (for tools like
+    OpenRefine), are planned so the gazetteer can be queried and matched against
+    programmatically. If that would help your work, we&rsquo;d like to hear how you&rsquo;d
+    use it — <a href="{{ url_for('team') }}">get in touch</a> or
+    <a href="{{ url_for('collaborate') }}">see other ways to collaborate</a>.</p>
+
+</div>
+{% endblock %}

@@ -184,6 +184,12 @@ def create_app():
             released = []
         return render_template("pages/datasets.html", datasets=released)
 
+    @app.route("/data-access")
+    def data_access():
+        # Practical guide to the data access that already exists (Yale Dataverse,
+        # the Encyclopedia's filtered CSV exports, stable record URLs, RIS, thesaurus).
+        return render_template("pages/data-access.html")
+
     @app.route("/interact")
     def interact():
         # Role-aware overview of everything you can do with the resources.
