@@ -1208,6 +1208,11 @@
       <item>not_after: No hay dato a partir de qué momento fue válida la instancia pero seguramente “no después de”.</item>
       <item>ca: El dato de START_ es solo aproximado (puede haber empezado un par de años antes o después).</item>
       <item>arbitrary: La fecha de START_ es meramente arbitraria por causa de falta de información o decisiones que se basan en otros razonamientos.</item>
+      <item>derived: La fecha de START_ es derivada de otra fecha a partir de una lógica particular de la zona (e.g. el proceso de colonización).</item>
+      <item>decade: Solo se conoce la década de START_- típicamente se usa el primer año posible.</item>
+      <item>quartercentury : Solo se conoce el cuarto de siglo de START_ - típicamente se usa el primer año posible.</item>
+      <item>century: Solo se conoce el siglo de START_- típicamente se usa el primer año posible.</item>
+      <item>unestablished: Similar al valor "start"</item>
     </list>
     <p><hi rend="b">END_</hi></p>
     <quote>
@@ -1221,7 +1226,11 @@
     <p>Cf. arriba, START_ex, con la diferencia de los primeros dos valores:</p>
     <list type="bulleted">
       <item>end: Análogo a start, “end” se refiere a datos de los que no hemos identificado fecha “final” (aquéllos con fecha 9999).</item>
-      <item>conceptos: En este caso significa que el dato se presume válido en el momento final del HGIS (1808).</item>
+      <item>hgis: En este caso significa que el dato se presume válido en el momento final del HGIS (1808).</item>
+      <item>derived: La fecha de END_ es derivada de otra fecha a partir de una lógica particular de la zona (e.g. el proceso de colonización).</item>
+      <item>decade: Solo se conoce la década de END_ - típicamente se usa el último año posible.</item>
+      <item>quartercentury : Solo se conoce el cuarto de siglo de END_ - típicamente se usa el último año posible.</item>
+      <item>century: Solo se conoce el siglo de END_ - típicamente se usa el último año posible.</item>
     </list>
   </section>
 </concept>
