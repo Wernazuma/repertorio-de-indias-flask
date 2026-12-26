@@ -16,7 +16,7 @@ from .routes import (
     gz_info_csv, entidades_csv, infotable_csv, oficiales_csv, oficiales_entity_csv,
     oficiales_foreignkeys_csv, foreignkeys_csv,
     # shared query + helpers
-    query_places, query_territories, normalize_string, _last_office,
+    query_places, query_territories, fold_name, _last_office,
 )
 
 api_bp = Blueprint('api', __name__)
@@ -347,7 +347,7 @@ def _match_official(o, name_terms, order, active_year, birth_year, death_year):
     if name_terms:
         hay = ' '.join([_s(o.get('NOM_entero')), _s(o.get('Nombres')),
                         _s(o.get('Apellidos'))])
-        candidates = (hay.lower(), normalize_string(hay).lower())
+        candidates = (hay.lower(), fold_name(hay))
         if not any(t in c for t in name_terms for c in candidates):
             return False
     if order and _s(o.get('religious_order')).lower() != order.lower():
@@ -366,7 +366,7 @@ def _match_official(o, name_terms, order, active_year, birth_year, death_year):
 @api_bp.route('/officials')
 def officials():
     name = request.args.get('name', '').strip()
-    name_terms = [normalize_string(t.strip()).lower() for t in name.split('OR') if t.strip()] if name else []
+    name_terms = [fold_name(t.strip()) for t in name.split('OR') if t.strip()] if name else []
     order = request.args.get('religious_order', '').strip()
     active_year = request.args.get('active_year', type=int)
     birth_year = request.args.get('birth_year', type=int)
@@ -410,21 +410,21 @@ def offices():
     if territory:
         # Resolve to a set of EntidadIDs: exact id, plus territories whose name
         # or variants contain the term.
-        tn = normalize_string(territory).lower()
+        tn = fold_name(territory)
         ent_ids = {territory}
         for t in entidades_csv:
-            if tn and (tn in normalize_string(_s(t.get('Nombre'))).lower()
-                       or tn in normalize_string(_s(t.get('Variantes'))).lower()):
+            if tn and (tn in fold_name(_s(t.get('Nombre')))
+                       or tn in fold_name(_s(t.get('Variantes')))):
                 ent_ids.add(t.get('Entidad'))
         rows = [l for l in oficiales_entity_csv if l.get('EntidadID') in ent_ids]
     else:
         rows = list(oficiales_entity_csv)
 
     if title:
-        tnorm = normalize_string(title).lower()
+        tnorm = fold_name(title)
         rows = [l for l in rows
-                if tnorm in normalize_string(_s(l.get('Titulo'))).lower()
-                or tnorm in normalize_string(_s(l.get('Titulo 2'))).lower()]
+                if tnorm in fold_name(_s(l.get('Titulo')))
+                or tnorm in fold_name(_s(l.get('Titulo 2')))]
 
     if year_start is not None or year_end is not None:
         ys = year_start if year_start is not None else -9999

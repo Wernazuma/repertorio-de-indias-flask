@@ -1,0 +1,11 @@
+{% extends "enc_base.html" %}
+
+{% block title %}{{ territory.Nombre }} — ARCA{% endblock %}
+
+{% block enc_content %}
+<h1 class="enc-title">{{ territory.Nombre }}, {{ vt(territory.tipo) }}</h1>
+<p>{{ message }}</p>
+<p><a href="{{ url_for('enciclopedia.territory_detail', territory_id=territory.Entidad) }}">← {{ territory.Nombre }}</a></p>
+{% endblock %}
+
+{% block right_block %}{% endblock %}

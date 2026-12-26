@@ -11,6 +11,13 @@
     column-width: 400px;
     padding-left: 0;
   }
+  /* Territorial filters: type / title | generic type | generic region */
+  .terr-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .4rem 1rem; align-items: start; max-width: 60rem; }
+  .terr-row label { display: block; margin: 8px 0 0; }
+  .terr-row select { max-width: none; box-sizing: border-box; height: 2.4rem; }
+  @media (max-width: 640px) { .terr-row { grid-template-columns: minmax(0, 1fr); } }
+  .held-titles { color: var(--muted, #555); font-size: .9em; }
   /* Collapsible filter groups */
   .filter-acc { border: 1px solid var(--border, #ccc); border-radius: 8px;
     margin-bottom: .55rem; background: var(--surface, #fff); }
@@ -55,26 +62,35 @@
       <details class="filter-acc">
         <summary>{{ t('filters_territorial') }}</summary>
         <div class="acc-body">
-          <label for="region">{{ t('lbl_region') }}:</label>
-          <select id="region" name="region">
-            <option value="">{{ t('opt_select_region') }}</option>
-            {% for r in regions %}
-              <option value="{{ r }}" {% if r == selected_region %}selected{% endif %}>{{ r }}</option>
-            {% endfor %}
-          </select>
-        </div>
-      </details>
-
-      <details class="filter-acc">
-        <summary>{{ t('filters_category') }}</summary>
-        <div class="acc-body">
-          <label for="tipo">{{ t('lbl_tipo') }}:</label>
-          <select id="tipo" name="tipo">
-            <option value="">{{ t('opt_select_tipo') }}</option>
-            {% for tp in tipos %}
-              <option value="{{ tp }}" {% if tp == selected_tipo %}selected{% endif %}>{{ vt(tp) }}</option>
-            {% endfor %}
-          </select>
+          <div class="terr-row">
+            <div>
+              <label for="terr_type">{{ t('lbl_terr_type') }}:</label>
+              <select id="terr_type" name="terr_type">
+                <option value="">{{ t('opt_all_types') }}</option>
+                {% for value, label in type_options %}
+                <option value="{{ value }}"{% if value == terr_type %} selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div>
+              <label for="tipo">{{ t('lbl_tipo') }}:</label>
+              <select id="tipo" name="tipo">
+                <option value="">{{ t('opt_all_types') }}</option>
+                {% for tp in tipos %}
+                <option value="{{ tp }}"{% if tp == selected_tipo %} selected{% endif %}>{{ vt(tp) }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div>
+              <label for="region">{{ t('lbl_region') }}:</label>
+              <select id="region" name="region">
+                <option value="">{{ t('opt_all_regions') }}</option>
+                {% for r in regions %}
+                <option value="{{ r }}"{% if r == selected_region %} selected{% endif %}>{{ r }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
         </div>
       </details>
 
@@ -106,19 +122,26 @@
           <a href="{{ url_for('enciclopedia.territory_detail', territory_id=territory['Entidad']) }}">
             {{ territory['Nombre'] }}, {{ vt(territory['tipo']) }} ({{ territory['Region'] }})
           </a>
+          {%- if titles.get(territory['Entidad']) %}
+          <span class="held-titles">&mdash; {% for tp, start, end in titles[territory['Entidad']] %}{{ vt(tp) }}{% if start > -9999 %} {{ timespan(start, end) }}{% endif %}{% if not loop.last %}; {% endif %}{% endfor %}</span>
+          {%- endif %}
         </li>
-      {% else %}
-        <li>{{ t('no_results') }}</li>
       {% endfor %}
+    {% else %}
+      <li>{{ t('no_results') }}</li>
     {% endif %}
   </ul>
 
   {% if results %}
   <form method="get" action="{{ url_for('enciclopedia.territory_download') }}">
     <input type="hidden" name="name" value="{{ name_query }}">
+    {% if fuzzy_search %}<input type="hidden" name="fuzzy_search" value="on">{% endif %}
     <input type="hidden" name="region" value="{{ selected_region }}">
     <input type="hidden" name="tipo" value="{{ selected_tipo }}">
-    <input type="hidden" name="Entidad" value="{{ entidad }}">
+    <input type="hidden" name="Entidad" value="{{ selected_entidad }}">
+    <input type="hidden" name="terr_type" value="{{ terr_type }}">
+    <input type="hidden" name="year_start" value="{{ year_start if year_start is not none }}">
+    <input type="hidden" name="year_end" value="{{ year_end if year_end is not none }}">
     <button type="submit">{{ t('download') }}</button>
   </form>
   {% endif %}

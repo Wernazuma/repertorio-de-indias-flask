@@ -7,6 +7,13 @@
   .form-container { margin-bottom: 1rem; }
   .results h2 { margin-top: 1rem; }
   .results ul { list-style: none; column-count: auto; column-width: 400px; padding-left: 0; }
+  /* Territorial filters: territory name | type / title | generic region */
+  .terr-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: .4rem 1rem; align-items: start; max-width: 60rem; }
+  .terr-row label { display: block; margin: 8px 0 0; }
+  .terr-row input, .terr-row select { max-width: none; box-sizing: border-box; height: 2.4rem; }
+  @media (max-width: 640px) { .terr-row { grid-template-columns: minmax(0, 1fr); } }
+  .held-offices { color: var(--muted, #555); font-size: .9em; }
   /* Collapsible filter groups */
   .filter-acc { border: 1px solid var(--border, #ccc); border-radius: 8px;
     margin-bottom: .55rem; background: var(--surface, #fff); }
@@ -33,6 +40,7 @@
         <li>{{ t('pp_tip_or') }}</li>
         <li>{{ t('pp_tip_wild') }}</li>
         <li>{{ t('tip_fuzzy') }}</li>
+        <li>{{ t('pp_tip_terr') }}</li>
       </ul>
     </div>
   </details>
@@ -47,6 +55,37 @@
           <label for="fuzzy_search">{{ t('lbl_fuzzy') }}</label>
         </div>
       </div>
+
+      <details class="filter-acc"{% if terr_name or terr_type or selected_region %} open{% endif %}>
+        <summary>{{ t('filters_territorial') }}</summary>
+        <div class="acc-body">
+          <div class="terr-row">
+            <div>
+              <label for="terr_name">{{ t('lbl_office_in') }}:</label>
+              <input type="text" id="terr_name" name="terr_name" value="{{ terr_name }}"
+                     placeholder="{{ t('ph_office_in') }}">
+            </div>
+            <div>
+              <label for="terr_type">{{ t('lbl_terr_type') }}:</label>
+              <select id="terr_type" name="terr_type">
+                <option value="">{{ t('opt_all_types') }}</option>
+                {% for value, label in type_options %}
+                <option value="{{ value }}"{% if value == terr_type %} selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div>
+              <label for="region">{{ t('lbl_region') }}:</label>
+              <select id="region" name="region">
+                <option value="">{{ t('opt_all_regions') }}</option>
+                {% for r in regions %}
+                <option value="{{ r }}"{% if r == selected_region %} selected{% endif %}>{{ r }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+        </div>
+      </details>
 
       <details class="filter-acc">
         <summary>{{ t('filters_temporal') }}</summary>
@@ -69,10 +108,13 @@
         <li>
           <a href="{{ url_for('enciclopedia.people_detail', OficialID=person['OficialID']) }}">{{ person['NOM_entero'] }}</a>
           {% set b = person['Nacimiento_y'] | int %}{% set d = person['Fallecimiento_y'] | int %}({{ b if b else '?' }}-{{ d if d else '?' }})
+          {%- if offices.get(person['OficialID']) %}
+          <span class="held-offices">&mdash; {% for o in offices[person['OficialID']] %}{{ [o.Titulo, o['Titulo 2'], o.entidad_nombre or o.Entidad_nombre_generico or o.EntidadID] | select | join(', ') }}{% set span = timespan(o.Primera_Fecha_y, o.Ultima_Fecha_y) %}{% if span %} {{ span }}{% endif %}{% if not loop.last %}; {% endif %}{% endfor %}</span>
+          {%- endif %}
         </li>
-      {% else %}
-        <li>{{ t('no_results') }}</li>
       {% endfor %}
+    {% else %}
+      <li>{{ t('no_results') }}</li>
     {% endif %}
   </ul>
 </div>

@@ -1,9 +1,10 @@
 import csv, os, random, unicodedata, re
 from flask import Flask, render_template, request, jsonify, Response, send_from_directory, abort, current_app
 from rapidfuzz import fuzz as _rf_fuzz
+from functools import lru_cache
 from fuzzywuzzy import fuzz
 from io import StringIO
-from i18n import resolve_locale
+from i18n import resolve_locale, t as translate, timespan
 from . import bp
 
 # Configure Flask
@@ -90,10 +91,34 @@ REF_LEVELS = [
     ('Principal',       'principal'),
 ]
 
-# Structural levels offered as checkboxes in place search (coarse -> fine).
-# Values match the `Nivel` produced by reference_belongings().
-TERR_LEVEL_OPTIONS = ['Principal', 'Audiencia', 'Obispado', 'Provincia_Mayor',
-                      'Provincia', 'Provincia_Menor', 'Partido', 'Jurisdiccion']
+# Territory types / titles offered in the place-search drop-down:
+# (value, es_label, en_label, exact). The value is compared, ignoring case and
+# accents, with the period-specific `tipo` of infotable.csv: by default every
+# type CONTAINING it matches (Audiencia -> Audiencia Real, Primera Audiencia...),
+# with exact=True only the type itself. English labels follow the thesaurus.
+TERR_TYPE_OPTIONS = [
+    ('Alcaldia Mayor',     'Alcaldía mayor',     'Alcaldía mayor',     False),
+    ('Audiencia',          'Audiencia',          'Audiencia',          False),
+    ('Capitania a Guerra', 'Capitanía a guerra', 'Capitanía a guerra', False),
+    ('Comandancia',        'Comandancia',        'Commandancy',        False),
+    ('Corregimiento',      'Corregimiento',      'Corregimiento',      False),
+    ('Fronteras',          'Fronteras',          'Frontiers',          True),
+    ('Gobernacion',        'Gobernación',        'Gobernación',        False),
+    ('Intendencia',        'Intendencia',        'Intendencia',        False),
+    ('Jurisdiccion',       'Jurisdicción',       'Jurisdiction',       False),
+    ('Misiones',           'Misiones',           'Missions',           False),
+    ('Obispado',           'Obispado',           'Bishopric',          False),
+    ('Partido',            'Partido',            'District (partido)', False),
+    ('Provincia',          'Provincia',          'Province',           True),
+    ('Subdelegacion',      'Subdelegación',      'Subdelegación',      False),
+    ('Tenencia',           'Tenencia',           'Tenencia',           False),
+]
+
+
+def _terr_type_options(lang):
+    """[(value, label)] for the drop-down, alphabetical in the page language."""
+    opts = [(v, en if lang == 'en' else es) for v, es, en, _exact in TERR_TYPE_OPTIONS]
+    return sorted(opts, key=lambda o: normalize_string(o[1]).lower())
 
 # Territory Entidad ID -> its generic region (kept for other callers).
 entidad_region = {t['Entidad']: (t.get('Region') or '').strip()
@@ -143,7 +168,7 @@ _MAX_OVERLAP_END = 9999
 # ~1.7k DISTINCT territories, not ~650k exploded belonging rows.
 #   name_index: entidad_id -> {'names': set(normalized), 'niveles': set, 'region': str}
 #   members:    entidad_id -> [(gz_id, overlap_start, overlap_end), ...]
-# Built on first use (needs normalize_string, which is defined further down).
+# Built on first use (needs fold_name, which is defined further down).
 _TERR_INDEX = None
 
 
@@ -168,11 +193,11 @@ def _build_territory_index():
                 for key in (prefix + '_nombre', prefix + '_label'):
                     v = (row.get(key) or '').strip()
                     if v:
-                        names.add(normalize_string(v).lower())
+                        names.add(fold_name(v))
                 for vv in (row.get(prefix + '_variantes') or '').split('@'):
                     vv = vv.strip()
                     if vv:
-                        names.add(normalize_string(vv).lower())
+                        names.add(fold_name(vv))
                 name_index[ent] = {'names': names, 'niveles': {nivel},
                                    'region': entidad_region.get(ent, '')}
             else:
@@ -211,9 +236,51 @@ def _territories_matching(qnorm, level_set):
     return out
 
 
-def _places_for_territories(match_ents, keep_ids, year_start, year_end):
+def _terr_type_matcher(terr_type):
+    """Predicate telling whether a (period-specific) type matches terr_type."""
+    q = normalize_string(terr_type).lower()
+    exact = any(o[3] and normalize_string(o[0]).lower() == q for o in TERR_TYPE_OPTIONS)
+
+    def matches(tipo):
+        tp = normalize_string(tipo or '').lower().strip()
+        return bool(tp) and (tp == q if exact else q in tp)
+    return matches
+
+
+def _terr_type_rows(entidad, matches):
+    """[(start, end, tipo)] of the territory's periods whose type matches.
+    Territories without any infotable row use their canonical type throughout."""
+    rows = (infotable_by_entidad.get(entidad)
+            or [(-99999, 99999, tipo_by_entidad.get(entidad, ''))])
+    return sorted(r for r in rows if matches(r[2]))
+
+
+def _terr_type_periods(entidad, terr_type):
+    """[(start, end)] during which the territory held a type matching terr_type."""
+    return [(s, e) for s, e, _tp in _terr_type_rows(entidad, _terr_type_matcher(terr_type))]
+
+
+def _territory_titles(entidad, matches, year_start, year_end):
+    """The matching titles a territory held within the year range, one entry per
+    title: [(tipo, START, END)], consecutive periods of a title joined."""
+    lo = year_start if year_start is not None else -99999
+    hi = year_end if year_end is not None else 99999
+    out = []
+    for s, e, tp in _terr_type_rows(entidad, matches):
+        if e < lo or s > hi:
+            continue
+        if out and out[-1][0] == tp and s <= out[-1][2] + 1:
+            out[-1][2] = max(out[-1][2], e)
+        else:
+            out.append([tp, s, e])
+    return [tuple(r) for r in out]
+
+
+def _places_for_territories(match_ents, keep_ids, year_start, year_end, terr_type=''):
     """Union the gz_ids that belong to any matched territory, restricted to
-    keep_ids and (optionally) the year range via the belonging time slices."""
+    keep_ids and (optionally) the year range via the belonging time slices.
+    With terr_type, the territory must have held that type while the place
+    belonged to it (and within the year range, if given)."""
     _, members = _territory_index()
     # The data's final slice ends at _MAX_OVERLAP_END (~1807); clamp the query so
     # a concrete year at/after that boundary still matches the latest slice
@@ -221,9 +288,19 @@ def _places_for_territories(match_ents, keep_ids, year_start, year_end):
     ys = min(year_start, _MAX_OVERLAP_END) if year_start is not None else None
     filtered = set()
     for ent in match_ents:
+        periods = None
+        if terr_type:
+            periods = _terr_type_periods(ent, terr_type)
+            if not periods:
+                continue
         for gz, os_, oe_ in members.get(ent, []):
             if gz not in keep_ids or gz in filtered:
                 continue
+            if periods is not None:
+                lo = max(_to_int(os_, 0), ys if ys is not None else -99999)
+                hi = min(_to_int(oe_, 9999), year_end if year_end is not None else 99999)
+                if not any(max(lo, a) <= min(hi, b) for a, b in periods):
+                    continue
             if ys is not None or year_end is not None:
                 try:
                     s = int(float(os_)) if os_ else 0
@@ -523,6 +600,13 @@ def normalize_string(inputstring):
     normalized_string = normalize(cleaned_string)
     return normalized_string
 
+@lru_cache(maxsize=100000)
+def fold_name(text):
+    """Key for comparing names regardless of case, accents and spelling variants.
+    Lowercases FIRST: most rules of normalize() only know lowercase letters, so
+    "Valladolid" and "valladolid" (v -> b) would otherwise get different keys."""
+    return normalize_string((text or '').strip().lower())
+
 # Helper function to calculate best Levenshtein match
 def get_best_levenshtein_match(search_term, target_fields):
     """
@@ -533,17 +617,54 @@ def get_best_levenshtein_match(search_term, target_fields):
         return 0
     
     best_score = 0
-    search_term_normalized = normalize_string(search_term).lower()
+    search_term_lower = search_term.lower()
+    search_term_folded = fold_name(search_term)
     
     for field in target_fields:
         if field:
             # Compare with both original and normalized versions
-            field_normalized = normalize_string(field).lower()
-            score1 = fuzz.ratio(search_term_normalized, field.lower())
-            score2 = fuzz.ratio(search_term_normalized, field_normalized)
+            score1 = fuzz.ratio(search_term_lower, field.lower())
+            score2 = fuzz.ratio(search_term_folded, fold_name(field))
             best_score = max(best_score, score1, score2)
     
     return best_score / 100.0  # Convert to 0-1 scale
+
+
+
+def _name_matcher(name_query, fuzzy=False):
+    """Predicate over a list of name fields, or None when no name was given.
+    The ONE definition of name matching for places, territories and surnames: used
+    by the search pages, the CSV downloads and the JSON API, so all agree.
+
+    Alternatives are separated by OR. By default whole words match ("Cali" does
+    not find "Californias"), * is a wildcard; with fuzzy, a Levenshtein score of
+    at least 0.8 on the whole name. Case and accents never matter."""
+    terms = [term.strip() for term in (name_query or '').split('OR')]
+    terms = [term for term in terms if term]
+    if not terms:
+        return None
+
+    if fuzzy:
+        return lambda fields: any(
+            get_best_levenshtein_match(term, fields) >= 0.8 for term in terms)
+
+    def pattern(term):
+        return re.compile(r'\b' + '.*'.join(re.escape(part) for part in term.split('*')) + r'\b',
+                          re.IGNORECASE)
+
+    # As typed against the name as written, and folded against folded.
+    patterns = [(pattern(term), pattern(fold_name(term))) for term in terms]
+    return lambda fields: any(
+        written.search(field) or folded.search(fold_name(field))
+        for field in fields if field for written, folded in patterns)
+
+
+def _place_name_fields(entity):
+    return [entity['nombre'], entity['label'], entity.get('variantes', '')]
+
+
+def _territory_name_fields(territory):
+    return [territory['Nombre'], territory.get('Variantes', '')]
 
 def convert_decimal_commas(value):
     if isinstance(value, float):
@@ -741,6 +862,46 @@ def territory_basemaps(wiki_id):
 
 
 # Route for viewing territory details
+def _combine_capitals(rows):
+    """Join the rows of a capital that follow each other without a gap. The table
+    starts a new row whenever the TERRITORY changes its type or name, although
+    the capital stays the same. The popup then lists every type with its years."""
+    groups = []
+    latest = {}                 # gz_id -> its current group
+    for row in sorted(rows, key=lambda r: (_to_int(r['start'], 0), _to_int(r['end_'], 9999))):
+        group = latest.get(row['gz_id'])
+        if group and _to_int(row['start'], 0) <= group['end'] + 1:
+            group['rows'].append(row)
+            group['end'] = max(group['end'], _to_int(row['end_'], 9999))
+        else:
+            group = {'rows': [row], 'end': _to_int(row['end_'], 9999)}
+            latest[row['gz_id']] = group
+            groups.append(group)
+
+    out = []
+    for group in groups:
+        rows = group['rows']
+        if len(rows) == 1:
+            out.append(rows[0])
+            continue
+        merged = dict(rows[0])
+        for start, start_ex, end, end_ex in (('start', 'START_ex', 'end_', 'END_ex'),
+                                             ('C_START', 'C_Start_ex', 'C_END_', 'C_END_ex')):
+            first = min(rows, key=lambda r: _to_int(r[start], 99999))
+            last = max(rows, key=lambda r: _to_int(r[end], -99999))
+            merged.update({start: first[start], start_ex: first[start_ex],
+                           end: last[end], end_ex: last[end_ex]})
+        merged['Label'] = ' / '.join(dict.fromkeys(r['Label'] for r in rows if r['Label']))
+        types = {}
+        for r in rows:
+            types.setdefault(r['tipo'], []).append((_to_int(r['start'], 1111), _to_int(r['end_'], 9999)))
+        if len(types) > 1:
+            spans = sorted((s, e, tipo) for tipo, ivs in types.items() for s, e in _merge_intervals(ivs))
+            merged['tipo'] = '; '.join('{} ({})'.format(tipo, timespan(s, e)) for s, e, tipo in spans)
+        out.append(merged)
+    return out
+
+
 @bp.route('/territory/<territory_id>')
 def territory_detail(territory_id):
     territory = None
@@ -752,7 +913,7 @@ def territory_detail(territory_id):
     if territory is None:
         return render_template('404.html'), 404
 
-    oficiales_entity_data = [o for o in oficiales_entity_csv if o['EntidadID'] == territory_id]
+    oficiales_entity_data = _territory_officials(territory_id)
     infotable_data = [inf for inf in infotable_csv if inf['Entidad'] == territory_id]
     fuentes_entidades_data = [f for f in fuentes_entidades_csv if f['entidadID'] == territory_id]
     # Full hierarchy derived from reference_gazetteer (+ Obispado-Arzobispado),
@@ -761,9 +922,8 @@ def territory_detail(territory_id):
     jerarquia_sub_data = territory_subordinates(territory_id)
     capital_terr_data = [cp for cp in capital_csv if cp['Entidad_ID'] == territory_id]
 
-    oficiales_entity_data = sorted(oficiales_entity_data, key=lambda x: x['Ultima_Fecha_num'])
     infotable_data = sorted(infotable_data, key=lambda x: x['START'])
-    capital_terr_data = sorted(capital_terr_data, key=lambda x: x['start'])
+    capital_terr_data = _combine_capitals(capital_terr_data)
 
     fuentes_entidades_grouped = {}
     for fuente in fuentes_entidades_data:
@@ -795,6 +955,8 @@ def territory_detail(territory_id):
                            fuentes_entidades_data=fuentes_entidades_grouped, jerarquia_sup_data=jerarquia_sup_data,
                            jerarquia_sub_data=jerarquia_sub_data, capital_terr_data=capital_terr_data,
                            article_exists=article_exists, comment_exists=comment_exists,
+                           place_years=_dependent_place_bounds(territory_id),
+                           sub_years=_year_bounds((j['START'], j['END']) for j in jerarquia_sub_data),
                            basemaps=territory_basemaps(territory.get('WikiID')))
 
 
@@ -863,6 +1025,56 @@ def people_detail(OficialID):
 ### Search routes ###
 #####################
 
+_entidad_by_id = {t['Entidad']: t for t in entidades_csv}
+_gz_info_by_id = {}
+for _gi in gz_info_csv:
+    _gz_info_by_id.setdefault(_gi['gz_id'], []).append(_gi)
+
+
+def _tenure_years(office):
+    """(first, last) year of an office; a missing one is taken from the other,
+    (None, None) when the office is undated."""
+    first = _to_int(office.get('Primera_Fecha_y'), None)
+    last = _to_int(office.get('Ultima_Fecha_y'), None)
+    return (first if first is not None else last), (last if last is not None else first)
+
+
+def _offices_in_territories(terr_name, terr_type, region, year):
+    """{OficialID: [office rows]} for offices held in a matching territory.
+    All conditions apply to ONE office: the territory's name (or ID) and region,
+    the type / title it held DURING that office, and the year in office."""
+    name_matches = _name_matcher(terr_name)
+    type_matches = _terr_type_matcher(terr_type) if terr_type else None
+    out, ent_ok = {}, {}
+    for office in oficiales_entity_csv:
+        ent = office.get('EntidadID', '')
+        if ent not in ent_ok:
+            # A few offices point to a territory missing from entidades.csv
+            terr = _entidad_by_id.get(ent) or {
+                'Nombre': office.get('entidad_nombre') or office.get('Entidad_nombre_generico') or ''}
+            ent_ok[ent] = ((name_matches is None or terr_name.upper() == ent
+                            or name_matches(_territory_name_fields(terr)))
+                           and (not region or terr.get('Region') == region))
+        if not ent_ok[ent]:
+            continue
+        first, last = _tenure_years(office)
+        if year is not None and (first is None or not first <= year <= last):
+            continue
+        if type_matches:
+            lo = year if year is not None else first
+            hi = year if year is not None else last
+            if not any(lo is None or (s <= hi and e >= lo)
+                       for s, e, _tp in _terr_type_rows(ent, type_matches)):
+                continue
+        out.setdefault(office['OficialID'], []).append(office)
+    shown = ('Titulo', 'Titulo 2', 'EntidadID', 'Primera_Fecha_y', 'Ultima_Fecha_y')
+    for oid, rows in out.items():
+        # Some offices are recorded twice: list them once
+        unique = {tuple((o.get(k) or '').lower() for k in shown): o for o in rows}
+        out[oid] = sorted(unique.values(), key=lambda o: _tenure_years(o)[0] or 0)
+    return out
+
+
 @bp.route('/people/search', methods=['GET', 'POST'])
 def people_search():
     # Retrieve and process the last_name_query
@@ -870,48 +1082,26 @@ def people_search():
     year_query = request.args.get('year', type=int)
     fuzzy_search = request.args.get('fuzzy_search') == 'on'
 
-    # Split the last_name_query on "OR" and normalize each term
-    last_name_terms = [normalize_string(term.strip()) for term in last_name_query.split('OR')] if last_name_query else []
+    # Territorial filter: people who held office in a matching territory
+    terr_name = request.args.get('terr_name', '').strip()
+    terr_type = request.args.get('terr_type', '').strip()
+    if terr_type not in {o[0] for o in TERR_TYPE_OPTIONS}:
+        terr_type = ''
+    region = request.args.get('region', '').strip()
+    offices = None
+    if terr_name or terr_type or region:
+        offices = _offices_in_territories(terr_name, terr_type, region, year_query)
 
-    def matches_last_name(person, terms, fuzzy=False):
-        if not terms:
-            return True
-            
-        # Get searchable field
-        searchable_fields = [person.get('Apellidos', '')]
-        
-        if fuzzy:
-            # Use Levenshtein matching with threshold 0.8
-            threshold = 0.8
-            for term in terms:
-                score = get_best_levenshtein_match(term, searchable_fields)
-                if score >= threshold:
-                    return True
-            return False
-        else:
-            # Word-based matching with wildcard support
-            for term in terms:
-                apellidos = person.get('Apellidos', '')
-                if not apellidos:
-                    continue
-                
-                # Handle wildcard matching
-                if '*' in term:
-                    # Convert wildcard to regex pattern
-                    pattern = term.replace('*', '.*')
-                    # Check both original and normalized versions
-                    if re.search(r'\b' + pattern + r'\b', apellidos, re.IGNORECASE) or \
-                       re.search(r'\b' + pattern + r'\b', normalize_string(apellidos), re.IGNORECASE):
-                        return True
-                else:
-                    # Word boundary matching
-                    if re.search(r'\b' + re.escape(term) + r'\b', apellidos, re.IGNORECASE) or \
-                       re.search(r'\b' + re.escape(term) + r'\b', normalize_string(apellidos), re.IGNORECASE):
-                        return True
-            return False
+    name_matches = _name_matcher(last_name_query, fuzzy_search)
 
     results = []
     for o in oficiales_csv:
+        if offices is not None:
+            # The year has been applied to the office itself
+            if o['OficialID'] in offices and (
+                    name_matches is None or name_matches([o.get('Apellidos', '')])):
+                results.append(o)
+            continue
         try:
             range_s = int(float(o.get('RANGE_S', 0)))
             range_e = int(float(o.get('RANGE_E', 0)))
@@ -919,7 +1109,7 @@ def people_search():
             continue
 
         # Check for matches on any of the last name terms
-        last_name_match = matches_last_name(o, last_name_terms, fuzzy_search)
+        last_name_match = name_matches is None or name_matches([o.get('Apellidos', '')])
         year_match = (range_s <= year_query < range_e) if year_query else True
 
         if last_name_match and year_match:
@@ -928,7 +1118,11 @@ def people_search():
     # Sort results by last names for better user experience
     results = sorted(results, key=lambda x: x['Apellidos'].lower())
 
-    return render_template('people_search.html', results=results, last_name=last_name_query, year=year_query, fuzzy_search=fuzzy_search)
+    return render_template('people_search.html', results=results, last_name=last_name_query, year=year_query, fuzzy_search=fuzzy_search,
+                           terr_name=terr_name, terr_type=terr_type, selected_region=region,
+                           type_options=_terr_type_options(resolve_locale()),
+                           regions=sorted({t['Region'] for t in entidades_csv if t['Region']}),
+                           offices=offices or {})
 
 
 @bp.route('/territory/search', methods=['GET'])
@@ -936,6 +1130,10 @@ def territory_search():
     name_query = request.args.get('name', '').strip()
     region = request.args.get('region', '').strip()
     tipo = request.args.get('tipo', '').strip()
+    # Type / title actually held (period-specific), as in the place search.
+    terr_type = request.args.get('terr_type', '').strip()
+    if terr_type not in {o[0] for o in TERR_TYPE_OPTIONS}:
+        terr_type = ''
     entidad = request.args.get('Entidad', '').strip()
     year_start = request.args.get('year_start', type=int)
     year_end = request.args.get('year_end', type=int)
@@ -945,63 +1143,22 @@ def territory_search():
     if year is not None:
         year_start = year_end = year
 
-    # Split search terms by "OR" and normalize
-    name_terms = [normalize_string(term.strip()) for term in name_query.split('OR')] if name_query else []
+    name_matches = _name_matcher(name_query, fuzzy_search)
 
     regions = sorted({t['Region'] for t in entidades_csv if t['Region']})
     tipos = sorted({t['tipo'] for t in entidades_csv if t['tipo']})
     entidades = sorted({t['Entidad'] for t in entidades_csv if t['Entidad']})
 
-    def matches_territory_name(territory, terms, fuzzy=False):
-        if not terms:
-            return True
-            
-        # Get all searchable fields
-        searchable_fields = [
-            territory['Nombre'],
-            territory.get('Variantes', ''),
-        ]
-        
-        if fuzzy:
-            # Use Levenshtein matching with threshold 0.8
-            threshold = 0.8
-            for term in terms:
-                score = get_best_levenshtein_match(term, searchable_fields)
-                if score >= threshold:
-                    return True
-            return False
-        else:
-            # Word-based matching with wildcard support
-            for term in terms:
-                for field in searchable_fields:
-                    if not field:
-                        continue
-                    
-                    # Handle wildcard matching
-                    if '*' in term:
-                        # Convert wildcard to regex pattern
-                        pattern = term.replace('*', '.*')
-                        # Check both original and normalized versions
-                        if re.search(r'\b' + pattern + r'\b', field, re.IGNORECASE) or \
-                           re.search(r'\b' + pattern + r'\b', normalize_string(field), re.IGNORECASE):
-                            return True
-                    else:
-                        # Word boundary matching
-                        if re.search(r'\b' + re.escape(term) + r'\b', field, re.IGNORECASE) or \
-                           re.search(r'\b' + re.escape(term) + r'\b', normalize_string(field), re.IGNORECASE):
-                            return True
-            return False
-
     # Initial match on name/region/tipo/Entidad from entidades_csv
     prefiltered = [
         t for t in entidades_csv if 
-        matches_territory_name(t, name_terms, fuzzy_search) and
+        (name_matches is None or name_matches(_territory_name_fields(t))) and
         (region == '' or t['Region'] == region) and
         (tipo == '' or t['tipo'] == tipo) and
         (entidad == '' or t['Entidad'] == entidad)
     ]
 
-    # If year filtering is active, filter based on infotable_csv using START/END_
+    # If year filtering is active, filter based on infotable_csv using START/END
     if year_start is not None or year_end is not None:
         # default boundaries
         y_start = year_start if year_start is not None else -9999
@@ -1012,7 +1169,7 @@ def territory_search():
         for row in infotable_csv:
             try:
                 row_start = int(float(row.get('START', -9999)))
-                row_end = int(float(row.get('END_', 9999)))
+                row_end = int(float(row.get('END', 9999)))
                 if row_end >= y_start and row_start <= y_end:
                     valid_entidades.add(row['Entidad'])
             except (ValueError, TypeError):
@@ -1022,6 +1179,17 @@ def territory_search():
         results = [t for t in prefiltered if t['Entidad'] in valid_entidades]
     else:
         results = prefiltered
+
+    # Type / title filter: the territory must have held a matching type at some
+    # point (within the year range, if given). `titles` is shown in the results.
+    titles = {}
+    if terr_type:
+        matches = _terr_type_matcher(terr_type)
+        for t in results:
+            held = _territory_titles(t['Entidad'], matches, year_start, year_end)
+            if held:
+                titles[t['Entidad']] = held
+        results = [t for t in results if t['Entidad'] in titles]
 
     results = sorted(results, key=lambda x: (x['Nombre'].lower(), x['Region'].lower()))
 
@@ -1034,6 +1202,9 @@ def territory_search():
         name_query=name_query,
         selected_region=region,
         selected_tipo=tipo,
+        type_options=_terr_type_options(resolve_locale()),
+        terr_type=terr_type,
+        titles=titles,
         selected_entidad=entidad,
         year_start=year_start,
         year_end=year_end,
@@ -1043,23 +1214,15 @@ def territory_search():
 
 @bp.route('/place/search', methods=['GET', 'POST'])
 def place_search():
-    # Cache for normalized strings
-    normalization_cache = {}
-    
-    def cached_normalize(text):
-        if not text:
-            return ''
-        if text not in normalization_cache:
-            normalization_cache[text] = normalize_string(text)
-        return normalization_cache[text]
-
     # Retrieve all search parameters
     name_query = request.args.get('name', '').strip()
     # Belonging filter (from the reference gazetteer): keep places that belonged
-    # to a territory whose Nombre/Variantes fuzzy-matches `terr_name`, optionally
-    # narrowed to chosen structural level(s) and/or generic region(s).
+    # to a territory whose Nombre/Variantes fuzzy-matches `terr_name` and/or that
+    # held the type / title `terr_type` at the time.
     terr_name = request.args.get('terr_name', '').strip()
-    terr_levels = [l.strip() for l in request.args.getlist('terr_level') if l.strip()]
+    terr_type = request.args.get('terr_type', '').strip()
+    if terr_type not in {o[0] for o in TERR_TYPE_OPTIONS}:
+        terr_type = ''
     # Generic region narrows by the PLACE's own region code (not the territory's).
     place_regions = [r.strip() for r in request.args.getlist('region') if r.strip()]
     year_start = request.args.get('year_start', type=int)
@@ -1097,9 +1260,6 @@ def place_search():
             if info.get('categoria') == category_query and info.get('categoria_especial')
         )))
 
-    # Split search terms by "OR" and normalize
-    name_terms = [cached_normalize(term.strip()) for term in name_query.split('OR')] if name_query else []
-
     # Step 1: Initial set of matching GZ IDs based on category, subcategory, church category, and religious order
     matching_gz_ids = set()
     for info in gz_info_csv:
@@ -1136,57 +1296,11 @@ def place_search():
         matching_gz_ids.add(info['gz_id'])
 
     # Step 2: Filter by name and variants in gz_entidades
-    if name_terms:
-        def matches_name_terms(entity, terms, fuzzy=False):
-            if not terms:
-                return True
-                
-            # Get all searchable fields
-            searchable_fields = [
-                entity['nombre'],
-                entity['label'],
-                entity.get('variantes', ''),
-            ]
-            
-            if fuzzy:
-                # Use Levenshtein matching with threshold 0.8
-                threshold = 0.8
-                for term in terms:
-                    score = get_best_levenshtein_match(term, searchable_fields)
-                    if score >= threshold:
-                        return True
-                return False
-            else:
-                # Word-based matching with wildcard support
-                for term in terms:
-                    for field in searchable_fields:
-                        if not field:
-                            continue
-                        
-                        # Handle wildcard matching
-                        if '*' in term:
-                            # Convert wildcard to regex pattern
-                            pattern = term.replace('*', '.*')
-                            # Check both original and normalized versions
-                            if re.search(r'\b' + pattern + r'\b', field, re.IGNORECASE) or \
-                               re.search(r'\b' + pattern + r'\b', cached_normalize(field), re.IGNORECASE):
-                                return True
-                        else:
-                            # Word boundary matching
-                            if re.search(r'\b' + re.escape(term) + r'\b', field, re.IGNORECASE) or \
-                               re.search(r'\b' + re.escape(term) + r'\b', cached_normalize(field), re.IGNORECASE):
-                                return True
-                return False
-
-        filtered_gz_ids = set()
-        for entity in gz_entidades_csv:
-            if entity['gz_id'] not in matching_gz_ids:
-                continue
-            
-            if matches_name_terms(entity, name_terms, fuzzy_search):
-                filtered_gz_ids.add(entity['gz_id'])
-        
-        matching_gz_ids = filtered_gz_ids
+    name_matches = _name_matcher(name_query, fuzzy_search)
+    if name_matches:
+        matching_gz_ids = {entity['gz_id'] for entity in gz_entidades_csv
+                           if entity['gz_id'] in matching_gz_ids
+                           and name_matches(_place_name_fields(entity))}
 
     # Step 2b: Generic-region filter on the PLACE's own region code.
     if place_regions:
@@ -1194,13 +1308,13 @@ def place_search():
         matching_gz_ids = {gz for gz in matching_gz_ids if gz_region.get(gz) in rset}
 
     # Step 3: Belonging filter (reference gazetteer). Keep places that belonged to
-    # a territory matching the given name (fuzzy on Nombre/Variantes), optionally
-    # narrowed to chosen level(s), honouring the time slices.
-    if terr_name or terr_levels:
-        qnorm = normalize_string(terr_name).lower() if terr_name else ''
-        match_ents = _territories_matching(qnorm, set(terr_levels))
+    # a territory matching the given name (fuzzy on Nombre/Variantes) and / or
+    # type, honouring the time slices.
+    if terr_name or terr_type:
+        qnorm = fold_name(terr_name)
+        match_ents = _territories_matching(qnorm, set())
         matching_gz_ids = _places_for_territories(match_ents, matching_gz_ids,
-                                                  year_start, year_end)
+                                                  year_start, year_end, terr_type)
 
     # Never surface the dummy / copyright-trap non-places in search results.
     matching_gz_ids -= EXCLUDED_PLACE_IDS
@@ -1226,9 +1340,9 @@ def place_search():
         results=results,
         name=name_query,
         region_options=PLACE_REGION_OPTIONS,
-        level_options=TERR_LEVEL_OPTIONS,
+        type_options=_terr_type_options(resolve_locale()),
         terr_name=terr_name,
-        terr_levels=terr_levels,
+        terr_type=terr_type,
         place_regions=place_regions,
         year_start=year_start,
         year_end=year_end,
@@ -1514,6 +1628,8 @@ def query_territories(args):
     name_query = args.get('name', '').strip()
     region = args.get('region', '').strip()
     tipo = args.get('tipo', '').strip()
+    terr_type = args.get('terr_type', '').strip()
+    type_matches = _terr_type_matcher(terr_type) if terr_type else None
     entidad = args.get('Entidad', '').strip()
     year_start = args.get('year_start', type=int)
     year_end = args.get('year_end', type=int)
@@ -1522,13 +1638,12 @@ def query_territories(args):
     if year is not None:
         year_start = year_end = year
 
-    # Normalize and split name terms
-    name_terms = [normalize_string(term.strip()) for term in name_query.split('OR')] if name_query else []
+    name_matches = _name_matcher(name_query, args.get('fuzzy_search') == 'on')
 
     # Initial filter logic from entidades_csv (same as search)
     prefiltered = [
         t for t in entidades_csv if 
-        (any(normalize_string(term) in normalize_string(t['Nombre']) or normalize_string(term) in normalize_string(t.get('Variantes', '')) for term in name_terms) if name_terms else True) and
+        (name_matches is None or name_matches(_territory_name_fields(t))) and
         (region == '' or t['Region'] == region) and
         (tipo == '' or t['tipo'] == tipo) and
         (entidad == '' or t['Entidad'] == entidad)
@@ -1543,7 +1658,7 @@ def query_territories(args):
         for row in infotable_csv:
             try:
                 row_start = int(float(row.get('START', -9999)))
-                row_end = int(float(row.get('END_', 9999)))
+                row_end = int(float(row.get('END', 9999)))
                 if row_end >= y_start and row_start <= y_end:
                     valid_entidades.add(row['Entidad'])
             except (ValueError, TypeError):
@@ -1580,7 +1695,17 @@ def query_territories(args):
                 except (ValueError, TypeError):
                     continue
             matching_infotable_rows = temporal_matching_rows
-        
+
+        # Type / title filter: only the periods in which a matching type was held
+        if type_matches:
+            if not _terr_type_rows(entidad_id, type_matches):
+                continue
+            had_rows = bool(matching_infotable_rows)
+            matching_infotable_rows = [row for row in matching_infotable_rows
+                                       if type_matches(row.get('tipo'))]
+            if had_rows and not matching_infotable_rows:
+                continue
+
         # Create rows for each matching infotable entry
         if matching_infotable_rows:
             for info_row in matching_infotable_rows:
@@ -1625,23 +1750,174 @@ def territory_download():
     return response
 
 
+# Columns of the officials list offered on each territory page
+OFFICIALS_EXPORT_FIELDS = ['IndiasID', 'oficial_nombre', 'Titulo', 'Titulo 2', 'EntidadID',
+                           'Entidad_nombre', 'Entidad_tipo', 'Emanador', 'Nombramiento_y',
+                           'Posesion_y', 'Fin_y', 'Primera_Fecha_y', 'Ultima_Fecha_y',
+                           'Fuente', 'Comentario']
+
+
+def _territory_officials(territory_id):
+    """The territory's offices in the order shown on its page."""
+    return sorted((o for o in oficiales_entity_csv if o['EntidadID'] == territory_id),
+                  key=lambda x: x['Ultima_Fecha_num'])
+
+
+@bp.route('/territory/<territory_id>/oficiales-descarga')
+def territory_officials_download(territory_id):
+    """The officials recorded for one territory, as CSV. Entidad_tipo is the type
+    the territory had during the office."""
+    territory = _entidad_by_id.get(territory_id)
+    if territory is None:
+        abort(404)
+    output = StringIO()
+    writer = csv.DictWriter(output, fieldnames=OFFICIALS_EXPORT_FIELDS, delimiter=';',
+                            extrasaction='ignore')
+    writer.writeheader()
+    for o in _territory_officials(territory_id):
+        writer.writerow({**o,
+                         'IndiasID': 'persIndias' + o['OficialID'],
+                         'Entidad_nombre': territory['Nombre'],
+                         'Entidad_tipo': _tipo_for_period(territory_id, _tenure_years(o)[0])})
+    return _csv_attachment(output, '{}_funcionarios.csv'.format(territory_id))
+
+
+def _csv_attachment(output, filename):
+    # BOM, so that Excel reads the accents correctly
+    response = Response(output.getvalue().encode('utf-8-sig'), mimetype='text/csv')
+    response.headers.set('Content-Disposition', 'attachment', filename=filename)
+    return response
+
+
+# --- What a territory comprised in a given year: places and territories ------
+DEPENDENT_PLACE_FIELDS = (
+    ['gz_id', 'label', 'nombre', 'categoria', 'categoria_especial', 'iglesia_cat',
+     'servido_por', 'lat', 'lon', 'cert']
+    + [prefix + suffix for _nivel, prefix in REF_LEVELS for suffix in ('', '_entidad_id')])
+DEPENDENT_TERRITORY_FIELDS = ['EntidadID', 'tipo', 'Label', 'Nombre', 'Region', 'Nivel',
+                              'START', 'END_', 'Cabecera', 'Cabecera_gz_id']
+
+
+_LAST_SLICE = max(_to_int(r.get('overlap_end'), 0) for r in reference_gazetteer_csv)
+
+
+# The belongings of places are still too incomplete before this year to be
+# offered per territory; lower it once the earlier data is ready.
+DEPENDENT_PLACES_FROM = 1701
+
+
+def _slice_year(year):
+    """The belongings end with a slice up to 1807; 1808, the end of the study
+    period, is answered with that last slice."""
+    return _LAST_SLICE if year == _LAST_SLICE + 1 else year
+
+
+def _year_bounds(spans):
+    """(min, max) year offered in a download form, or None without data."""
+    spans = [(s, e) for s, e in spans if s is not None and e is not None]
+    if not spans:
+        return None
+    last = max(e for _s, e in spans)
+    return min(s for s, _e in spans), (last + 1 if _slice_year(last + 1) == last else last)
+
+
+def _dependent_place_bounds(eid):
+    bounds = _year_bounds((_to_int(r.get('overlap_start'), None), _to_int(r.get('overlap_end'), None))
+                          for r in ref_rows_by_entity.get(eid, []))
+    if bounds is None or bounds[1] < DEPENDENT_PLACES_FROM:
+        return None
+    return max(bounds[0], DEPENDENT_PLACES_FROM), bounds[1]
+
+
+def _in_year(row, year, start_key, end_key):
+    return (_to_int(row.get(start_key), -99999) <= year <= _to_int(row.get(end_key), 99999))
+
+
+def _dependent_places(eid, year):
+    """One row per place that existed in `year` and belonged to the territory
+    then, described as it was in that year (as in the place search)."""
+    slice_year = _slice_year(year)
+    out = []
+    for ref in ref_rows_by_entity.get(eid, []):
+        if not _in_year(ref, slice_year, 'overlap_start', 'overlap_end'):
+            continue
+        states = [i for i in _gz_info_by_id.get(ref['gz_id'], []) if _in_year(i, year, 'start', 'end_')]
+        if not states:
+            continue
+        # In a year of change the newer state counts
+        info = max(states, key=lambda i: _to_int(i.get('start'), -99999))
+        row = {k: info.get(k, '') for k in DEPENDENT_PLACE_FIELDS[:10]}
+        for k in ('lat', 'lon'):
+            row[k] = (row[k] or '').replace('.', ',')
+        for _nivel, prefix in REF_LEVELS:
+            row[prefix] = ref.get(prefix + '_label', '')
+            row[prefix + '_entidad_id'] = ref.get(prefix + '_entidad_id', '')
+        out.append(row)
+    return sorted(out, key=lambda r: (r['label'].lower(), r['gz_id']))
+
+
+def _dependent_territories(eid, year):
+    """The dependent territories of the page's list, as of `year`; START / END_
+    delimit the time they depended on it under that type and name."""
+    slice_year = _slice_year(year)
+    out = []
+    for sub in territory_subordinates(eid):
+        if not sub['START'] <= slice_year <= sub['END']:
+            continue
+        ent = _entidad_by_id.get(sub['Entidad'], {})
+        # gz_id -> name; two in a year of change
+        capitals = {c['gz_id']: c['Cabecera'] for c in capital_csv
+                    if c['Entidad_ID'] == sub['Entidad'] and _in_year(c, year, 'start', 'end_')}
+        out.append({'EntidadID': sub['Entidad'], 'tipo': sub['tipo'], 'Label': sub['Label'],
+                    'Nombre': ent.get('Nombre', ''), 'Region': ent.get('Region', ''),
+                    'Nivel': sub['level'], 'START': sub['START'], 'END_': sub['END'],
+                    'Cabecera': ' / '.join(capitals.values()),
+                    'Cabecera_gz_id': ' / '.join(capitals)})
+    return out
+
+
+def _dependents_download(territory_id, get_rows, fields, name, first_year=None):
+    territory = _entidad_by_id.get(territory_id)
+    if territory is None:
+        abort(404)
+    year = request.args.get('year', type=int)
+    if year is not None and first_year is not None and year < first_year:
+        return render_template('download_empty.html', territory=territory,
+                               message=translate('dl_from_year', year=first_year)), 400
+    rows = get_rows(territory_id, year) if year is not None else []
+    if not rows:
+        message = (translate('dl_empty', year=year) if year is not None
+                   else translate('dl_need_year'))
+        return render_template('download_empty.html', territory=territory,
+                               message=message), (404 if year is not None else 400)
+    output = StringIO()
+    writer = csv.DictWriter(output, fieldnames=fields, delimiter=';')
+    writer.writeheader()
+    writer.writerows(rows)
+    return _csv_attachment(output, '{}_{}_{}.csv'.format(territory_id, name, year))
+
+
+@bp.route('/territory/<territory_id>/lugares-descarga')
+def territory_places_download(territory_id):
+    return _dependents_download(territory_id, _dependent_places, DEPENDENT_PLACE_FIELDS, 'lugares',
+                                DEPENDENT_PLACES_FROM)
+
+
+@bp.route('/territory/<territory_id>/territorios-descarga')
+def territory_subordinates_download(territory_id):
+    return _dependents_download(territory_id, _dependent_territories,
+                                DEPENDENT_TERRITORY_FIELDS, 'territorios')
+
+
 def query_places(args):
     """Filter places by the same parameters as the /place/download and
     /place/search views. Returns the matching gz_info_csv rows (unformatted, in
     source order) — shared by the CSV view and the JSON API, which format them
     differently."""
-    normalization_cache = {}
-
-    def cached_normalize(text):
-        if not text:
-            return ''
-        if text not in normalization_cache:
-            normalization_cache[text] = normalize_string(text)
-        return normalization_cache[text]
-
     # Retrieve search parameters
     name_query = args.get('name', '').strip()
     terr_name = args.get('terr_name', '').strip()
+    terr_type = args.get('terr_type', '').strip()
     terr_levels = [l.strip() for l in args.getlist('terr_level') if l.strip()]
     # Generic region narrows by the PLACE's own region code (not the territory's).
     place_regions = [r.strip() for r in args.getlist('region') if r.strip()]
@@ -1659,8 +1935,6 @@ def query_places(args):
                              'Mision capital', 'Mision cabecera', 'Mision'],
         'sede_obispado': ['Sagrario']
     }
-
-    name_terms = [cached_normalize(term.strip()) for term in name_query.split('OR')] if name_query else []
 
     # Step 1: Initial filter by category, subcategory, church category, order, and temporal filtering
     matching_gz_ids = set()
@@ -1689,35 +1963,25 @@ def query_places(args):
         
         matching_gz_ids.add(info['gz_id'])
 
-    # Step 2: Filter by name
-    if name_terms:
-        name_filtered_ids = set()
-        for entity in gz_entidades_csv:
-            if entity['gz_id'] not in matching_gz_ids:
-                continue
-            texts = [
-                entity['nombre'].lower(),
-                entity['label'].lower(),
-                entity.get('variantes', '').lower(),
-                cached_normalize(entity['nombre']).lower(),
-                cached_normalize(entity['label']).lower(),
-                cached_normalize(entity.get('variantes', '')).lower()
-            ]
-            if any(any(term.lower() in t for t in texts) for term in name_terms):
-                name_filtered_ids.add(entity['gz_id'])
-        matching_gz_ids = name_filtered_ids
+    # Step 2: Filter by name (same matching as the search page)
+    name_matches = _name_matcher(name_query, args.get('fuzzy_search') == 'on')
+    if name_matches:
+        matching_gz_ids = {entity['gz_id'] for entity in gz_entidades_csv
+                           if entity['gz_id'] in matching_gz_ids
+                           and name_matches(_place_name_fields(entity))}
 
     # Step 2b: Generic-region filter on the PLACE's own region code.
     if place_regions:
         rset = set(place_regions)
         matching_gz_ids = {gz for gz in matching_gz_ids if gz_region.get(gz) in rset}
 
-    # Step 3: Belonging filter — mirror place_search (territory name/level)
-    if terr_name or terr_levels:
-        qnorm = normalize_string(terr_name).lower() if terr_name else ''
+    # Step 3: Belonging filter — mirror place_search (territory name / type);
+    # the structural terr_level is offered to download / API users only.
+    if terr_name or terr_type or terr_levels:
+        qnorm = fold_name(terr_name)
         match_ents = _territories_matching(qnorm, set(terr_levels))
         matching_gz_ids = _places_for_territories(match_ents, matching_gz_ids,
-                                                  year_start, year_end)
+                                                  year_start, year_end, terr_type)
 
     # Return the matching gz_info rows in source order (unformatted).
     return [row for row in gz_info_csv if row.get('gz_id') in matching_gz_ids]

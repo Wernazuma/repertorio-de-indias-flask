@@ -68,10 +68,92 @@
     btn.style.display = 'none';
   }
 
+  // Shape: ask which levels and years have a polygon, then show form and map
+  function initShapes() {
+    var boxes = document.querySelectorAll('.shape-dl');
+    fetch({{ url_for('enciclopedia.territory_shape_levels', territory_id=territory.Entidad)|tojson }})
+      .then(function(r) { return r.ok ? r.json() : { levels: [] }; })
+      .then(function(data) {
+        if (!data.levels.length) return;
+        boxes.forEach(function(box) {
+          var select = box.querySelector('select'), year = box.querySelector('input');
+          data.levels.forEach(function(l) { select.add(new Option(l.label, l.value)); });
+          function spans() { return data.levels[select.selectedIndex].years; }
+          function available() {
+            var y = parseInt(year.value, 10);
+            return spans().some(function(s) { return y >= s[0] && y <= s[1]; });
+          }
+          function check() {
+            var ok = !year.value || available();
+            year.setCustomValidity(ok ? '' : {{ t('shape_years')|tojson }} + ' ' + year.title);
+          }
+          function sync() {
+            var s = spans();
+            year.title = s.map(function(p) { return p[0] === p[1] ? p[0] : p[0] + '\u2013' + p[1]; }).join(', ');
+            year.placeholder = s[0][0] + '\u2013' + s[s.length - 1][1];
+            // Keep the year if this level has a shape for it, else take its last year
+            if (!available()) year.value = s[s.length - 1][1];
+            check();
+          }
+          sync();
+          box.hidden = false;
+          var draw = shapeMap(box, select, year), timer;
+          select.addEventListener('change', function() { sync(); draw(); });
+          year.addEventListener('input', function() {
+            check();
+            clearTimeout(timer);
+            timer = setTimeout(draw, 500);     // wait until the year is typed
+          });
+        });
+        document.querySelectorAll('.shape-title').forEach(function(h) { h.hidden = false; });
+        document.getElementById('info-2-maps').hidden = false;
+        document.querySelectorAll('.data-soon').forEach(function(p) { p.hidden = true; });
+      })
+      .catch(function() {});     // service unreachable: no form
+  }
+
+  // Map of the chosen level and year; returns the function that (re)draws it
+  function shapeMap(box, select, year) {
+    var el = box.querySelector('.shape-map'), note = box.querySelector('.shape-note');
+    if (!el || typeof L === 'undefined') { if (el) el.hidden = true; return function() {}; }
+    var map = L.map(el, { scrollWheelZoom: false }).setView([0, -75], 2), layer = null, latest = 0;
+    map.attributionControl.setPrefix(false);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18, attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+    function fit() {
+      map.invalidateSize();
+      if (layer && el.clientWidth) map.fitBounds(layer.getBounds(), { padding: [8, 8], animate: false });
+    }
+    // The map may be created or change size while its tab is hidden
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(el);
+    function draw() {
+      var request = ++latest;
+      if (layer) { map.removeLayer(layer); layer = null; }
+      if (!year.value || !year.checkValidity()) { note.textContent = year.value ? year.validationMessage : {{ t('shape_need')|tojson }}; return; }
+      note.textContent = {{ t('shape_loading')|tojson }};
+      fetch({{ url_for('enciclopedia.territory_shape', territory_id=territory.Entidad)|tojson }} +
+            '?level=' + encodeURIComponent(select.value) + '&year=' + encodeURIComponent(year.value))
+        .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function(shape) {
+          if (request !== latest) return;     // a newer choice is on its way
+          note.textContent = '';
+          layer = L.geoJSON(shape, { style: { color: '#9a3b26', weight: 2, fillOpacity: 0.25 } }).addTo(map);
+          fit();
+        })
+        .catch(function() {
+          if (request === latest) note.textContent = {{ t('shape_service')|tojson }};
+        });
+    }
+    draw();
+    return draw;
+  }
+
   // Init
   document.addEventListener("DOMContentLoaded", function() {
     includeHTML();
     setDynamicContent();
+    initShapes();
     var def = document.getElementById("defaultOpen");
     if (def) def.click();
   });
@@ -82,6 +164,28 @@
 {# Entity heading shown at the top of every tab; the tab's own title sits below it as a subheading. #}
 {% macro entity_heading() %}
   <h1>{{ territory.Nombre }}, {{ vt(territory.tipo) }}, {{ territory.Region }}.<br/><span class="enc-id">{{ t('indias_id') }}: {{ territory.Entidad }}</span></h1>
+{% endmacro %}
+{# Download of what the territory comprised in a year the user enters. #}
+{% macro year_download(endpoint, years, label) %}
+  <form class="year-dl" method="get" action="{{ url_for(endpoint, territory_id=territory.Entidad) }}">
+    <label>{{ t('lbl_year') }}: <input type="number" name="year" required min="{{ years[0] }}" max="{{ years[1] }}"
+      placeholder="{{ years[0] }}&ndash;{{ years[1] }}"></label>
+    <button type="submit" class="suggest-btn">{{ label }}</button>
+  </form>
+{% endmacro %}
+{# Shape of the territory: stays hidden until the levels with a shape are known (see script). #}
+{% macro shape_download(with_map=false) %}
+  <div class="shape-dl" hidden>
+    <form class="year-dl" method="get" action="{{ url_for('enciclopedia.territory_shape_download', territory_id=territory.Entidad) }}">
+      <label>{{ t('shape_level') }}: <select name="level" required></select></label>
+      <label>{{ t('lbl_year') }}: <input type="number" name="year" required></label>
+      {% if with_map %}
+      <div class="shape-map"></div>
+      <p class="shape-note" role="status"></p>
+      {% endif %}
+      <button type="submit" class="suggest-btn">{{ t('shape_download') }}</button>
+    </form>
+  </div>
 {% endmacro %}
 <div class="tab">
   <button class="tablinks" onclick="openTab(event, 'Informacion')" id="defaultOpen">{{ t('td_tab_info') }}</button>
@@ -107,14 +211,16 @@
 
     <!-- Block 2: Base maps (comma-separated, no line breaks) -->
     {# Only the years that have a map (manifest of the hosted base maps). #}
-    {% if basemaps %}
-    <div class="infobox" id="info-2-maps">
+    <div class="infobox" id="info-2-maps"{% if not basemaps %} hidden{% endif %}>
+      {% if basemaps %}
       <h3>{{ t('base_maps') }}</h3>
       <p>{% for year, url in basemaps -%}
         <a href="{{ url }}" target="_blank" rel="noopener" title="{{ t('base_map', year=year) }}">{{ year }}</a>{% if not loop.last %}, {% endif %}
       {%- endfor %}</p>
+      {% endif %}
+      <h3 class="shape-title"{% if basemaps %} style="margin-top:1rem;"{% endif %} hidden>{{ t('shape_show') }}</h3>
+      {{ shape_download(with_map=true) }}
     </div>
-    {% endif %}
 
     <!-- Block 3: Instances -->
     <div class="infobox" id="info-3-infotable">
@@ -126,7 +232,7 @@
       {% endfor %}
     </div>
 
-    <!-- Block 4: Capitals -->
+    <!-- Block 4: Capitals and dependent places -->
     <div class="infobox" id="info-4-capital">
       <h3>{{ t('capitals') }}</h3>
       {% for cp in capital_terr_data %}
@@ -134,6 +240,12 @@
         {{ timespan(cp.start, cp.end_) }}
         <a href="javascript:void(0)" onclick='showRawRow(event, {{ more_popup('capital', cp, cp.Label, cp.Entidad_ID, 'territory', [('place', cp.Cabecera ~ ' (' ~ cp.gz_id ~ ')', url_for('enciclopedia.place_detail', place_id=cp.gz_id))])|tojson }}, {{ t("capitals")|tojson }})' style="font-size: small;">{{ t('more') }}</a><br/>
       {% endfor %}
+      {# Dependent places: download only, too many to list #}
+      {% if place_years %}
+      <h3 style="margin-top:1rem;">{{ t('dependent_places') }}</h3>
+      <p>{{ t('dependent_places_hint') }}</p>
+      {{ year_download('enciclopedia.territory_places_download', place_years, t('dl_places')) }}
+      {% endif %}
     </div>
 
     <!-- Block 5: This territory depends on (expand if > 5) -->
@@ -157,6 +269,7 @@
     <!-- Block 6: Dependent territories (expand if > 5) -->
     <div class="infobox" id="info-6-inferior">
       <h3>{{ t('dependent_territories') }}:</h3>
+      {% if sub_years %}{{ year_download('enciclopedia.territory_subordinates_download', sub_years, t('dl_territories')) }}{% endif %}
       {% for j in jerarquia_sub_data[:5] %}
         <a href="../territory/{{ j.Entidad }}">{{ j.tipo }} de {{ j.Label }}</a>,
         {{ timespan(j.START, j.END) }}<br/>
@@ -178,6 +291,9 @@
 <div id="Oficiales" class="tabcontent" style="display:none;">
   {{ entity_heading() }}
   <h2>{{ t('officials') }}</h2>
+  {% if oficiales_entity_data %}
+  <p style="margin:0 0 .8rem;"><a class="suggest-btn" style="margin-top:0;" href="{{ url_for('enciclopedia.territory_officials_download', territory_id=territory.Entidad) }}">{{ t('officials_download') }}</a></p>
+  {% endif %}
   {% for o in oficiales_entity_data %}
     {% set titulo = (o.Titulo ~ (' ' ~ o['Titulo 2'] if o['Titulo 2'] else '')) | trim %}
     <a href="../people/persIndias{{ o.OficialID }}">{{ o.oficial_nombre }}</a>{% if titulo %}, {{ titulo }}{% endif %},
@@ -219,7 +335,21 @@
 <div id="Data" class="tabcontent" style="display:none;">
   {{ entity_heading() }}
   <h2>{{ t('tab_data') }}</h2>
-  <p>{{ t('data_soon') }}</p>
+  {% if place_years %}
+  <h3>{{ t('dependent_places') }}</h3>
+  {{ year_download('enciclopedia.territory_places_download', place_years, t('dl_places')) }}
+  {% endif %}
+  {% if sub_years %}
+  <h3>{{ t('dependent_territories') }}</h3>
+  {{ year_download('enciclopedia.territory_subordinates_download', sub_years, t('dl_territories')) }}
+  {% endif %}
+  {% if oficiales_entity_data %}
+  <h3>{{ t('officials') }}</h3>
+  <p style="margin:0;"><a class="suggest-btn" style="margin-top:0;" href="{{ url_for('enciclopedia.territory_officials_download', territory_id=territory.Entidad) }}">{{ t('officials_download') }}</a></p>
+  {% endif %}
+  <h3 class="shape-title" hidden>{{ t('shape_title') }}</h3>
+  {{ shape_download() }}
+  {% if not (place_years or sub_years or oficiales_entity_data) %}<p class="data-soon">{{ t('data_soon') }}</p>{% endif %}
 </div>
 
 <div id="Fuentes" class="tabcontent" style="display:none;">

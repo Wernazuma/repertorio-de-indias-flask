@@ -4,8 +4,8 @@
     {
       "name": "arca-dev",
       "runtimeExecutable": "cmd",
-      "runtimeArgs": ["/c", "cd /d D:\\Documents\\GitHub\\repertorio-de-indias-flask\\apps_as_factory && set ARCA_DEBUG=1 && py -3.9 app.py"],
-      "port": 5000
+      "runtimeArgs": ["/c", "cd /d D:\\Documents\\GitHub\\repertorio-de-indias-flask\\apps_as_factory && py -3.9 -m flask --app app run --port 5055"],
+      "port": 5055
     }
   ]
 }

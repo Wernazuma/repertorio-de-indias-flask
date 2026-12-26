@@ -1,6 +1,6 @@
 {# Encyclopedia layout, nested inside the ARCA shell (templates/base.html).
-   Loads the legacy style.css (form / table / tab classes), Leaflet, and the
-   shared functions.js, then the page's own head additions via `enc_head`.
+   Loads the legacy style.css (form / table / tab classes) and Leaflet,
+   then the page's own head additions via `enc_head`.
    The left-menu and right citation column will be reworked later; for now the
    central content renders full-width and any `right_block` is shown after it. #}
 {% extends "base.html" %}
@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-  <script src="{{ url_for('static', filename='functions.js') }}"></script>
   <script>
     // Shared "raw row" popup for the not-yet-built "More" links: shows the raw
     // source-table row for the entry the link belongs to, in a small popup.
@@ -73,6 +72,19 @@
     .suggest-btn { display:inline-block; font-size:.76em; padding:.18rem .55rem; margin-top:.5rem;
       border:1px solid var(--border,#ccc); border-radius:6px; text-decoration:none;
       color:var(--accent,#2b4b68); background:var(--surface-2,rgba(0,0,0,.03)); white-space:nowrap; }
+    button.suggest-btn { font-family:inherit; cursor:pointer; }
+    /* Year + download button on the territory pages */
+    .year-dl { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .6rem; margin:0 0 .7rem; }
+    .year-dl label { font-size:.85em; margin:0; }
+    .year-dl input[type="number"] { width:7.5rem; max-width:none; box-sizing:border-box; margin:0; padding:.2rem .4rem; }
+    .year-dl .suggest-btn { margin-top:0; }
+    .year-dl select { max-width:12rem; margin:0; padding:.2rem .4rem; font-size:1em; }
+    .infobox[hidden] { display:none; }
+    /* Map of the territory's shape; own stacking level so it stays below menus */
+    .shape-map { flex:0 0 100%; height:260px; border:1px solid var(--border,#ccc); border-radius:6px;
+      position:relative; z-index:0; }
+    .shape-note { flex:0 0 100%; margin:0; font-size:.8em; }
+    .shape-note:empty { display:none; }
     .suggest-btn:hover { border-color:var(--accent,#2b4b68); }
 
     /* Identifier line under detail-page headings ("Indias-ID: ..."): 4pt

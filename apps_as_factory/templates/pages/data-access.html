@@ -84,9 +84,11 @@
     <table class="arca">
       <thead><tr><th>Parameter</th><th>Meaning</th><th>Example</th></tr></thead>
       <tbody>
-        <tr><td><code>name</code></td><td>Place name / variant (substring). Combine alternatives with <code>OR</code>.</td><td><code>Cuzco OR Cusco</code></td></tr>
+        <tr><td><code>name</code></td><td>Place name / variant, as on the search page: whole words, <code>*</code> as wildcard. Combine alternatives with <code>OR</code>.</td><td><code>Cuzco OR Cusco</code>, <code>Cali*</code></td></tr>
+        <tr><td><code>fuzzy_search</code></td><td>Set to <code>on</code> for approximate matching of <code>name</code>.</td><td><code>on</code></td></tr>
         <tr><td><code>region</code></td><td>Place&rsquo;s own region code. Repeatable.</td><td><code>region=PER</code></td></tr>
         <tr><td><code>terr_name</code></td><td>Restrict to places within a territory (by name).</td><td><code>Tlaxcala</code></td></tr>
+        <tr><td><code>terr_type</code></td><td>Type / title the territory held at the time; also matches compound types (<code>Audiencia</code> finds <code>Audiencia Real</code>), except <code>Provincia</code> and <code>Fronteras</code>, which match exactly.</td><td><code>Corregimiento</code></td></tr>
         <tr><td><code>terr_level</code></td><td>Territory level to match against. Repeatable.</td><td><code>Obispado</code></td></tr>
         <tr><td><code>category</code></td><td>Place category.</td><td><code>Ciudad</code>, <code>Villa</code>, <code>Pueblo</code></td></tr>
         <tr><td><code>subcategory</code></td><td>Special category (depends on category).</td><td>—</td></tr>
@@ -106,9 +108,11 @@
     <table class="arca">
       <thead><tr><th>Parameter</th><th>Meaning</th><th>Example</th></tr></thead>
       <tbody>
-        <tr><td><code>name</code></td><td>Territory name / variant (substring). Combine alternatives with <code>OR</code>.</td><td><code>Cuzco OR Charcas</code></td></tr>
+        <tr><td><code>name</code></td><td>Territory name / variant, as on the search page: whole words, <code>*</code> as wildcard. Combine alternatives with <code>OR</code>.</td><td><code>Cuzco OR Charcas</code>, <code>Cali*</code></td></tr>
+        <tr><td><code>fuzzy_search</code></td><td>Set to <code>on</code> for approximate matching of <code>name</code>.</td><td><code>on</code></td></tr>
         <tr><td><code>region</code></td><td>Regional grouping (full name).</td><td><code>Peru</code>, <code>Quito</code>, <code>Guatemala</code></td></tr>
-        <tr><td><code>tipo</code></td><td>Territory type.</td><td><code>Obispado</code>, <code>Jurisdiccion</code>, <code>Partido</code>, <code>Audiencia</code></td></tr>
+        <tr><td><code>tipo</code></td><td>Generic territory type (independent of time).</td><td><code>Obispado</code>, <code>Jurisdiccion</code>, <code>Partido</code>, <code>Audiencia</code></td></tr>
+        <tr><td><code>terr_type</code></td><td>Type / title the territory actually held at some point (within the years given, if any); returns only the matching periods. Same matching rules as for places.</td><td><code>Corregimiento</code></td></tr>
         <tr><td><code>Entidad</code></td><td>Exact entity id (for a single territory).</td><td>—</td></tr>
         <tr><td><code>year</code></td><td>Single year (shorthand for equal start/end).</td><td><code>1600</code></td></tr>
         <tr><td><code>year_start</code>, <code>year_end</code></td><td>Keep territories existing in this period.</td><td><code>1550</code> … <code>1650</code></td></tr>
@@ -117,6 +121,20 @@
   </div>
   <p class="code-label">All dioceses (obispados) in the Peru region, as they stood in 1600</p>
   <pre class="code-block"><code>{{ BASE }}{{ terr_dl }}?tipo=Obispado&amp;region=Peru&amp;year=1600</code></pre>
+
+  <h3>What a territory comprised in a given year</h3>
+  <p>Each territory page also offers its dependent places and dependent territories in a year of your
+    choice, and its list of officials. By URL, with the territory&rsquo;s Indias-ID
+    (places only from 1701 onwards for now):</p>
+  <pre class="code-block"><code>{{ BASE }}/apps/enciclopedia/territory/PRNGTU00/lugares-descarga?year=1750
+{{ BASE }}/apps/enciclopedia/territory/PRNGTU00/territorios-descarga?year=1750
+{{ BASE }}/apps/enciclopedia/territory/PRNGTU00/oficiales-descarga
+{{ BASE }}/apps/enciclopedia/territory/PRNGTU00/forma-descarga?level=provincia&amp;year=1750</code></pre>
+  <p class="da-muted">The last one returns the territory&rsquo;s boundaries as GeoJSON. Levels:
+    <code>partido</code>, <code>jurisdiccion</code>, <code>provincia_menor</code>, <code>provincia</code>,
+    <code>provincia_mayor</code>, <code>intendencia</code>, <code>senorio</code>, <code>audiencia</code>,
+    <code>principal</code>, <code>obispado</code>, <code>arzobispado</code>, <code>fronteras</code>,
+    <code>extranjero</code>.</p>
 
   <p class="da-muted">Tip: spaces and accents in values should be URL-encoded
     (a browser does this for you; in <code>curl</code>, quote the URL). The repeatable
@@ -141,8 +159,8 @@
     <table class="arca">
       <thead><tr><th>Endpoint</th><th>Returns</th><th>Key parameters</th></tr></thead>
       <tbody>
-        <tr><td><code>GET /api/v1/places</code></td><td>Places (settlements)</td><td>as the places CSV: <code>name</code>, <code>region</code>, <code>terr_name</code>, <code>terr_level</code>, <code>category</code>, <code>church_category</code>, <code>religious_order</code>, <code>year_start</code>/<code>year_end</code></td></tr>
-        <tr><td><code>GET /api/v1/territories</code></td><td>Territories</td><td>as the territory CSV: <code>name</code>, <code>region</code>, <code>tipo</code>, <code>Entidad</code>, <code>year</code>/<code>year_start</code>/<code>year_end</code></td></tr>
+        <tr><td><code>GET /api/v1/places</code></td><td>Places (settlements)</td><td>as the places CSV: <code>name</code>, <code>fuzzy_search</code>, <code>region</code>, <code>terr_name</code>, <code>terr_type</code>, <code>terr_level</code>, <code>category</code>, <code>church_category</code>, <code>religious_order</code>, <code>year_start</code>/<code>year_end</code></td></tr>
+        <tr><td><code>GET /api/v1/territories</code></td><td>Territories</td><td>as the territory CSV: <code>name</code>, <code>fuzzy_search</code>, <code>region</code>, <code>tipo</code>, <code>terr_type</code>, <code>Entidad</code>, <code>year</code>/<code>year_start</code>/<code>year_end</code></td></tr>
         <tr><td><code>GET /api/v1/officials</code></td><td>Administrators (people)</td><td><code>name</code> (w/ <code>OR</code>), <code>religious_order</code>, <code>active_year</code>, <code>birth_year</code>, <code>death_year</code>; <code>include=offices</code></td></tr>
         <tr><td><code>GET /api/v1/officials/&lt;id&gt;</code></td><td>One person + offices + external IDs</td><td>—</td></tr>
         <tr><td><code>GET /api/v1/offices</code></td><td>Tenures — administrators <em>of a territory</em></td><td><code>territory</code> (id or name), <code>title</code>, <code>year</code>/<code>year_start</code>/<code>year_end</code></td></tr>
