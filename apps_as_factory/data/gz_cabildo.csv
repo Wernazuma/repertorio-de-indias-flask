@@ -6932,7 +6932,7 @@ ID;gz_id;republica;fuente_ID;start;start_ex;end_;end_ex;check;template;es_parte_
 6949;4000046;s.d.;s.d.;1111;start;9999;end;0;---- dataentry cabildo ----@GZ ID_wiki: [[:gazetteer:4000046]]@republica: s.d.@Desde: 1111@Hasta: 9999@Desdefuzzy: start@Hastafuzzy: end@Fuente_wiki:  [[:fuentes:s.d.]]@ID:4000046@----;;;
 6950;4000047;s.d.;s.d.;1111;start;9999;end;0;---- dataentry cabildo ----@GZ ID_wiki: [[:gazetteer:4000047]]@republica: s.d.@Desde: 1111@Hasta: 9999@Desdefuzzy: start@Hastafuzzy: end@Fuente_wiki:  [[:fuentes:s.d.]]@ID:4000047@----;;;
 6951;4000048;s.d.;s.d.;1111;start;9999;end;0;---- dataentry cabildo ----@GZ ID_wiki: [[:gazetteer:4000048]]@republica: s.d.@Desde: 1111@Hasta: 9999@Desdefuzzy: start@Hastafuzzy: end@Fuente_wiki:  [[:fuentes:s.d.]]@ID:4000048@----;;;
-6952;4000049;Si;s.d.;1111;start;9999;end;-1;---- dataentry cabildo ----@GZ ID_wiki: [[:gazetteer:4000049]]@republica: Si@Desde: 1111@Hasta: 9999@Desdefuzzy: start@Hastafuzzy: end@Fuente_wiki:  [[:fuentes:s.d.]]@ID:4000049@----;;;
+6952;4000049;s.d.;s.d.;1111;start;1585;not_before;-1;---- dataentry cabildo ----@GZ ID_wiki: [[:gazetteer:4000049]]@republica: Si@Desde: 1111@Hasta: 9999@Desdefuzzy: start@Hastafuzzy: end@Fuente_wiki:  [[:fuentes:s.d.]]@ID:4000049@----;;;
 6953;4000050;s.d.;s.d.;1111;start;9999;end;0;---- dataentry cabildo ----@GZ ID_wiki: [[:gazetteer:4000050]]@republica: s.d.@Desde: 1111@Hasta: 9999@Desdefuzzy: start@Hastafuzzy: end@Fuente_wiki:  [[:fuentes:s.d.]]@ID:4000050@----;;;
 6954;4000051;s.d.;s.d.;1111;start;9999;end;0;---- dataentry cabildo ----@GZ ID_wiki: [[:gazetteer:4000051]]@republica: s.d.@Desde: 1111@Hasta: 9999@Desdefuzzy: start@Hastafuzzy: end@Fuente_wiki:  [[:fuentes:s.d.]]@ID:4000051@----;;;
 6955;4000052;s.d.;s.d.;1111;start;9999;end;0;---- dataentry cabildo ----@GZ ID_wiki: [[:gazetteer:4000052]]@republica: s.d.@Desde: 1111@Hasta: 9999@Desdefuzzy: start@Hastafuzzy: end@Fuente_wiki:  [[:fuentes:s.d.]]@ID:4000052@----;;;
@@ -13931,3 +13931,4 @@ ID;gz_id;republica;fuente_ID;start;start_ex;end_;end_ex;check;template;es_parte_
 14086;9930058;s.d.;s.d.;1111;start;9999;end;0;;1000000;0;
 14087;9930060;s.d.;s.d.;1111;start;9999;end;0;;1000000;0;
 14088;9960016;s.d.;s.d.;1111;start;9999;end;0;;1000000;0;
+14089;4000049;Si;;1586;not_before;9999;end;-1;;1000000;0;

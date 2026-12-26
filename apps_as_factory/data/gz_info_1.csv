@@ -1,28 +1,31 @@
 gz_id;label;start;end_;partido_generico;provincia_generica;region;iglesia_cat;servido_por;categoria;categoria_especial;cabildo;parcialidad;es_parte_de;lat;lon;cert;metodo;curato_generico;pais;nombre;variantes;nombrehoy;santo;start_ex;end_ex;fuente_ID;importancia
-1000008;Valladolid;1545;1579;Valladolid;Michoacan;NES;Curato;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;19.7039;-101.1847;Buena;Geoservice;Valladolid;MEX;Valladolid;;;;exact;end;tanck;6
-1000008;Valladolid;1580;9999;Valladolid;Michoacan;NES;Sagrario;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;19.7039;-101.1847;Buena;Geoservice;Valladolid;MEX;Valladolid;;;;exact;end;tanck;7
-1000009;Compostela;1540;9999;Compostela;Guadalajara;GDJ;Curato;s.d.;Ciudad;Ciudad;s.d.;No;1000000;21.2379;-104.9012;Exacta;Geoservice;Compostela;MEX;Compostela;;Compostela;;exact;end;gerhard-north;5
-1000017;Arizpe;1646;1650;Sonora;Sonora-Sinaloa;GDJ;Mision cabecera;OFM;Poblacion;Villa;No;No;1000000;30.336;-110.1663;Exacta;Geoservice;Arizpe;MEX;Arizpe;;Arizpe;;exact;exact;gerhard-north;4
-1000017;Arizpe;1651;1767;Sonora;Sonora-Sinaloa;GDJ;Mision cabecera;SJ;Poblacion;Villa;No;No;1000000;30.336;-110.1663;Exacta;Geoservice;Arizpe;MEX;Arizpe;;Arizpe;;exact;exact;gerhard-north;4
-1000017;Arizpe;1783;9999;Sonora;Sonora-Sinaloa;GDJ;Sagrario;Secular;Ciudad;Ciudad;No;No;1000000;30.336;-110.1663;Exacta;Geoservice;Arizpe;MEX;Arizpe;;Arizpe;;exact;end;gerhard-north;7
-1000017;Arizpe;1768;1782;Sonora;Sonora-Sinaloa;GDJ;Mision cabecera;OFM;Poblacion;Villa;No;No;1000000;30.336;-110.1663;Exacta;Geoservice;Arizpe;MEX;Arizpe;;Arizpe;;exact;exact;gerhard-north;6
-1000018;Villahermosa;1785;9999;Chontalapa;Tabasco;NES;Curato;s.d.;Villa;Villa;Cabildo;No;1000000;17.9917;-92.9281;Exacta;Geoservice;Villahermosa;MEX;Villahermosa;;Villahermosa;;exact;end;gerhardSE;6
-1000018;Villahermosa;1677;1784;Chontalapa;Tabasco;NES;Curato;s.d.;Poblacion;Villa;No;No;1000000;17.9917;-92.9281;Exacta;Geoservice;Villahermosa;MEX;Villahermosa;;Villahermosa;;exact;exact;gerhardSE;5
-1000018;Villahermosa;1564;1676;Chontalapa;Tabasco;NES;Curato;s.d.;Villa;Villa;Cabildo;No;1000000;17.9917;-92.9281;Exacta;Geoservice;Villahermosa;MEX;Villahermosa;;Villahermosa;;exact;exact;gerhardSE;6
-1000019;San Antonio;1718;9999;Texas;Texas;GDJ;s.d.;s.d.;Fuerte;Presidio;No;No;1000000;29.4246;-98.4951;Buena;Geoservice;San Antonio;USA;San Antonio de Bexar;;San Antonio;San Antonio;exact;end;gerhard-north;6
-1000010;San Luis Rey de Francia;1582;1589;Monterrey;Nuevo Leon;GDJ;s.d.;s.d.;Villa;Villa;s.d.;No;1000000;25.671;-100.31;Exacta;Geoservice;Monterrey;MEX;San Luis Rey de Francia;;Monterrey;San Luis;exact;ca;gerhard-north;5
 1000010;Monterrey;1596;1625;Monterrey;Nuevo Leon;GDJ;s.d.;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;25.671;-100.31;Exacta;Geoservice;Monterrey;MEX;Monterrey;;Monterrey;;exact;end;gerhard-north;7
-1000010;Monterrey;1779;9999;Monterrey;Nuevo Leon;GDJ;Sagrario;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;25.671;-100.31;Exacta;Geoservice;Monterrey;MEX;Monterrey;;Monterrey;;exact;end;gerhard-north;8
-1000010;Monterrey;1626;1778;Monterrey;Nuevo Leon;GDJ;Curato;Secular;Ciudad;Ciudad;Cabildo;No;1000000;25.671;-100.31;Exacta;Geoservice;Monterrey;MEX;Monterrey;;Monterrey;;exact;end;gerhard-north;8
-1000011;Linares;1777;9999;Linares NL;Nuevo Leon;GDJ;Curato;Secular;Ciudad;Ciudad;s.d.;No;1000000;24.8597;-99.5684;Exacta;Geoservice;Linares;MEX;San Felipe de Linares;;Linares;San Felipe;exact;end;gerhard-north;6
-1000011;Linares;1715;1776;Linares NL;Nuevo Leon;GDJ;Curato;Secular;Villa;Villa;s.d.;No;1000000;24.8597;-99.5684;Exacta;Geoservice;Linares;MEX;San Felipe de Linares;;Linares;San Felipe;exact;exact;gerhard-north;5
-1000012;Santa Fe;1607;1679;Santa Fe;Nuevo Mexico;GDJ;Curato;OFM;Villa;Presidio;Cabildo;No;1000000;35.6875;-105.9385;Exacta;Geoservice;Santa Fe;USA;Santa Fe;;Santa Fe;Santa Fe;exact;exact;gerhard-north;7
-1000012;Santa Fe;1692;9999;Santa Fe;Nuevo Mexico;GDJ;Curato;OFM;Villa;Presidio;Cabildo;No;1000000;35.6875;-105.9385;Exacta;Geoservice;Santa Fe;USA;Santa Fe;;Santa Fe;Santa Fe;exact;end;gerhard-north;8
 1000013;Santander;1749;9999;Nuevo Santander;Nuevo Santander;GDJ;Curato;s.d.;Villa;Villa;s.d.;No;1000000;24.2168;-98.4852;Exacta;Geoservice;Santander;MEX;Santander;;Santander Jimenez;Santander;exact;end;gerhard-north;6
 1000014;Antequera;1531;1534;Antequera;Oaxaca;NES;Curato;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;17.0697;-96.7189;Exacta;Geoservice;Antequera;MEX;Antequera;;Oaxaca de Juarez;;exact;end;gerhardNE;6
 1000014;Antequera;1535;9999;Antequera;Oaxaca;NES;Sagrario;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;17.0697;-96.7189;Exacta;Geoservice;Antequera;MEX;Antequera;;Oaxaca de Juarez;;exact;end;gerhardNE;7
 1000015;Puebla;1531;9999;Puebla;Puebla;NES;Sagrario;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;19.0426;-98.198;Exacta;Geoservice;Puebla;MEX;Puebla de los Angeles;;Puebla de Zaragoza;;exact;end;gerhardNE;7
 1000016;San Luis Potosi;1592;9999;San Luis Potosi;San Luis Potosi;NES;Curato;s.d.;Ciudad;Real de minas;Cabildo;No;1000000;22.1515;-100.9758;Exacta;Geoservice;San Luis Potosi;MEX;San Luis Potosi;;San Luis Potosi;San Luis;start;end;gerhardNE;7
+1000017;Arizpe;1646;1650;Sonora;Sonora-Sinaloa;GDJ;Mision cabecera;OFM;Poblacion;Villa;No;No;1000000;30.336;-110.1663;Exacta;Geoservice;Arizpe;MEX;Arizpe;;Arizpe;;exact;exact;gerhard-north;4
+1000017;Arizpe;1651;1767;Sonora;Sonora-Sinaloa;GDJ;Mision cabecera;SJ;Poblacion;Villa;No;No;1000000;30.336;-110.1663;Exacta;Geoservice;Arizpe;MEX;Arizpe;;Arizpe;;exact;exact;gerhard-north;4
+1000017;Arizpe;1783;9999;Sonora;Sonora-Sinaloa;GDJ;Sagrario;Secular;Ciudad;Ciudad;No;No;1000000;30.336;-110.1663;Exacta;Geoservice;Arizpe;MEX;Arizpe;;Arizpe;;exact;end;gerhard-north;7
+1000017;Arizpe;1768;1782;Sonora;Sonora-Sinaloa;GDJ;Mision cabecera;OFM;Poblacion;Villa;No;No;1000000;30.336;-110.1663;Exacta;Geoservice;Arizpe;MEX;Arizpe;;Arizpe;;exact;exact;gerhard-north;6
+1000018;Villahermosa;1564;1676;Chontalapa;Tabasco;NES;Curato;s.d.;Villa;Villa;Cabildo;No;1000000;17.9917;-92.9281;Exacta;Geoservice;Villahermosa;MEX;Villahermosa;;Villahermosa;;exact;exact;gerhardSE;6
+1000018;Villahermosa;1677;1784;Chontalapa;Tabasco;NES;Curato;s.d.;Poblacion;Villa;No;No;1000000;17.9917;-92.9281;Exacta;Geoservice;Villahermosa;MEX;Villahermosa;;Villahermosa;;exact;exact;gerhardSE;5
+1000010;Monterrey;1779;9999;Monterrey;Nuevo Leon;GDJ;Sagrario;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;25.671;-100.31;Exacta;Geoservice;Monterrey;MEX;Monterrey;;Monterrey;;exact;end;gerhard-north;8
+1000010;Monterrey;1626;1778;Monterrey;Nuevo Leon;GDJ;Curato;Secular;Ciudad;Ciudad;Cabildo;No;1000000;25.671;-100.31;Exacta;Geoservice;Monterrey;MEX;Monterrey;;Monterrey;;exact;end;gerhard-north;8
+1000011;Linares;1777;9999;Linares NL;Nuevo Leon;GDJ;Curato;Secular;Ciudad;Ciudad;s.d.;No;1000000;24.8597;-99.5684;Exacta;Geoservice;Linares;MEX;San Felipe de Linares;;Linares;San Felipe;exact;end;gerhard-north;6
+1000011;Linares;1715;1776;Linares NL;Nuevo Leon;GDJ;Curato;Secular;Villa;Villa;s.d.;No;1000000;24.8597;-99.5684;Exacta;Geoservice;Linares;MEX;San Felipe de Linares;;Linares;San Felipe;exact;exact;gerhard-north;5
+1000006;Acapulco;1569;1598;Acapulco;Mexico;NES;Curato;s.d.;Poblacion;"""Pueblo""";s.d.;No;1000000;16.8487;-99.9085;Exacta;Geoservice;Acapulco;MEX;Acapulco;Ciudad de los Reyes @;Acapulco de Juarez;;exact;exact;gerhardNE;4
+1000006;Acapulco;1599;9999;Acapulco;Mexico;NES;Curato;s.d.;Ciudad;Plaza;s.d.;No;1000000;16.8487;-99.9085;Exacta;Geoservice;Acapulco;MEX;Acapulco;Ciudad de los Reyes @;Acapulco de Juarez;;exact;end;gerhardNE;5
+1000006;Acapulco;1550;1568;Acapulco;Mexico;NES;s.d.;s.d.;Poblacion;"""Pueblo""";s.d.;No;1000000;16.8487;-99.9085;Exacta;Geoservice;Acapulco;MEX;Acapulco;Ciudad de los Reyes @;Acapulco de Juarez;;exact;exact;gerhardNE;3
+1000007;Pachuca;1766;9999;Pachuca;Mexico;NES;Curato;s.d.;Ciudad;Real de minas;Cabildo;No;1000000;20.1216;-98.7331;Buena;Geoservice;Pachuca;MEX;Real de Pachuca;Real de Pachuca @;;;not_after;end;gerhardNE;6
+1000007;Pachuca;1569;1765;Pachuca;Mexico;NES;Curato;s.d.;Villa;Real de minas;Cabildo;No;1000000;20.1216;-98.7331;Buena;Geoservice;Pachuca;MEX;Real de Pachuca;Real de Pachuca @;;;exact;not_after;gerhardNE;5
+1000008;Valladolid;1545;1579;Valladolid;Michoacan;NES;Curato;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;19.7039;-101.1847;Buena;Geoservice;Valladolid;MEX;Valladolid;;;;exact;end;tanck;6
+1000008;Valladolid;1580;9999;Valladolid;Michoacan;NES;Sagrario;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;19.7039;-101.1847;Buena;Geoservice;Valladolid;MEX;Valladolid;;;;exact;end;tanck;7
+1000009;Compostela;1540;9999;Compostela;Guadalajara;GDJ;Curato;s.d.;Ciudad;Ciudad;s.d.;No;1000000;21.2379;-104.9012;Exacta;Geoservice;Compostela;MEX;Compostela;;Compostela;;exact;end;gerhard-north;5
+1000010;San Luis Rey de Francia;1582;1589;Monterrey;Nuevo Leon;GDJ;s.d.;s.d.;Villa;Villa;s.d.;No;1000000;25.671;-100.31;Exacta;Geoservice;Monterrey;MEX;San Luis Rey de Francia;;Monterrey;San Luis;exact;ca;gerhard-north;5
+1000012;Santa Fe;1607;1679;Santa Fe;Nuevo Mexico;GDJ;Curato;OFM;Villa;Presidio;Cabildo;No;1000000;35.6875;-105.9385;Exacta;Geoservice;Santa Fe;USA;Santa Fe;;Santa Fe;Santa Fe;exact;exact;gerhard-north;7
+1000012;Santa Fe;1692;9999;Santa Fe;Nuevo Mexico;GDJ;Curato;OFM;Villa;Presidio;Cabildo;No;1000000;35.6875;-105.9385;Exacta;Geoservice;Santa Fe;USA;Santa Fe;;Santa Fe;Santa Fe;exact;end;gerhard-north;8
 1000000;[-];1111;9999;;;;[-];[-];[-];[-];No;No;1000000;90;0;Buena;Geoservice;[-];;[-];[-] @;;[-];start;end;desconocida;6
 1000001;Mexico;1540;1808;Mexico;Mexico;NES;Sagrario;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;19.4338;-99.1331;Exacta;Geoservice;Mexico;MEX;Mexico;;Ciudad de Mexico;;exact;hgis;gerhardNE;12
 1000001;Mexico;1521;1539;Mexico;Mexico;NES;Curato;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;19.4338;-99.1331;Exacta;Geoservice;Mexico;MEX;Mexico;;Ciudad de Mexico;;exact;hgis;gerhardNE;12
@@ -35,21 +38,18 @@ gz_id;label;start;end_;partido_generico;provincia_generica;region;iglesia_cat;se
 1000003;Chihuahua;1715;9999;Chihuahua;Durango;GDJ;Curato;s.d.;Villa;Real de minas;Cabildo;No;1000000;28.6543;-106.0839;Buena;Geoservice;Chihuahua;MEX;Chihuahua;San Francisco de Cuellar @;Chihuahua;;exact;end;gerhard-north;6
 1000004;Durango;1620;9999;Durango;Durango;GDJ;Sagrario;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;24.0248;-104.6699;Exacta;Geoservice;Durango;MEX;Durango;Guadiana;Durango;;exact;end;gerhard-north;8
 1000004;Durango;1563;1619;Durango;Durango;GDJ;Curato;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;24.0248;-104.6699;Exacta;Geoservice;Durango;MEX;Durango;Guadiana;Durango;;exact;end;gerhard-north;7
-1000005;Guanajuato;1546;1740;Guanajuato;Guanajuato;NES;Curato;s.d.;Villa;Real de minas;Cabildo;No;1000000;21.0166;-101.2527;Buena;Geoservice;Guanajuato;MEX;Real de Guanajuato;;Guanajuato;;exact;exact;gerhardNE;5
 1000005;Guanajuato;1741;9999;Guanajuato;Guanajuato;NES;Curato;s.d.;Ciudad;Real de minas;Cabildo;No;1000000;21.0166;-101.2527;Buena;Geoservice;Guanajuato;MEX;Real de Guanajuato;;Guanajuato;;exact;end;gerhardNE;7
-1000006;Acapulco;1569;1598;Acapulco;Mexico;NES;Curato;s.d.;Poblacion;"""Pueblo""";s.d.;No;1000000;16.8487;-99.9085;Exacta;Geoservice;Acapulco;MEX;Acapulco;Ciudad de los Reyes @;Acapulco de Juarez;;exact;exact;gerhardNE;4
-1000006;Acapulco;1599;9999;Acapulco;Mexico;NES;Curato;s.d.;Ciudad;Plaza;s.d.;No;1000000;16.8487;-99.9085;Exacta;Geoservice;Acapulco;MEX;Acapulco;Ciudad de los Reyes @;Acapulco de Juarez;;exact;end;gerhardNE;5
-1000006;Acapulco;1550;1568;Acapulco;Mexico;NES;s.d.;s.d.;Poblacion;"""Pueblo""";s.d.;No;1000000;16.8487;-99.9085;Exacta;Geoservice;Acapulco;MEX;Acapulco;Ciudad de los Reyes @;Acapulco de Juarez;;exact;exact;gerhardNE;3
-1000007;Pachuca;1569;1765;Pachuca;Mexico;NES;Curato;s.d.;Villa;Real de minas;Cabildo;No;1000000;20.1216;-98.7331;Buena;Geoservice;Pachuca;MEX;Real de Pachuca;Real de Pachuca @;;;exact;not_after;gerhardNE;5
-1000007;Pachuca;1766;9999;Pachuca;Mexico;NES;Curato;s.d.;Ciudad;Real de minas;Cabildo;No;1000000;20.1216;-98.7331;Buena;Geoservice;Pachuca;MEX;Real de Pachuca;Real de Pachuca @;;;not_after;end;gerhardNE;6
+1000005;Guanajuato;1546;1740;Guanajuato;Guanajuato;NES;Curato;s.d.;Villa;Real de minas;Cabildo;No;1000000;21.0166;-101.2527;Buena;Geoservice;Guanajuato;MEX;Real de Guanajuato;;Guanajuato;;exact;exact;gerhardNE;5
+1000018;Villahermosa;1785;9999;Chontalapa;Tabasco;NES;Curato;s.d.;Villa;Villa;Cabildo;No;1000000;17.9917;-92.9281;Exacta;Geoservice;Villahermosa;MEX;Villahermosa;;Villahermosa;;exact;end;gerhardSE;6
+1000019;San Antonio;1718;9999;Texas;Texas;GDJ;s.d.;s.d.;Fuerte;Presidio;No;No;1000000;29.4246;-98.4951;Buena;Geoservice;San Antonio;USA;San Antonio de Bexar;;San Antonio;San Antonio;exact;end;gerhard-north;6
 1000020;Tlaxcala;1527;1530;Tlaxcala;Tlaxcala;NES;Sagrario;s.d.;Pueblo;Pueblo de indios;Cabildo;No;1000000;19.317;-98.2381;Exacta;Geoservice;Tlaxcala;MEX;Tlaxcala;;Tlaxcala de Xicohtencatl;;exact;exact;gerhardNE;4
 1000020;Tlaxcala;1531;1534;Tlaxcala;Tlaxcala;NES;Curato;s.d.;Pueblo;Pueblo de indios;Cabildo;No;1000000;19.317;-98.2381;Exacta;Geoservice;Tlaxcala;MEX;Tlaxcala;;Tlaxcala de Xicohtencatl;;not_before;exact;gerhardNE;4
 1000020;Tlaxcala;1535;9999;Tlaxcala;Tlaxcala;NES;Curato;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;19.317;-98.2381;Exacta;Geoservice;Tlaxcala;MEX;Tlaxcala;;Tlaxcala de Xicohtencatl;;exact;end;gerhardNE;7
 1000020;Tlaxcala;1111;1526;Tlaxcala;Tlaxcala;NES;Curato;s.d.;Pueblo;Pueblo de indios;Cabildo;No;1000000;19.317;-98.2381;Exacta;Geoservice;Tlaxcala;MEX;Tlaxcala;;Tlaxcala de Xicohtencatl;;start;exact;gerhardNE;4
-1000021;Veracruz;1607;9999;Veracruz Nueva;Veracruz;NES;Curato;s.d.;Ciudad;Plaza;Cabildo;No;1000000;19.1933;-96.1378;Buena;Geoservice;Veracruz;MEX;Villa Rica de la Veracruz;;Veracruz;;exact;end;gerhardNE;7
 1000021;Veracruz;1599;1606;Veracruz Nueva;Veracruz;NES;Curato;s.d.;Villa;Villa;Cabildo;No;1000000;19.1933;-96.1378;Buena;Geoservice;Veracruz;MEX;Villa Rica de la Veracruz;;Veracruz;;exact;exact;gerhardNE;5
 1000021;Veracruz;1524;1598;Veracruz Nueva;Veracruz;NES;Curato;s.d.;Villa;Villa;Cabildo;No;1000000;19.367;-96.369;Buena;Geoservice;Veracruz;MEX;Villa Rica de la Veracruz;;Veracruz;;exact;exact;gerhardNE;5
 1000021;Veracruz;1519;1523;Veracruz Nueva;Veracruz;NES;Curato;s.d.;Villa;Villa;Cabildo;No;1000000;19.6731;-96.4017;Buena;Geoservice;Veracruz;MEX;Villa Rica de la Veracruz;;Veracruz;;exact;exact;gerhardNE;4
+1000021;Veracruz;1607;9999;Veracruz Nueva;Veracruz;NES;Curato;s.d.;Ciudad;Plaza;Cabildo;No;1000000;19.1933;-96.1378;Buena;Geoservice;Veracruz;MEX;Villa Rica de la Veracruz;;Veracruz;;exact;end;gerhardNE;7
 1000022;Merida;1561;9999;Merida;Yucatan;NES;Sagrario;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;20.9667;-89.6232;Exacta;Geoservice;Merida;MEX;Merida;;Merida;;exact;end;gerhardSE;7
 1000022;Merida;1542;1560;Merida;Yucatan;NES;Curato;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;20.9667;-89.6232;Exacta;Geoservice;Merida;MEX;Merida;;Merida;;exact;end;gerhardSE;6
 1000023;Valladolid;1545;9999;Villa de Valladolid;Yucatan;NES;Curato;s.d.;Villa;Villa;Cabildo;No;1000000;20.689;-88.2015;Exacta;Geoservice;Valladolid;MEX;Valladolid;;Valladolid;;exact;end;MP-Mexico_756;6
@@ -59,13 +59,13 @@ gz_id;label;start;end_;partido_generico;provincia_generica;region;iglesia_cat;se
 1000025;Loreto;1768;1772;Baja Norte;California;GDJ;Mision cabecera;OFM;Pueblo;Pueblo de indios;s.d.;No;1000000;26.0105;-111.343;Buena;Geoservice;Loreto;MEX;Loreto;;Loreto Concho;;ca;hgis;gerhard-north;5
 1000025;Loreto;1773;1808;Baja Norte;California;GDJ;Mision cabecera;OP;Pueblo;Pueblo de indios;s.d.;No;1000000;26.0105;-111.343;Buena;Geoservice;Loreto;MEX;Loreto;;Loreto Concho;;exact;hgis;gerhard-north;6
 1000026;Batopilas;1708;9999;Batopilas;Durango;GDJ;Curato;s.d.;Poblacion;Real de minas;s.d.;No;1000000;27.0262;-107.7394;Buena;Geoservice;Batopilas;MEX;San Pedro Batopilas;;;San Pedro;exact;end;gerhard-north;5
-1000027;Cerro Gordo;1111;1750;Cerro Gordo;Durango;GDJ;Anexo;s.d.;Poblacion;Presidio;s.d.;No;1000000;26.2488;-104.9144;Buena;Geoservice;Santa Maria del Oro;MEX;Cerro Gordo;;Villa Hidalgo;;start;exact;gerhard-north;4
 1000027;Cerro Gordo;1751;9999;Cerro Gordo;Durango;GDJ;Anexo;s.d.;Poblacion;"""Pueblo""";s.d.;No;1000000;26.2488;-104.9144;Buena;Geoservice;Santa Maria del Oro;MEX;Cerro Gordo;;Villa Hidalgo;;exact;end;gerhard-north;4
+1000027;Cerro Gordo;1111;1750;Cerro Gordo;Durango;GDJ;Anexo;s.d.;Poblacion;Presidio;s.d.;No;1000000;26.2488;-104.9144;Buena;Geoservice;Santa Maria del Oro;MEX;Cerro Gordo;;Villa Hidalgo;;start;exact;gerhard-north;4
 1000028;Sianori;1761;9999;Topia;Durango;GDJ;Anexo;s.d.;Poblacion;Real de minas;s.d.;No;1000000;25.2032;-106.7755;Buena;Geoservice;Topia;MEX;Sianori;;;;ca;end;gerhard-north;4
 1000028;Sianori;1680;1760;Topia;Durango;GDJ;Curato;s.d.;Poblacion;Real de minas;s.d.;No;1000000;25.2032;-106.7755;Buena;Geoservice;Sianori;MEX;Sianori;;;;start;end;gerhard-north;5
 1000029;Cienega de los Olivos;1111;9999;Cienega de los Olivos;Durango;GDJ;Anexo;s.d.;Poblacion;"""Pueblo""";s.d.;No;1000000;27.2;-106.2833;Suficiente;Geoservice;Huejotitan;MEX;Cienega de los Olivos;;Valle de Olivos;;start;end;gerhard-north;4
-1000030;Conchos;1752;9999;Conchos;Durango;GDJ;Anexo;s.d.;Poblacion;Poblacion;s.d.;Si;10000763;27.5883;-105.3353;Buena;Geoservice;San Bartolome;MEX;San Francisco Conchos;;;San Francisco;exact;end;tanck;0
 1000030;Conchos;1111;1751;Conchos;Durango;GDJ;Anexo;s.d.;Fuerte;Presidio;s.d.;Si;10000763;27.5883;-105.3353;Buena;Geoservice;San Bartolome;MEX;San Francisco Conchos;;;San Francisco;start;exact;tanck;1
+1000030;Conchos;1752;9999;Conchos;Durango;GDJ;Anexo;s.d.;Poblacion;Poblacion;s.d.;Si;10000763;27.5883;-105.3353;Buena;Geoservice;San Bartolome;MEX;San Francisco Conchos;;;San Francisco;exact;end;tanck;0
 1000031;Cuencame;1111;9999;Cuencame;Durango;GDJ;Curato;s.d.;Poblacion;Real de minas;s.d.;No;1000000;24.87;-103.698;Buena;Geoservice;Cuencame;MEX;San Antonio Cuencame;;;San Antonio;start;end;gerhard-north;5
 1000032;Cusihuiriachi;1688;9999;Cosihuiriachic;Durango;GDJ;Curato;s.d.;Poblacion;Real de minas;s.d.;No;1000000;28.2418;-106.8374;Suficiente;Geoservice;Cusihuiriachi| Cosiguriachic;MEX;Santa Rosa Cusihuiriachi;;;Santa Rosa;exact;end;gerhard-north;5
 1000033;Guanacevi;1753;1779;Guanacevi;Durango;GDJ;Anexo;s.d.;Poblacion;Real de minas;s.d.;No;1000000;25.9327;-105.9565;Buena;Geoservice;Zape;MEX;Guanacevi;;;;exact;end;gerhard-north;4
@@ -113,78 +113,6 @@ gz_id;label;start;end_;partido_generico;provincia_generica;region;iglesia_cat;se
 1000059;Puerto de San Blas;1770;9999;Tepic;Guadalajara;GDJ;Curato;s.d.;Poblacion;"""Pueblo""";s.d.;No;1000000;21.5324;-105.2858;Buena;Geoservice;Puerto de San Blas;MEX;San Blas;;;San Blas;ca;end;gerhard-north;4
 1000059;Puerto de San Blas;1111;1769;Tepic;Guadalajara;GDJ;s.d.;s.d.;Poblacion;"""Pueblo""";s.d.;No;1000000;21.5411;-105.2853;Buena;Geoservice;Puerto de San Blas;MEX;San Blas;;;San Blas;start;end;gerhard-north;3
 1000060;San Cristobal de La Barranca;1111;9999;San Cristobal Barranca;Guadalajara;GDJ;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;21.0439;-103.4283;Buena;Geoservice;San Cristobal de La Barranca;MEX;San Cristobal de La Barranca;;;San Cristobal;start;end;tanck;4
-6000377;Condoroma;1111;9999;Tinta;Cuzco;PER;Anexo;s.d.;Poblacion;Mineral;s.d.;No;1000000;-15.3005;-71.138;Buena;Geoservice;;PER;Condoroma;;;;start;end;vollmer;2
-6000378;Urubamba;1111;9999;Urubamba;Cuzco;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.3057;-72.1158;Buena;Geoservice;Urubamba;PER;Urubamba;;;;start;end;vollmer;4
-6000379;Huayllabamba;1111;9999;Urubamba;Cuzco;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.3381;-72.0655;Buena;Geoservice;Huayllabamba;PER;Huayllabamba;;;;start;end;vollmer;3
-6000380;Maras;1111;9999;Urubamba;Cuzco;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.3325;-72.156;Buena;Geoservice;Maras;PER;Maras;;;;start;end;vollmer;3
-6000381;Ollantaytambo;1111;9999;Ollantaytambo;Cuzco;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.2592;-72.2646;Buena;Geoservice;Ollantaytambo;PER;Ollantaytambo;Tambo @;;;start;end;vollmer;3
-6000382;Vilcabamba;1111;9999;Vilcabamba;Cuzco;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.1236;-72.9621;Buena;Geoservice;Vilcabamba;PER;San Francisco de la Victoria;;;San Francisco;start;end;vollmer;4
-6000383;Yucay;1111;9999;Urubamba;Cuzco;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.3211;-72.0832;Buena;Geoservice;Yucay;PER;Santiago de Yucay;;;Santiago;start;end;vollmer;3
-6000384;Lucma;1111;9999;Vilcabamba;Cuzco;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.066;-72.9335;Buena;Geoservice;;PER;San Juan de Lucma;;;San Juan;start;end;vollmer;2
-6000385;Silque;1111;9999;Ollantaytambo;Cuzco;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.2325;-72.3325;Buena;Geoservice;;PER;Silque;;;;start;end;vollmer;2
-6000386;Urquillos;1111;9999;Urubamba;Cuzco;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.3376;-72.0481;Buena;Geoservice;;PER;Urquillos;;;;start;end;vollmer;2
-6000387;Medialuna;1111;9999;Urubamba;Cuzco;PER;s.d.;s.d.;Poblacion;Poblacion;s.d.;No;1000000;-13.2849;-72.155;Suficiente;Geoservice;;PER;Medialuna;;;;start;end;vollmer;2
-6000388;Ocobamba;1111;9999;Ollantaytambo;Cuzco;PER;s.d.;s.d.;Poblacion;Poblacion;s.d.;No;1000000;-12.8887;-72.4398;Buena;Geoservice;;PER;Ocobamba;;;;start;end;vollmer;2
-6000389;Santa Ana;1111;9999;Vilcabamba;Cuzco;PER;s.d.;s.d.;Poblacion;Poblacion;s.d.;No;1000000;-12.8667;-72.6927;Buena;Geoservice;;PER;Santa Ana;;;Santa Ana;start;end;vollmer;2
-6000390;Anco;1111;9999;Anco;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.1166;-73.6904;Buena;Geoservice;Anco;PER;Anco;;;;start;end;vollmer;4
-6000391;Anchihuay;1111;9999;Anco;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.0072;-73.7724;Buena;Geoservice;;PER;Anchihuay;Chinquinrilca @;;;start;end;vollmer;2
-6000392;Chiquintirca;1111;9999;Anco;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.0603;-73.7026;Buena;Geoservice;;PER;Chiquintirca;Chinquinrilca @;;;start;end;vollmer;2
-6000393;Chungay;1111;9999;Anco;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.3096;-73.5812;Buena;Geoservice;;PER;Chungay;;;;start;end;vollmer;2
-6000394;Rapi;1111;9999;Anco;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.1009;-73.8073;Suficiente;Geoservice;;PER;Rapi;;;;start;end;vollmer;2
-6000395;Andahuaylas;1111;9999;Andahuaylas;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.6573;-73.3833;Buena;Geoservice;Andahuaylas;PER;San Pedro Andahuaylas;;;San Pedro;start;end;vollmer;4
-6000396;Cachi;1111;9999;Andahuaylas;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.7738;-73.6026;Buena;Geoservice;Cachi;PER;San Antonio Cachi;;;San Antonio;start;end;vollmer;3
-6000397;Chincheros;1111;9999;Andahuaylas;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.5178;-73.7235;Buena;Geoservice;Chincheros;PER;Chincheros;;;;start;end;vollmer;3
-6000398;Huancarama;1111;9999;Andahuaylas;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.6453;-73.0864;Buena;Geoservice;Huancarama;PER;Huancarama;Huancamara @;;;start;end;vollmer;3
-6000399;Huancaray;1111;9999;Andahuaylas;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.7578;-73.5276;Buena;Geoservice;Huancaray;PER;Huancaray;;;;start;end;vollmer;3
-6000400;Huayana;1111;9999;Andahuaylas;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-14.0483;-73.6097;Buena;Geoservice;Huayana;PER;Huayana;;;;start;end;vollmer;3
-6000401;Ongoy;1111;9999;Andahuaylas;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.4039;-73.67;Buena;Geoservice;Ongoy;PER;Ongoy;;;;start;end;vollmer;3
-6000402;Pampachiri;1111;9999;Andahuaylas;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-14.1863;-73.5444;Buena;Geoservice;Pampachiri;PER;Pampachiri;;;;start;end;vollmer;3
-6000403;San Jeronimo;1111;9999;Andahuaylas;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.651;-73.365;Buena;Geoservice;San Jeronimo;PER;San Jeronimo;;;San Jeronimo;start;end;vollmer;3
-6000404;Talavera;1111;9999;Andahuaylas;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.6552;-73.4288;Buena;Geoservice;Talavera;PER;Talavera;;;;start;end;vollmer;3
-6000405;Andarapa;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.5278;-73.3654;Buena;Geoservice;;PER;Andarapa;;;;start;end;vollmer;2
-6000406;Cascabamba;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.6976;-73.5838;Suficiente;Geoservice;;PER;Cascabamba;;;;start;end;vollmer;2
-6000407;Uripa;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.5322;-73.676;Buena;Geoservice;;PER;Uripa;;;;start;end;vollmer;2
-6000408;Casabamba;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.5312;-73.4314;Suficiente;Geoservice;;PER;Casabamba;;;;start;end;vollmer;2
-6000409;Cayera;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.5633;-73.724;Buena;Geoservice;;PER;Cayera;;;;start;end;vollmer;2
-6000410;Cocharcas;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.6105;-73.7401;Buena;Geoservice;;PER;Cocharcas;;;;start;end;vollmer;2
-6000411;Uchubamba;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.5391;-73.0613;Suficiente;Mapa historico;;PER;Uchubamba;Uchucbamba @;;;start;end;vollmer;2
-6000412;Uracmarca;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.6334;-73.6896;Buena;Geoservice;;PER;Uracmarca;Uranmarca @;;;start;end;vollmer;2
-6000413;Maray;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.7192;-73.63;Suficiente;Geoservice;;PER;Maray;Yasaray @;;;start;end;vollmer;2
-6000414;Ocobamba;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.482;-73.561;Buena;Geoservice;;PER;Ocobamba;;;;start;end;vollmer;2
-6000415;Piscobamba;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.5667;-73.4833;Buena;Geoservice;;PER;Piscobamba;;;;start;end;vollmer;2
-6000416;San Juan Evangelista;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.7458;-73.5273;Suficiente;Mapa historico;;PER;San Juan Evangelista;;;San Juan;start;end;vollmer;2
-6000417;Turpo;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.7857;-73.4725;Buena;Geoservice;;PER;Turpo;;;;start;end;vollmer;2
-6000418;Chulisana;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.8115;-73.6247;Buena;Geoservice;;PER;Chulisana;;;;start;end;vollmer;2
-6000419;Chacrapampa;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.9615;-73.6082;Buena;Geoservice;;PER;Chacrapampa;;Pampa;;start;end;vollmer;2
-6000420;Chiara;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.8681;-73.6678;Buena;Geoservice;;PER;Chiara;Cheara @;;;start;end;vollmer;2
-6000421;Pomacocha;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-14.0848;-73.5891;Buena;Geoservice;;PER;Pomacocha;Pomacancha @;;;start;end;vollmer;2
-6000422;Umamarca;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-14.0528;-73.5656;Buena;Geoservice;;PER;Umamarca;Unamarca @;Umamarca;;start;end;vollmer;2
-6000423;Vilcas;1111;9999;Cangallo;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.6531;-73.9539;Buena;Geoservice;Vilcas;PER;Vilcas Huaman;;;;start;end;vollmer;4
-6000424;Canaria;1111;9999;Cangallo;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.9233;-73.905;Buena;Geoservice;Canaria;PER;Canaria;;;;start;end;vollmer;3
-6000425;Cangallo;1111;9999;Cangallo;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.6286;-74.1442;Buena;Geoservice;Cangallo;PER;Cangallo;;;;start;end;vollmer;3
-6000426;Chuschi;1111;9999;Cangallo;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.5851;-74.352;Buena;Geoservice;Chuschi;PER;Chuschi;;;;start;end;vollmer;3
-6000427;Hualla;1111;9999;Cangallo;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.85;-73.9507;Buena;Geoservice;Hualla;PER;Hualla;;;;start;end;vollmer;3
-6000428;Huancapi;1111;9999;Cangallo;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.7526;-74.0668;Buena;Geoservice;Huancapi;PER;Huancapi;;;;start;end;vollmer;3
-6000429;Huancaraylla;1111;9999;Cangallo;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.7186;-74.0991;Suficiente;Geoservice;Huancaraylla;PER;Huancaraylla;;;;start;end;vollmer;3
-6000430;Totos;1111;9999;Cangallo;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.5679;-74.5228;Buena;Geoservice;Totos;PER;Totos;;;;start;end;vollmer;3
-6000431;Vischongo;1771;9999;Cangallo;Huamanga;PER;Curato;Secular;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.5897;-73.9962;Buena;Geoservice;Vischongo;PER;Vischongo;;;;exact;end;vollmer;3
-6000431;Vischongo;1111;1770;Cangallo;Huamanga;PER;Curato;OdeMerc;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.5897;-73.9962;Buena;Geoservice;Vischongo;PER;Vischongo;;;;start;end;vollmer;3
-6000432;Zancos;1111;9999;Cangallo;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.9197;-74.3344;Buena;Geoservice;Zancos;PER;Zancos;;Huanca Sancos;;start;end;vollmer;3
-6000433;Huambalpa;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.7503;-73.9315;Buena;Geoservice;;PER;Huambalpa;;;;start;end;vollmer;2
-6000434;Accomarca;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.8;-73.9031;Buena;Geoservice;;PER;Accomarca;;;;start;end;vollmer;2
-6000435;Huanmarca;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.7847;-73.9478;Buena;Geoservice;;PER;Huanmarca;Huamanmarca @;Huamanmarca;;start;end;vollmer;2
-6000436;Cocha;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.762;-73.8347;Buena;Geoservice;;PER;Cocha;;;;start;end;vollmer;2
-6000437;Huarcay;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.8233;-73.8473;Buena;Geoservice;;PER;Huarcay;;;;start;end;vollmer;2
-6000438;Concepcion;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.5326;-73.8751;Buena;Geoservice;;PER;Concepcion;;;;start;end;vollmer;2
-6000439;Chacamarca;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.4501;-73.9552;Buena;Geoservice;;PER;Chacamarca;;;;start;end;vollmer;2
-6000440;Chumbes;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.4286;-73.9052;Buena;Geoservice;;PER;Chumbes;;;;start;end;vollmer;2
-6000441;Ocros;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.3905;-73.9156;Buena;Geoservice;;PER;Ocros;;;;start;end;vollmer;2
-6000442;Lucanamarca;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.8443;-74.3723;Buena;Geoservice;;PER;Lucanamarca;;;;start;end;vollmer;2
-6000443;Sacsamarca;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.9429;-74.3124;Buena;Geoservice;;PER;Sacsamarca;;;;start;end;vollmer;2
-6000444;Apongo;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-14.0132;-73.9325;Buena;Geoservice;;PER;Apongo;;;;start;end;vollmer;2
-6000445;Tiquihua;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.8787;-73.9336;Suficiente;Geoservice;;PER;Tiquihua;;;;start;end;vollmer;2
-6000446;Cayara;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.795;-73.9888;Buena;Geoservice;;PER;Cayara;;;;start;end;vollmer;2
-6000447;Mayobamba;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.8258;-73.9527;Suficiente;Geoservice;;PER;Mayobamba;;;;start;end;vollmer;2
 1000061;Santa Maria del Oro;1111;9999;Santa Maria del Oro;Guadalajara;GDJ;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;21.3336;-104.5881;Buena;Geoservice;Santa Maria del Oro;MEX;Santa Maria del Oro;Tequepexpan @;;Santa Maria;start;end;tanck;4
 1000062;Sayula;1760;9999;Sayula;Guadalajara;GDJ;Curato;Secular;Poblacion;"""Pueblo""";s.d.;No;1000000;19.8817;-103.6;Buena;Geoservice;Sayula;MEX;San Francisco Sayula;;;San Francisco;not_after;end;gerhard-north;4
 1000062;Sayula;1111;1759;Sayula;Guadalajara;GDJ;Curato;OFM;Poblacion;"""Pueblo""";s.d.;No;1000000;19.8817;-103.6;Buena;Geoservice;Sayula;MEX;San Francisco Sayula;;;San Francisco;start;end;gerhard-north;4
@@ -215,9 +143,9 @@ gz_id;label;start;end_;partido_generico;provincia_generica;region;iglesia_cat;se
 1000078;Apan;1570;1771;Apan;Mexico;NES;Curato;OFM;Pueblo;Pueblo de indios;s.d.;No;1000000;19.71;-98.4497;Buena;Geoservice;Apan;MEX;Asuncion Apan;;;Asuncion;not_after;end;tanck;4
 1000079;Cadereyta;1642;1650;Cadereyta;Mexico;NES;Mision;OFM;Villa;Villa;s.d.;No;1000000;20.695;-99.8155;Buena;Geoservice;Cadereyta;MEX;Cadereyta;;;San Pedro y San Pablo;ca;end;tanck;3
 1000079;Cadereyta;1651;9999;Cadereyta;Mexico;NES;Curato;Secular;Villa;Villa;s.d.;No;1000000;20.695;-99.8155;Buena;Geoservice;Cadereyta;MEX;Cadereyta;;;San Pedro y San Pablo;ca;end;tanck;4
-1000079;Cadereyta;1641;1641;Cadereyta;Mexico;NES;s.d.;s.d.;Villa;Villa;s.d.;No;1000000;20.695;-99.8155;Buena;Geoservice;Cadereyta;MEX;Cadereyta;;;San Pedro y San Pablo;exact;end;tanck;2
 1000079;Cadereyta;1640;1640;Cadereyta;Mexico;NES;s.d.;s.d.;Poblacion;Villa;s.d.;No;1000000;20.695;-99.8155;Buena;Geoservice;Cadereyta;MEX;Cadereyta;;;San Pedro y San Pablo;ca;exact;tanck;2
 1000079;Cadereyta;1637;1639;Cadereyta;Mexico;NES;s.d.;s.d.;Poblacion;Villa;s.d.;No;1000000;20.695;-99.8155;Buena;Geoservice;Cadereyta;MEX;Cadereyta;;;;ca;ca;tanck;2
+1000079;Cadereyta;1641;1641;Cadereyta;Mexico;NES;s.d.;s.d.;Villa;Villa;s.d.;No;1000000;20.695;-99.8155;Buena;Geoservice;Cadereyta;MEX;Cadereyta;;;San Pedro y San Pablo;exact;end;tanck;2
 1000080;Chalco;1761;9999;Chalco;Mexico;NES;Curato;Secular;Pueblo;Pueblo de indios;s.d.;No;1000000;19.2622;-98.8967;Buena;Geoservice;Chalco;MEX;Santiago Chalco;;;Santiago;exact;end;tanck;3
 1000080;Chalco;1558;1760;Chalco;Mexico;NES;Curato;OP;Pueblo;Pueblo de indios;s.d.;No;1000000;19.2622;-98.8967;Buena;Geoservice;Chalco;MEX;Santiago Chalco;;;Santiago;exact;end;tanck;3
 1000080;Chalco;1111;1557;Chalco;Mexico;NES;s.d.;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;19.2622;-98.8967;Buena;Geoservice;Chalco;MEX;Santiago Chalco;;;Santiago;start;end;tanck;2
@@ -262,8 +190,8 @@ gz_id;label;start;end_;partido_generico;provincia_generica;region;iglesia_cat;se
 1000109;Toluca;1522;9999;Toluca;Mexico;NES;Curato;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;19.2922;-99.6539;Buena;Geoservice;Toluca;MEX;San Jose Toluca;;;San Jose;exact;end;tanck;6
 1000110;Tula;1111;9999;Tula;Mexico;NES;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;20.0542;-99.3417;Buena;Geoservice;Tula;MEX;San Jose Tula;;;San Jose;start;end;tanck;4
 1000111;Tulancingo;1111;9999;Tulancingo;Mexico;NES;Curato;s.d.;Pueblo;Pueblo de indios;Cabecera;No;1000000;20.0814;-98.3686;Buena;Geoservice;Tulancingo;MEX;San Juan Bautista Tulancingo;;;San Juan Bautista;start;end;tanck;5
-1000112;Xochimilco;1111;1558;Xochimilco;Mexico;NES;Curato;s.d.;Pueblo;Pueblo de indios;Cabildo;No;1000000;19.2625;-99.1025;Buena;Geoservice;Xochimilco;MEX;San Bernardino Xochimilco;;;San Bernardino;start;exact;tanck;5
 1000112;Xochimilco;1559;9999;Xochimilco;Mexico;NES;Curato;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;19.2625;-99.1025;Buena;Geoservice;Xochimilco;MEX;San Bernardino Xochimilco;;;San Bernardino;exact;end;tanck;6
+1000112;Xochimilco;1111;1558;Xochimilco;Mexico;NES;Curato;s.d.;Pueblo;Pueblo de indios;Cabildo;No;1000000;19.2625;-99.1025;Buena;Geoservice;Xochimilco;MEX;San Bernardino Xochimilco;;;San Bernardino;start;exact;tanck;5
 1000113;Yahualica;1111;9999;Yahualica;Mexico;NES;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;20.9489;-98.3819;Buena;Geoservice;Yahualica;MEX;San Juan Bautista Yahualica;;;San Juan Bautista;start;end;tanck;4
 1000114;Tecpan;1111;9999;Zacatula;Mexico;NES;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;17.2208;-100.6297;Buena;Geoservice;Tecpan;MEX;Asuncion Tecpan;;;Asuncion;start;end;tanck;3
 1000116;Zempoala;1541;1752;Zempoala;Mexico;NES;Curato;OFM;Pueblo;Pueblo de indios;s.d.;No;1000000;19.915;-98.6697;Buena;Geoservice;Zempoala;MEX;Todos Santos Zempoala;;;Todos Santos;not_before;end;tanck;4
@@ -360,8 +288,8 @@ gz_id;label;start;end_;partido_generico;provincia_generica;region;iglesia_cat;se
 1000184;Tecali;1111;9999;Tecali;Puebla;NES;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;18.8986;-97.9692;Buena;Geoservice;Tecali;MEX;Santiago Tecali;;;Santiago;start;end;tanck;4
 1000185;Tehuacan;1660;9999;Tehuacan;Puebla;NES;Curato;s.d.;Ciudad;Ciudad;s.d.;No;1000000;18.4611;-97.3919;Buena;Geoservice;Tehuacan;MEX;Tehuacan de las Granadas;;;Concepcion;exact;end;tanck;5
 1000185;Tehuacan;1111;1659;Tehuacan;Puebla;NES;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;18.4611;-97.3919;Buena;Geoservice;Tehuacan;MEX;Tehuacan de las Granadas;;;Concepcion;start;exact;tanck;4
-1000186;Segura de la Frontera;1520;1558;Tepeaca;Puebla;NES;Curato;s.d.;Villa;Villa;Cabildo;No;1000000;18.9661;-97.9022;Buena;Geoservice;Tepeaca;MEX;San Francisco Tepeaca;;;San Francisco;exact;exact;tanck;5
 1000186;Tepeaca;1559;9999;Tepeaca;Puebla;NES;Curato;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;18.9661;-97.9022;Buena;Geoservice;Tepeaca;MEX;San Francisco Tepeaca;;;San Francisco;exact;end;tanck;6
+1000186;Segura de la Frontera;1520;1558;Tepeaca;Puebla;NES;Curato;s.d.;Villa;Villa;Cabildo;No;1000000;18.9661;-97.9022;Buena;Geoservice;Tepeaca;MEX;San Francisco Tepeaca;;;San Francisco;exact;exact;tanck;5
 1000187;Tepexi de La Seda;1111;9999;Tepexi de la Seda;Puebla;NES;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;18.5775;-97.9261;Buena;Geoservice;Tepexi de La Seda;MEX;Santo Domingo Tepexi de La Seda;;;Santo Domingo;start;end;tanck;4
 1000188;Tetela;1111;9999;Tetela;Puebla;NES;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;19.8156;-97.8069;Buena;Geoservice;Tetela;MEX;Asuncion Tetela;;;Asuncion;start;end;tanck;4
 1000189;Teziutlan;1111;9999;Teziutlan;Puebla;NES;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;19.8156;-97.3603;Buena;Geoservice;Teziutlan;MEX;Santa Maria Teziutlan;Teusitlan @;;Santa Maria;start;end;tanck;4
@@ -412,9 +340,9 @@ gz_id;label;start;end_;partido_generico;provincia_generica;region;iglesia_cat;se
 1000223;Sotuta;1111;9999;Beneficios Bajos;Yucatan;NES;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;20.5958;-89.0061;Buena;Geoservice;Sotuta;MEX;San Pedro y San Pablo Sotuta;;;San Pedro y San Pablo;start;end;tanck;4
 1000224;Calkini;1111;9999;Camino Alto;Yucatan;NES;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;20.3739;-90.0522;Buena;Geoservice;Calkini;MEX;San Luis Calkini;;;San Luis;start;end;tanck;4
 1000225;Hunucma;1111;9999;Camino Bajo;Yucatan;NES;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;21.0153;-89.8744;Buena;Geoservice;Hunucma;MEX;San Francisco Hunucma;;;San Francisco;start;end;tanck;4
+1000226;Campeche;1777;9999;Campeche;Yucatan;NES;Curato;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;19.8443;-90.5357;Buena;Geoservice;Campeche;MEX;Campeche;;;;exact;end;gerhardSE;6
 1000226;Campeche;1776;1776;Campeche;Yucatan;NES;Curato;s.d.;Villa;Villa;Cabildo;No;1000000;19.8443;-90.5357;Buena;Geoservice;Campeche;MEX;Campeche;;;;exact;exact;gerhardSE;5
 1000226;Campeche;1540;1775;Campeche;Yucatan;NES;Curato;s.d.;Villa;Villa;s.d.;No;1000000;19.8443;-90.5357;Buena;Geoservice;Campeche;MEX;Campeche;;;;exact;exact;gerhardSE;4
-1000226;Campeche;1777;9999;Campeche;Yucatan;NES;Curato;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;19.8443;-90.5357;Buena;Geoservice;Campeche;MEX;Campeche;;;;exact;end;gerhardSE;6
 1000228;Oxkutzcab;1111;9999;Sierra;Yucatan;NES;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;20.3028;-89.4183;Buena;Geoservice;Oxkutzcab;MEX;San Francisco Oxkutzcab;;;San Francisco;start;end;tanck;4
 1000229;Champoton;1111;9999;Sahcabchen;Yucatan;NES;s.d.;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;19.3547;-90.7206;Buena;Geoservice;Champoton;MEX;Concepcion Champoton;;;Concepcion;start;end;tanck;3
 1000230;Seyba Cabecera;1111;9999;Sahcabchen;Yucatan;NES;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;19.6039;-90.6072;Buena;Geoservice;Seyba Cabecera;MEX;Seyba Cabecera;;;;start;end;tanck;2
@@ -754,8 +682,8 @@ gz_id;label;start;end_;partido_generico;provincia_generica;region;iglesia_cat;se
 1000438;Caxitlan;1111;1648;Colima;Guadalajara;GDJ;s.d.;s.d.;Poblacion;"""Pueblo""";s.d.;No;1000000;19.0277;-103.9064;Interpolada;Mapa moderno;;MEX;Caxitlan;;;;start;end;gerhard-north;3
 1000439;Jilotlan;1111;1802;Xilotlan;Guadalajara;GDJ;Anexo;s.d.;Poblacion;Poblacion;s.d.;No;1000000;19.3713;-103.0199;Buena;Geoservice;Tepalcatepec;MEX;San Miguel Jilotlan;;Jilotlan de los Dolores;San Miguel;start;exact;gerhardNE;2
 1000439;Jilotlan;1803;1808;Xilotlan;Guadalajara;GDJ;Curato;s.d.;Poblacion;"""Pueblo""";s.d.;No;1000000;19.3713;-103.0199;Buena;Geoservice;Jilotlan;MEX;San Miguel Jilotlan;;Jilotlan de los Dolores;San Miguel;exact;hgis;gerhardNE;3
-1000440;Tecalitlan;1781;9999;Xilotlan;Guadalajara;GDJ;s.d.;s.d.;Poblacion;"""Pueblo""";s.d.;No;1000000;19.4713;-103.3064;Buena;Geoservice;;MEX;Tecalitlan;;;Guadalupe;exact;end;gerhardNE;2
 1000440;Tecalitlan;1774;1780;Xilotlan;Guadalajara;GDJ;s.d.;s.d.;Poblacion;Valle;s.d.;No;1000000;19.4713;-103.3064;Buena;Geoservice;;MEX;Tecalitlan;;;Guadalupe;exact;exact;gerhardNE;2
+1000440;Tecalitlan;1781;9999;Xilotlan;Guadalajara;GDJ;s.d.;s.d.;Poblacion;"""Pueblo""";s.d.;No;1000000;19.4713;-103.3064;Buena;Geoservice;;MEX;Tecalitlan;;;Guadalupe;exact;end;gerhardNE;2
 1000441;Almoloya;1554;1766;Colima;Guadalajara;GDJ;Curato;OFM;Pueblo;Pueblo de indios;s.d.;No;1000000;19.2667;-103.7375;Buena;Geoservice;Almoloya;MEX;San Francisco Almoloya;;Villa de Alvarez;San Francisco;exact;end;tanck;3
 1000441;Almoloya;1767;9999;Colima;Guadalajara;GDJ;Curato;Secular;Pueblo;Pueblo de indios;s.d.;No;1000000;19.2667;-103.7375;Buena;Geoservice;Almoloya;MEX;San Francisco Almoloya;;Villa de Alvarez;San Francisco;exact;end;tanck;3
 1000441;Almoloya;1111;1553;Colima;Guadalajara;GDJ;s.d.;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;19.2667;-103.7375;Buena;Geoservice;Almoloya;MEX;San Francisco Almoloya;;Villa de Alvarez;San Francisco;start;end;tanck;2
@@ -990,8 +918,8 @@ gz_id;label;start;end_;partido_generico;provincia_generica;region;iglesia_cat;se
 1000644;Zapotiltic;1111;9999;Zapotlan;Guadalajara;GDJ;s.d.;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;19.6247;-103.4158;Buena;Geoservice;;MEX;San Francisco Zapotiltic;;;San Francisco;start;end;tanck;2
 1000645;Salvatierra;1767;9999;Salvatierra;Guanajuato;NES;Curato;Secular;Ciudad;Ciudad;Cabildo;No;1000000;20.2123;-100.8794;Buena;Geoservice;Salvatierra;MEX;Ciudad de Salvatierra;Guazindeo @ Guatzindeo @ Guantzindeo;;;ca;end;gerhardNE;5
 1000645;Guasindeo;1111;1638;Salvatierra;Guanajuato;NES;s.d.;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;20.2123;-100.8794;Buena;Geoservice;Salvatierra;MEX;Guasindeo;Guazindeo @ Guatzindeo @ Guantzindeo;;San Andres;start;exact;gerhardNE;2
-1000645;Salvatierra;1644;1766;Salvatierra;Guanajuato;NES;Curato;OFM;Ciudad;Ciudad;Cabildo;No;1000000;20.2123;-100.8794;Buena;Geoservice;Salvatierra;MEX;Ciudad de Salvatierra;Guazindeo @ Guatzindeo @ Guantzindeo;;;exact;end;gerhardNE;5
 1000645;Guasindeo;1639;1643;Salvatierra;Guanajuato;NES;Curato;OFM;Pueblo;Pueblo de indios;s.d.;No;1000000;20.2123;-100.8794;Buena;Geoservice;Salvatierra;MEX;Guasindeo;Guazindeo @ Guatzindeo @ Guantzindeo;;San Andres;not_after;exact;gerhardNE;3
+1000645;Salvatierra;1644;1766;Salvatierra;Guanajuato;NES;Curato;OFM;Ciudad;Ciudad;Cabildo;No;1000000;20.2123;-100.8794;Buena;Geoservice;Salvatierra;MEX;Ciudad de Salvatierra;Guazindeo @ Guatzindeo @ Guantzindeo;;;exact;end;gerhardNE;5
 1000646;Valle de Santiago;1111;1769;Salamanca;Guanajuato;NES;s.d.;s.d.;Poblacion;Valle;s.d.;No;1000000;20.3895;-101.1809;Buena;Geoservice;Valle De Santiago;MEX;Valle De Santiago;;;;start;end;gerhardNE;2
 1000646;Valle de Santiago;1770;9999;Salamanca;Guanajuato;NES;Curato;Secular;Poblacion;Valle;s.d.;No;1000000;20.3895;-101.1809;Buena;Geoservice;Valle De Santiago;MEX;Valle De Santiago;;;;not_after;end;gerhardNE;3
 1000647;Acambaro;1111;1525;Acambaro;Guanajuato;NES;s.d.;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;20.0314;-100.7217;Buena;Geoservice;Acambaro;MEX;San Francisco Acambaro;;;San Francisco;start;exact;tanck;2
@@ -1039,8 +967,8 @@ gz_id;label;start;end_;partido_generico;provincia_generica;region;iglesia_cat;se
 1000678;Irapuato;1111;1803;Irapuato;Guanajuato;NES;Curato;s.d.;Poblacion;Congregacion;s.d.;No;1000000;20.6725;-101.3466;Buena;Geoservice;Irapuato;MEX;Congregacion de Irapuato;;;;start;exact;gerhardNE;3
 1000679;Real de Marfil;1111;9999;Guanajuato;Guanajuato;NES;Curato;s.d.;Poblacion;Real de minas;s.d.;No;1000000;21.0001;-101.2885;Suficiente;Geoservice;Real de Marfil;MEX;Real de Marfil;Marfil Dorado @;;;start;end;gerhardNE;3
 1000680;Santa Ana;1111;9999;Guanajuato;Guanajuato;NES;Curato;s.d.;Poblacion;Real de minas;s.d.;No;1000000;21.0475;-101.2708;Suficiente;Geoservice;Santa Ana;MEX;Santa Ana;;;Santa Ana;start;end;gerhardNE;3
-1000681;Silao;1111;1803;Silao;Guanajuato;NES;Curato;s.d.;Poblacion;Congregacion;s.d.;No;1000000;20.9424;-101.4225;Buena;Geoservice;Silao;MEX;Congregacion de Silao;;;;start;exact;gerhardNE;3
 1000681;Silao;1804;9999;Silao;Guanajuato;NES;Curato;s.d.;Poblacion;Congregacion;Cabildo;No;1000000;20.9424;-101.4225;Buena;Geoservice;Silao;MEX;Congregacion de Silao;;;;exact;end;gerhardNE;4
+1000681;Silao;1111;1803;Silao;Guanajuato;NES;Curato;s.d.;Poblacion;Congregacion;s.d.;No;1000000;20.9424;-101.4225;Buena;Geoservice;Silao;MEX;Congregacion de Silao;;;;start;exact;gerhardNE;3
 1000682;Piedragorda;1111;9999;Piedragorda;Guanajuato;NES;Curato;s.d.;Poblacion;"""Pueblo""";s.d.;No;1000000;20.7283;-101.9486;Buena;Geoservice;Piedragorda;MEX;San Pedro Piedragorda;;;San Pedro;start;end;gerhardNE;4
 1000683;Coecillo;1111;9999;Villa de Leon;Guanajuato;NES;s.d.;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;21.1269;-101.6672;Buena;Geoservice;;MEX;San Francisco Coecillo;;;San Francisco;start;end;tanck;2
 1000684;Concepcion del Rincon;1111;9999;Piedragorda;Guanajuato;NES;s.d.;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;21.0294;-101.8794;Buena;Geoservice;;MEX;Concepcion del Rincon;;Purisima De Bustos;;start;end;tanck;2
@@ -1283,8 +1211,8 @@ gz_id;label;start;end_;partido_generico;provincia_generica;region;iglesia_cat;se
 1000858;San Bartolome;1111;9999;Coyoacan;Mexico;NES;s.d.;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;19.3272;-99.2422;Buena;Geoservice;;MEX;San Bartolome Ameyalco;Ameyalco;;San Bartolome;start;end;tanck;2
 1000859;San Pablo;1111;9999;Coyoacan;Mexico;NES;s.d.;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;19.3519;-99.3183;Buena;Geoservice;;MEX;San Pablo Chimalpa;Chimalpa;;San Pablo;start;end;tanck;2
 1000860;Tacubaya;1765;9999;Coyoacan;Mexico;NES;Curato;Secular;Villa;Villa;s.d.;No;1000000;19.4019;-99.1875;Buena;Geoservice;Tacubaya;MEX;San Jose Tacubaya;;;San Jose;exact;end;tanck;3
-1000860;Tacubaya;1111;1528;Coyoacan;Mexico;NES;s.d.;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;19.4019;-99.1875;Buena;Geoservice;Coyoacan;MEX;San Jose Tacubaya;;;San Jose;start;arbitrary;tanck;2
 1000860;Tacubaya;1529;1569;Coyoacan;Mexico;NES;s.d.;s.d.;Villa;Villa;s.d.;No;1000000;19.4019;-99.1875;Buena;Geoservice;Coyoacan;MEX;San Jose Tacubaya;;;San Jose;arbitrary;end;tanck;2
+1000860;Tacubaya;1111;1528;Coyoacan;Mexico;NES;s.d.;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;19.4019;-99.1875;Buena;Geoservice;Coyoacan;MEX;San Jose Tacubaya;;;San Jose;start;arbitrary;tanck;2
 1000860;Tacubaya;1570;1764;Coyoacan;Mexico;NES;Curato;OP;Villa;Villa;s.d.;No;1000000;19.4019;-99.1875;Buena;Geoservice;Tacubaya;MEX;San Jose Tacubaya;;;San Jose;exact;end;tanck;3
 1000861;Tizapan;1111;9999;Coyoacan;Mexico;NES;s.d.;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;19.3361;-99.2019;Buena;Geoservice;;MEX;Tizapan;;;;start;end;tanck;2
 1000862;Tlacoquemacatl;1111;9999;Coyoacan;Mexico;NES;s.d.;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;19.3753;-99.1753;Buena;Geoservice;;MEX;San Lorenzo Tlacoquemacatl;;;San Lorenzo;start;end;tanck;2
@@ -1410,8 +1338,8 @@ gz_id;label;start;end_;partido_generico;provincia_generica;region;iglesia_cat;se
 1000962;Tezoyuca;1111;9999;Cuernavaca;Mexico;NES;s.d.;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;18.8039;-99.2014;Buena;Geoservice;;MEX;Santa Ana Tezoyuca;;;Santa Ana;start;end;tanck;2
 1000963;Ticuman;1111;9999;Cuernavaca;Mexico;NES;s.d.;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;18.7608;-99.1211;Buena;Geoservice;;MEX;Santo Domingo Ticuman;;;Santo Domingo;start;end;tanck;2
 1000964;Tlaltenango;1111;9999;Cuernavaca;Mexico;NES;s.d.;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;18.9406;-99.2453;Buena;Geoservice;;MEX;San Jeronimo Tlaltenango;;;San Jeronimo;start;end;tanck;2
-1000965;Tlaltizapan;1521;1590;Cuernavaca;Mexico;NES;s.d.;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;18.6825;-99.1194;Buena;Geoservice;Tlaltizapan;MEX;San Miguel Tlaltizapan;Villa de Tlaltizapan;;San Miguel;arbitrary;end;tanck;2
 1000965;Tlaltizapan;1111;1520;Cuernavaca;Mexico;NES;s.d.;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;18.6825;-99.1194;Buena;Geoservice;Tlaltizapan;MEX;San Miguel Tlaltizapan;Villa de Tlaltizapan;;San Miguel;start;arbitrary;tanck;2
+1000965;Tlaltizapan;1521;1590;Cuernavaca;Mexico;NES;s.d.;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;18.6825;-99.1194;Buena;Geoservice;Tlaltizapan;MEX;San Miguel Tlaltizapan;Villa de Tlaltizapan;;San Miguel;arbitrary;end;tanck;2
 1000965;Tlaltizapan;1591;1766;Cuernavaca;Mexico;NES;Curato;OP;Pueblo;Pueblo de indios;s.d.;No;1000000;18.6825;-99.1194;Buena;Geoservice;Tlaltizapan;MEX;San Miguel Tlaltizapan;Villa de Tlaltizapan;;San Miguel;not_after;end;tanck;3
 1000965;Tlaltizapan;1767;9999;Cuernavaca;Mexico;NES;Curato;Secular;Pueblo;Pueblo de indios;s.d.;No;1000000;18.6825;-99.1194;Buena;Geoservice;Tlaltizapan;MEX;San Miguel Tlaltizapan;Villa de Tlaltizapan;;San Miguel;exact;end;tanck;3
 1000966;Tlaquiltenango;1580;1765;Cuernavaca;Mexico;NES;Curato;OP;Pueblo;Pueblo de indios;s.d.;No;1000000;18.6289;-99.1603;Buena;Geoservice;Tlaquiltenango;MEX;Santo Domingo Tlaquiltenango;;;Santo Domingo;not_after;end;tanck;3
@@ -7954,8 +7882,8 @@ NS de la Victoria Casa Fuerte de los Nadadores";;;;exact;end;navarro-noriega;4
 4000047;Carayaca;1111;1771;Caracas;Caracas;VEN;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;10.5312;-67.1185;Buena;Geoservice;Tarmas;VEN;Carayaca;;;San Jose;start;end;lombardi;3
 4000048;Maiquetia;1111;1669;Caracas;Caracas;VEN;s.d.;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;10.5942;-66.9555;Buena;Geoservice;;VEN;San Sebastian Maiquetia;Torrequemada @  Torre-quemada @;;San Sebastian;start;end;lombardi;3
 4000048;Maiquetia;1670;9999;Caracas;Caracas;VEN;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;10.5942;-66.9555;Buena;Geoservice;Maiquetia;VEN;San Sebastian Maiquetia;Torrequemada @  Torre-quemada @;;San Sebastian;not_after;end;lombardi;4
-4000049;Caraballeda;1586;9999;Caracas;Caracas;VEN;Curato;s.d.;Pueblo;Pueblo de indios;Si;No;1000000;10.6123;-66.8472;Buena;Geoservice;Caraballeda;VEN;Caraballeda;Carabayeda @ El Collado;;Candelaria;exact;end;lombardi;5
-4000049;Caraballeda;1560;1585;Caracas;Caracas;VEN;Curato;s.d.;Villa;Villa;Si;No;1000000;10.6123;-66.8472;Buena;Geoservice;Caraballeda;VEN;Caraballeda;Carabayeda @ El Collado;;Candelaria;fundacion;e;lombardi;5
+4000049;Caraballeda;1586;9999;Caracas;Caracas;VEN;Curato;s.d.;Pueblo;Pueblo de indios;Si;No;1000000;10.6123;-66.8472;Buena;Geoservice;Caraballeda;VEN;Caraballeda;Carabayeda @ El Collado;;Candelaria;not_before;end;lombardi;5
+4000049;Caraballeda;1560;1585;Caracas;Caracas;VEN;Curato;s.d.;Villa;Villa;s.d.;No;1000000;10.6123;-66.8472;Buena;Geoservice;Caraballeda;VEN;Caraballeda;Carabayeda @ El Collado;;Candelaria;fundacion;not_before;lombardi;4
 4000050;Naiguata;1111;1709;Caracas;Caracas;VEN;s.d.;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;10.6164;-66.7383;Buena;Geoservice;La Guaira;VEN;Naiguata;Nayguata @;;San Francisco Asis;start;end;lombardi;3
 4000050;Naiguata;1710;9999;Caracas;Caracas;VEN;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;10.6164;-66.7383;Buena;Geoservice;Naiguata;VEN;Naiguata;Nayguata @;;San Francisco Asis;e;end;lombardi;4
 4000051;Maracay;1111;1700;Valle de Aragua;Caracas;VEN;s.d.;s.d.;Poblacion;"""Pueblo""";s.d.;No;1000000;10.2511;-67.6008;Buena;Geoservice;Valencia;VEN;Maracay;;;San Jose;start;end;lombardi;3
@@ -8649,8 +8577,8 @@ NS de la Victoria Casa Fuerte de los Nadadores";;;;exact;end;navarro-noriega;4
 4000621;Valle de Santa Maria;1111;9999;Gibraltar;Maracaibo;VEN;Curato;s.d.;Poblacion;Valle;No;No;1000000;9.1042;-71.3062;Suficiente;Geoservice;;VEN;Valle de Santa Maria;;;;start;end;MP-Venezuela_202;4
 4000622;Valle de San Pedro;1111;9999;Gibraltar;Maracaibo;VEN;Anexo;s.d.;Poblacion;Valle;No;No;1000000;9.1096;-71.2881;Suficiente;Mapa historico;;VEN;Valle de San Pedro;;;;start;end;MP-Venezuela_202;3
 4000623;Valle de San Antonio;1111;9999;Maracaibo;Maracaibo;VEN;s.d.;s.d.;Poblacion;Valle;No;No;1000000;9.126;-71.2696;Suficiente;Geoservice;;VEN;Valle de San Antonio;;;;start;end;MP-Venezuela_202;3
-4000624;Gibraltar;1752;9999;Gibraltar;Maracaibo;VEN;Curato;s.d.;Ciudad;Ciudad;No;No;1000000;9.2713;-71.1347;Buena;Geoservice;Ciudad;VEN;San Antonio Gibraltar;;;San Antonio;not_before;end;alcedo;3
 4000624;Gibraltar;1592;1751;Gibraltar;Maracaibo;VEN;Curato;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;9.2713;-71.1347;Buena;Geoservice;Ciudad;VEN;San Antonio Gibraltar;;;San Antonio;exact;not_before;alcedo;4
+4000624;Gibraltar;1752;9999;Gibraltar;Maracaibo;VEN;Curato;s.d.;Ciudad;Ciudad;No;No;1000000;9.2713;-71.1347;Buena;Geoservice;Ciudad;VEN;San Antonio Gibraltar;;;San Antonio;not_before;end;alcedo;3
 4000625;Lagunillas;1111;9999;Maracaibo;Maracaibo;VEN;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;10.1472;-71.2927;Suficiente;Geoservice;Moporo;VEN;Concepcion Lagunillas;;;;start;end;MP-Venezuela_202;3
 4000626;Moporo;1111;9999;Maracaibo;Maracaibo;VEN;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;9.5592;-71.0972;Suficiente;Geoservice;Moporo;VEN;San Juan Bautista Moporo;;;San Juan Bautista;start;end;MP-Venezuela_202;4
 4000627;Tomoporo;1111;9999;Maracaibo;Maracaibo;VEN;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;9.6304;-71.0592;Suficiente;Geoservice;Moporo;VEN;San Antonio Tomoporo;Tomocoro @;;San Antonio;start;end;MP-Venezuela_202;3
@@ -8775,8 +8703,8 @@ NS de la Victoria Casa Fuerte de los Nadadores";;;;exact;end;navarro-noriega;4
 5000018;Santa Maria;1754;9999;Darien;Tierra Firme;TFI;Curato;s.d.;Poblacion;Real de minas;s.d.;No;1000000;8.1087;-77.7331;Suficiente;Mapa historico;Real de Santa Maria;PAN;Real de Santa Maria;;;;not_before;end;estado_1794;4
 5000018;Santa Maria;1111;1753;Darien;Tierra Firme;TFI;s.d.;s.d.;Poblacion;Real de minas;s.d.;No;1000000;8.1087;-77.7331;Suficiente;Mapa historico;;PAN;Real de Santa Maria;;;;start;end;estado_1794;3
 5000019;Medellin;1616;9999;Medellin;Antioquia;NGR;Curato;s.d.;Villa;Villa;Cabildo;No;1000000;6.2536;-75.5635;Buena;Geoservice;Medellin;COL;Medellin;;;;exact;end;estado_1794;6
-5000020;Remedios;1798;9999;Remedios;Antioquia;NGR;Curato;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;7.0282;-74.6926;Buena;Geoservice;Los Remedios;COL;Remedios;;;;not_after;end;estado_1794;7
 5000020;Remedios;1560;1797;Remedios;Antioquia;NGR;Curato;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;7.0282;-74.6926;Buena;Geoservice;Los Remedios;COL;Remedios;;;;exact;not_after;estado_1794;7
+5000020;Remedios;1798;9999;Remedios;Antioquia;NGR;Curato;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;7.0282;-74.6926;Buena;Geoservice;Los Remedios;COL;Remedios;;;;not_after;end;estado_1794;7
 5000021;Rio Negro;1786;1808;Arma;Antioquia;NGR;Curato;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;6.1492;-75.3785;Buena;Geoservice;Rio Negro;COL;San Nicolas de Rionegro;Rionegro @;;Santiago;exact;hgis;estado_1794;7
 5000021;Rio Negro;1111;1785;Arma;Antioquia;NGR;Curato;s.d.;Poblacion;Valle;s.d.;No;1000000;6.1492;-75.3785;Buena;Geoservice;Rio Negro;COL;San Nicolas de Rionegro;Rionegro @;;Santiago;start;exact;estado_1794;4
 5000022;Marinilla;1710;1751;Marinilla;Antioquia;NGR;Anexo;s.d.;Poblacion;"""Pueblo""";s.d.;No;1000000;6.1748;-75.3389;Buena;Geoservice;Marinilla;COL;San Jose Marinilla;valle de Marinilla @;;San Jose;ca;exact;estado_1794;3
@@ -10600,8 +10528,8 @@ NS de la Victoria Casa Fuerte de los Nadadores";;;;exact;end;navarro-noriega;4
 5600525;Santa Rosa;1750;9999;Mocoa;Popayan;QUI;s.d.;s.d.;Poblacion;Poblacion;No;No;1000000;1.703;-76.5738;Suficiente;Geoservice;;COL;Santa Rosa;;;Santa Rosa;not_after;end;passim;3
 5600526;Ecija;1557;1580;Sucumbios;Popayan;QUI;s.d.;s.d.;Villa;Villa;s.d.;No;1000000;0.2444;-76.8503;Suficiente;Geoservice;;ECU;Encarnacion de Ecija;Sucunbios @ Ecija;;San Miguel;ca;ca;estado_1794;3
 5600526;Ecija;1557;1580;Sucumbios;Popayan;QUI;s.d.;s.d.;Poblacion;"""Pueblo""";s.d.;No;1000000;0.2444;-76.8503;Suficiente;Geoservice;;ECU;Encarnacion de Ecija;Sucunbios @ Ecija;;San Miguel;ca;ca;estado_1794;3
-5600526;Sucumbios;1701;9999;Sucumbios;Popayan;QUI;s.d.;s.d.;Poblacion;"""Pueblo""";No;No;1000000;0.2444;-76.8503;Suficiente;Geoservice;;ECU;Sucumbios;Sucunbios @;;;arbitrary;end;estado_1794;3
 5600526;Ecija de Sucumbios;1636;1700;Sucumbios;Popayan;QUI;s.d.;s.d.;Poblacion;"""Pueblo""";Cabildo;No;1000000;0.2444;-76.8503;Suficiente;Geoservice;;ECU;Ecija de Sucumbios;Sucunbios @ Ecija;;San Miguel;not_before;arbitrary;estado_1794;4
+5600526;Sucumbios;1701;9999;Sucumbios;Popayan;QUI;s.d.;s.d.;Poblacion;"""Pueblo""";No;No;1000000;0.2444;-76.8503;Suficiente;Geoservice;;ECU;Sucumbios;Sucunbios @;;;arbitrary;end;estado_1794;3
 5600526;Ecija de Sucumbios;1636;1700;Sucumbios;Popayan;QUI;s.d.;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;0.2444;-76.8503;Suficiente;Geoservice;;ECU;Ecija de Sucumbios;Sucunbios @ Ecija;;San Miguel;not_before;arbitrary;estado_1794;5
 5600526;Ecija de Sucumbios;1591;1635;Sucumbios;Popayan;QUI;Curato;s.d.;Ciudad;Ciudad;s.d.;No;1000000;0.2444;-76.8503;Suficiente;Geoservice;;ECU;Ecija de Sucumbios;Sucunbios @ Ecija;;San Miguel;exact;ca;estado_1794;5
 5600526;Ecija de Sucumbios;1591;1635;Sucumbios;Popayan;QUI;Curato;s.d.;Poblacion;"""Pueblo""";s.d.;No;1000000;0.2444;-76.8503;Suficiente;Geoservice;;ECU;Ecija de Sucumbios;Sucunbios @ Ecija;;San Miguel;exact;ca;estado_1794;4
@@ -11276,6 +11204,78 @@ NS de la Victoria Casa Fuerte de los Nadadores";;;;exact;end;navarro-noriega;4
 6000374;Santuario;1111;9999;Tinta;Cuzco;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-14.0947;-71.4563;No localizado;No localizado;;PER;Santuario del Señor de Tungasuca;;;;start;end;vollmer;3
 6000375;Layo;1111;9999;Tinta;Cuzco;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-14.4936;-71.155;Buena;Geoservice;;PER;Layo;;;;start;end;vollmer;2
 6000376;Quehue;1111;9999;Tinta;Cuzco;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-14.38;-71.455;Buena;Geoservice;;PER;Quehue;;;;start;end;vollmer;2
+6000377;Condoroma;1111;9999;Tinta;Cuzco;PER;Anexo;s.d.;Poblacion;Mineral;s.d.;No;1000000;-15.3005;-71.138;Buena;Geoservice;;PER;Condoroma;;;;start;end;vollmer;2
+6000378;Urubamba;1111;9999;Urubamba;Cuzco;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.3057;-72.1158;Buena;Geoservice;Urubamba;PER;Urubamba;;;;start;end;vollmer;4
+6000379;Huayllabamba;1111;9999;Urubamba;Cuzco;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.3381;-72.0655;Buena;Geoservice;Huayllabamba;PER;Huayllabamba;;;;start;end;vollmer;3
+6000380;Maras;1111;9999;Urubamba;Cuzco;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.3325;-72.156;Buena;Geoservice;Maras;PER;Maras;;;;start;end;vollmer;3
+6000381;Ollantaytambo;1111;9999;Ollantaytambo;Cuzco;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.2592;-72.2646;Buena;Geoservice;Ollantaytambo;PER;Ollantaytambo;Tambo @;;;start;end;vollmer;3
+6000382;Vilcabamba;1111;9999;Vilcabamba;Cuzco;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.1236;-72.9621;Buena;Geoservice;Vilcabamba;PER;San Francisco de la Victoria;;;San Francisco;start;end;vollmer;4
+6000383;Yucay;1111;9999;Urubamba;Cuzco;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.3211;-72.0832;Buena;Geoservice;Yucay;PER;Santiago de Yucay;;;Santiago;start;end;vollmer;3
+6000384;Lucma;1111;9999;Vilcabamba;Cuzco;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.066;-72.9335;Buena;Geoservice;;PER;San Juan de Lucma;;;San Juan;start;end;vollmer;2
+6000385;Silque;1111;9999;Ollantaytambo;Cuzco;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.2325;-72.3325;Buena;Geoservice;;PER;Silque;;;;start;end;vollmer;2
+6000386;Urquillos;1111;9999;Urubamba;Cuzco;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.3376;-72.0481;Buena;Geoservice;;PER;Urquillos;;;;start;end;vollmer;2
+6000387;Medialuna;1111;9999;Urubamba;Cuzco;PER;s.d.;s.d.;Poblacion;Poblacion;s.d.;No;1000000;-13.2849;-72.155;Suficiente;Geoservice;;PER;Medialuna;;;;start;end;vollmer;2
+6000388;Ocobamba;1111;9999;Ollantaytambo;Cuzco;PER;s.d.;s.d.;Poblacion;Poblacion;s.d.;No;1000000;-12.8887;-72.4398;Buena;Geoservice;;PER;Ocobamba;;;;start;end;vollmer;2
+6000389;Santa Ana;1111;9999;Vilcabamba;Cuzco;PER;s.d.;s.d.;Poblacion;Poblacion;s.d.;No;1000000;-12.8667;-72.6927;Buena;Geoservice;;PER;Santa Ana;;;Santa Ana;start;end;vollmer;2
+6000390;Anco;1111;9999;Anco;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.1166;-73.6904;Buena;Geoservice;Anco;PER;Anco;;;;start;end;vollmer;4
+6000391;Anchihuay;1111;9999;Anco;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.0072;-73.7724;Buena;Geoservice;;PER;Anchihuay;Chinquinrilca @;;;start;end;vollmer;2
+6000392;Chiquintirca;1111;9999;Anco;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.0603;-73.7026;Buena;Geoservice;;PER;Chiquintirca;Chinquinrilca @;;;start;end;vollmer;2
+6000393;Chungay;1111;9999;Anco;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.3096;-73.5812;Buena;Geoservice;;PER;Chungay;;;;start;end;vollmer;2
+6000394;Rapi;1111;9999;Anco;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.1009;-73.8073;Suficiente;Geoservice;;PER;Rapi;;;;start;end;vollmer;2
+6000395;Andahuaylas;1111;9999;Andahuaylas;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.6573;-73.3833;Buena;Geoservice;Andahuaylas;PER;San Pedro Andahuaylas;;;San Pedro;start;end;vollmer;4
+6000396;Cachi;1111;9999;Andahuaylas;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.7738;-73.6026;Buena;Geoservice;Cachi;PER;San Antonio Cachi;;;San Antonio;start;end;vollmer;3
+6000397;Chincheros;1111;9999;Andahuaylas;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.5178;-73.7235;Buena;Geoservice;Chincheros;PER;Chincheros;;;;start;end;vollmer;3
+6000398;Huancarama;1111;9999;Andahuaylas;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.6453;-73.0864;Buena;Geoservice;Huancarama;PER;Huancarama;Huancamara @;;;start;end;vollmer;3
+6000399;Huancaray;1111;9999;Andahuaylas;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.7578;-73.5276;Buena;Geoservice;Huancaray;PER;Huancaray;;;;start;end;vollmer;3
+6000400;Huayana;1111;9999;Andahuaylas;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-14.0483;-73.6097;Buena;Geoservice;Huayana;PER;Huayana;;;;start;end;vollmer;3
+6000401;Ongoy;1111;9999;Andahuaylas;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.4039;-73.67;Buena;Geoservice;Ongoy;PER;Ongoy;;;;start;end;vollmer;3
+6000402;Pampachiri;1111;9999;Andahuaylas;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-14.1863;-73.5444;Buena;Geoservice;Pampachiri;PER;Pampachiri;;;;start;end;vollmer;3
+6000403;San Jeronimo;1111;9999;Andahuaylas;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.651;-73.365;Buena;Geoservice;San Jeronimo;PER;San Jeronimo;;;San Jeronimo;start;end;vollmer;3
+6000404;Talavera;1111;9999;Andahuaylas;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.6552;-73.4288;Buena;Geoservice;Talavera;PER;Talavera;;;;start;end;vollmer;3
+6000405;Andarapa;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.5278;-73.3654;Buena;Geoservice;;PER;Andarapa;;;;start;end;vollmer;2
+6000406;Cascabamba;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.6976;-73.5838;Suficiente;Geoservice;;PER;Cascabamba;;;;start;end;vollmer;2
+6000407;Uripa;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.5322;-73.676;Buena;Geoservice;;PER;Uripa;;;;start;end;vollmer;2
+6000408;Casabamba;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.5312;-73.4314;Suficiente;Geoservice;;PER;Casabamba;;;;start;end;vollmer;2
+6000409;Cayera;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.5633;-73.724;Buena;Geoservice;;PER;Cayera;;;;start;end;vollmer;2
+6000410;Cocharcas;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.6105;-73.7401;Buena;Geoservice;;PER;Cocharcas;;;;start;end;vollmer;2
+6000411;Uchubamba;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.5391;-73.0613;Suficiente;Mapa historico;;PER;Uchubamba;Uchucbamba @;;;start;end;vollmer;2
+6000412;Uracmarca;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.6334;-73.6896;Buena;Geoservice;;PER;Uracmarca;Uranmarca @;;;start;end;vollmer;2
+6000413;Maray;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.7192;-73.63;Suficiente;Geoservice;;PER;Maray;Yasaray @;;;start;end;vollmer;2
+6000414;Ocobamba;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.482;-73.561;Buena;Geoservice;;PER;Ocobamba;;;;start;end;vollmer;2
+6000415;Piscobamba;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.5667;-73.4833;Buena;Geoservice;;PER;Piscobamba;;;;start;end;vollmer;2
+6000416;San Juan Evangelista;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.7458;-73.5273;Suficiente;Mapa historico;;PER;San Juan Evangelista;;;San Juan;start;end;vollmer;2
+6000417;Turpo;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.7857;-73.4725;Buena;Geoservice;;PER;Turpo;;;;start;end;vollmer;2
+6000418;Chulisana;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.8115;-73.6247;Buena;Geoservice;;PER;Chulisana;;;;start;end;vollmer;2
+6000419;Chacrapampa;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.9615;-73.6082;Buena;Geoservice;;PER;Chacrapampa;;Pampa;;start;end;vollmer;2
+6000420;Chiara;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.8681;-73.6678;Buena;Geoservice;;PER;Chiara;Cheara @;;;start;end;vollmer;2
+6000421;Pomacocha;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-14.0848;-73.5891;Buena;Geoservice;;PER;Pomacocha;Pomacancha @;;;start;end;vollmer;2
+6000422;Umamarca;1111;9999;Andahuaylas;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-14.0528;-73.5656;Buena;Geoservice;;PER;Umamarca;Unamarca @;Umamarca;;start;end;vollmer;2
+6000423;Vilcas;1111;9999;Cangallo;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.6531;-73.9539;Buena;Geoservice;Vilcas;PER;Vilcas Huaman;;;;start;end;vollmer;4
+6000424;Canaria;1111;9999;Cangallo;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.9233;-73.905;Buena;Geoservice;Canaria;PER;Canaria;;;;start;end;vollmer;3
+6000425;Cangallo;1111;9999;Cangallo;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.6286;-74.1442;Buena;Geoservice;Cangallo;PER;Cangallo;;;;start;end;vollmer;3
+6000426;Chuschi;1111;9999;Cangallo;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.5851;-74.352;Buena;Geoservice;Chuschi;PER;Chuschi;;;;start;end;vollmer;3
+6000427;Hualla;1111;9999;Cangallo;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.85;-73.9507;Buena;Geoservice;Hualla;PER;Hualla;;;;start;end;vollmer;3
+6000428;Huancapi;1111;9999;Cangallo;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.7526;-74.0668;Buena;Geoservice;Huancapi;PER;Huancapi;;;;start;end;vollmer;3
+6000429;Huancaraylla;1111;9999;Cangallo;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.7186;-74.0991;Suficiente;Geoservice;Huancaraylla;PER;Huancaraylla;;;;start;end;vollmer;3
+6000430;Totos;1111;9999;Cangallo;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.5679;-74.5228;Buena;Geoservice;Totos;PER;Totos;;;;start;end;vollmer;3
+6000431;Vischongo;1771;9999;Cangallo;Huamanga;PER;Curato;Secular;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.5897;-73.9962;Buena;Geoservice;Vischongo;PER;Vischongo;;;;exact;end;vollmer;3
+6000431;Vischongo;1111;1770;Cangallo;Huamanga;PER;Curato;OdeMerc;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.5897;-73.9962;Buena;Geoservice;Vischongo;PER;Vischongo;;;;start;end;vollmer;3
+6000432;Zancos;1111;9999;Cangallo;Huamanga;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.9197;-74.3344;Buena;Geoservice;Zancos;PER;Zancos;;Huanca Sancos;;start;end;vollmer;3
+6000433;Huambalpa;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.7503;-73.9315;Buena;Geoservice;;PER;Huambalpa;;;;start;end;vollmer;2
+6000434;Accomarca;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.8;-73.9031;Buena;Geoservice;;PER;Accomarca;;;;start;end;vollmer;2
+6000435;Huanmarca;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.7847;-73.9478;Buena;Geoservice;;PER;Huanmarca;Huamanmarca @;Huamanmarca;;start;end;vollmer;2
+6000436;Cocha;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.762;-73.8347;Buena;Geoservice;;PER;Cocha;;;;start;end;vollmer;2
+6000437;Huarcay;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.8233;-73.8473;Buena;Geoservice;;PER;Huarcay;;;;start;end;vollmer;2
+6000438;Concepcion;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.5326;-73.8751;Buena;Geoservice;;PER;Concepcion;;;;start;end;vollmer;2
+6000439;Chacamarca;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.4501;-73.9552;Buena;Geoservice;;PER;Chacamarca;;;;start;end;vollmer;2
+6000440;Chumbes;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.4286;-73.9052;Buena;Geoservice;;PER;Chumbes;;;;start;end;vollmer;2
+6000441;Ocros;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.3905;-73.9156;Buena;Geoservice;;PER;Ocros;;;;start;end;vollmer;2
+6000442;Lucanamarca;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.8443;-74.3723;Buena;Geoservice;;PER;Lucanamarca;;;;start;end;vollmer;2
+6000443;Sacsamarca;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.9429;-74.3124;Buena;Geoservice;;PER;Sacsamarca;;;;start;end;vollmer;2
+6000444;Apongo;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-14.0132;-73.9325;Buena;Geoservice;;PER;Apongo;;;;start;end;vollmer;2
+6000445;Tiquihua;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.8787;-73.9336;Suficiente;Geoservice;;PER;Tiquihua;;;;start;end;vollmer;2
+6000446;Cayara;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.795;-73.9888;Buena;Geoservice;;PER;Cayara;;;;start;end;vollmer;2
+6000447;Mayobamba;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.8258;-73.9527;Suficiente;Geoservice;;PER;Mayobamba;;;;start;end;vollmer;2
 6000448;Cachi;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.8716;-73.996;Suficiente;Mapa historico;;PER;Cachi;;;;start;end;vollmer;2
 6000449;Colca;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.7125;-74.0335;Buena;Geoservice;;PER;Colca;;;;start;end;vollmer;2
 6000450;Quilla;1111;9999;Cangallo;Huamanga;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-13.6976;-74.0618;Suficiente;Geoservice;;PER;Quilla;;;;start;end;vollmer;2
@@ -11491,6 +11491,20 @@ NS de la Victoria Casa Fuerte de los Nadadores";;;;exact;end;navarro-noriega;4
 6000659;Asuncion;1111;9999;Huancavelica;Huancavelica;PER;Curato;s.d.;Parcialidad;Parroquia;No;Si;6000005;-12.7819;-74.9845;Buena;Geoservice;Asuncion;PER;Parroquia Asuncion;;Ascension;;start;end;vollmer;-1
 6000661;Huaylacucho;1111;9999;Huancavelica;Huancavelica;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-12.794;-74.9438;Buena;Geoservice;;PER;Huaylacucho;;;;start;end;vollmer;2
 6000662;Sacsamarca;1111;9999;Huancavelica;Huancavelica;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-12.8011;-74.9947;Buena;Geoservice;;PER;Sacsamarca;;Saccsamarca;;start;end;vollmer;2
+6000663;San Sebastian;1111;9999;Huancavelica;Huancavelica;PER;Curato;s.d.;Parcialidad;Parroquia;No;Si;6000005;-12.7882;-74.9762;Exacta;Geoservice;San Sebastian;PER;Parroquia San Sebastian;;;;start;end;vollmer;-1
+6000664;San Cristobal;1111;9999;Huancavelica;Huancavelica;PER;Curato;s.d.;Parcialidad;Parroquia;No;Si;6000005;-12.7811;-74.971;Buena;Geoservice;San Cristobal;PER;Parroquia San Cristobal;;;;start;end;vollmer;-1
+6000665;San Francisco;1111;9999;Huancavelica;Huancavelica;PER;Curato;s.d.;Parcialidad;Parroquia;No;Si;6000005;-12.7887;-74.9758;Exacta;Geoservice;San Francisco;PER;Parroquia San Francisco;;;;start;end;vollmer;-1
+6000666;Santa Ana;1111;9999;Huancavelica;Huancavelica;PER;Curato;s.d.;Parcialidad;Parroquia;No;Si;6000005;-12.7858;-74.9686;Buena;Geoservice;Santa Ana;PER;Parroquia Santa Ana;;;;start;end;vollmer;-1
+6000667;Santa Barbara;1111;9999;Huancavelica;Huancavelica;PER;s.d.;s.d.;Poblacion;Mineral;No;No;1000000;-12.8108;-74.9744;Buena;Geoservice;Santa Barbara;PER;Santa Barbara;;;Santa Barbara;start;end;vollmer;2
+6000668;Pampas;1111;9999;Tayacaja;Huancavelica;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-12.3989;-74.8659;Buena;Geoservice;Pampas;PER;San Pedro de Pampas;;;San Pedro;start;end;vollmer;4
+6000669;Colcabamba;1111;9999;Tayacaja;Huancavelica;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-12.4099;-74.6799;Buena;Geoservice;Colcabamba;PER;Colcabamba;;;;start;end;vollmer;3
+6000670;Huaribamba;1111;9999;Tayacaja;Huancavelica;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-12.2789;-74.938;Buena;Geoservice;Huaribamba;PER;Huaribamba;;;;start;end;vollmer;3
+6000671;Mayoc;1111;9999;Tayacaja;Huancavelica;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-12.8054;-74.3898;Buena;Geoservice;Mayoc;PER;Mayoc;;San Miguel de Mayoc;;start;end;vollmer;3
+6000672;Paucarbamba;1111;9999;Tayacaja;Huancavelica;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-12.5545;-74.5309;Buena;Geoservice;Paucarbamba;PER;Paucarbamba;;;;start;end;vollmer;3
+6000673;Acostambo;1111;9999;Tayacaja;Huancavelica;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-12.361;-75.0568;Buena;Geoservice;;PER;Acostambo;;;;start;end;vollmer;2
+6000674;Anchac;1111;9999;Tayacaja;Huancavelica;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-12.3535;-74.6931;No localizado;No localizado;;PER;Anchac;Anchi @;;;start;end;vollmer;3
+6000675;Anco;1111;9999;Tayacaja;Huancavelica;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-12.6537;-74.5943;Buena;Geoservice;;PER;Anco;;;;start;end;vollmer;2
+6000676;Ayari;1111;9999;Tayacaja;Huancavelica;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-12.6989;-74.5693;Suficiente;Geoservice;;PER;Ayari;;;;start;end;vollmer;2
 6000677;Ayaycocha;1111;9999;Tayacaja;Huancavelica;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-12.2581;-74.9151;No localizado;No localizado;;PER;Ayaycocha;Ayacocha @;;;start;end;vollmer;3
 6000678;Churcampa;1111;9999;Tayacaja;Huancavelica;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-12.7413;-74.3863;Buena;Geoservice;;PER;Churcampa;;;;start;end;vollmer;2
 6000679;Cosme;1111;9999;Tayacaja;Huancavelica;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-12.5736;-74.6561;Buena;Geoservice;;PER;Santa Clara Cosme;;;Santa Clara;start;end;vollmer;2
@@ -11580,124 +11594,6 @@ NS de la Victoria Casa Fuerte de los Nadadores";;;;exact;end;navarro-noriega;4
 6000760;Huacos;1111;9999;Canta;Lima;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-11.4186;-76.6019;Buena;Geoservice;;PER;Huacos;;;;start;end;vollmer;2
 6000761;Huaros;1111;9999;Canta;Lima;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-11.4058;-76.5769;Buena;Geoservice;;PER;Huaros;;;;start;end;vollmer;2
 6000762;Culluay;1111;9999;Canta;Lima;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-11.3167;-76.55;Suficiente;Geoservice;;PER;Culluay;;;;start;end;vollmer;2
-6000663;San Sebastian;1111;9999;Huancavelica;Huancavelica;PER;Curato;s.d.;Parcialidad;Parroquia;No;Si;6000005;-12.7882;-74.9762;Exacta;Geoservice;San Sebastian;PER;Parroquia San Sebastian;;;;start;end;vollmer;-1
-6000664;San Cristobal;1111;9999;Huancavelica;Huancavelica;PER;Curato;s.d.;Parcialidad;Parroquia;No;Si;6000005;-12.7811;-74.971;Buena;Geoservice;San Cristobal;PER;Parroquia San Cristobal;;;;start;end;vollmer;-1
-6000665;San Francisco;1111;9999;Huancavelica;Huancavelica;PER;Curato;s.d.;Parcialidad;Parroquia;No;Si;6000005;-12.7887;-74.9758;Exacta;Geoservice;San Francisco;PER;Parroquia San Francisco;;;;start;end;vollmer;-1
-6000666;Santa Ana;1111;9999;Huancavelica;Huancavelica;PER;Curato;s.d.;Parcialidad;Parroquia;No;Si;6000005;-12.7858;-74.9686;Buena;Geoservice;Santa Ana;PER;Parroquia Santa Ana;;;;start;end;vollmer;-1
-6000667;Santa Barbara;1111;9999;Huancavelica;Huancavelica;PER;s.d.;s.d.;Poblacion;Mineral;No;No;1000000;-12.8108;-74.9744;Buena;Geoservice;Santa Barbara;PER;Santa Barbara;;;Santa Barbara;start;end;vollmer;2
-6000668;Pampas;1111;9999;Tayacaja;Huancavelica;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-12.3989;-74.8659;Buena;Geoservice;Pampas;PER;San Pedro de Pampas;;;San Pedro;start;end;vollmer;4
-6000669;Colcabamba;1111;9999;Tayacaja;Huancavelica;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-12.4099;-74.6799;Buena;Geoservice;Colcabamba;PER;Colcabamba;;;;start;end;vollmer;3
-6000670;Huaribamba;1111;9999;Tayacaja;Huancavelica;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-12.2789;-74.938;Buena;Geoservice;Huaribamba;PER;Huaribamba;;;;start;end;vollmer;3
-6000671;Mayoc;1111;9999;Tayacaja;Huancavelica;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-12.8054;-74.3898;Buena;Geoservice;Mayoc;PER;Mayoc;;San Miguel de Mayoc;;start;end;vollmer;3
-6000672;Paucarbamba;1111;9999;Tayacaja;Huancavelica;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-12.5545;-74.5309;Buena;Geoservice;Paucarbamba;PER;Paucarbamba;;;;start;end;vollmer;3
-6000673;Acostambo;1111;9999;Tayacaja;Huancavelica;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-12.361;-75.0568;Buena;Geoservice;;PER;Acostambo;;;;start;end;vollmer;2
-6000674;Anchac;1111;9999;Tayacaja;Huancavelica;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-12.3535;-74.6931;No localizado;No localizado;;PER;Anchac;Anchi @;;;start;end;vollmer;3
-6000675;Anco;1111;9999;Tayacaja;Huancavelica;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-12.6537;-74.5943;Buena;Geoservice;;PER;Anco;;;;start;end;vollmer;2
-6000676;Ayari;1111;9999;Tayacaja;Huancavelica;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-12.6989;-74.5693;Suficiente;Geoservice;;PER;Ayari;;;;start;end;vollmer;2
-6001000;Cajamarquilla de Gorgor;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.5001;-77.0568;Buena;Geoservice;;PER;Cajamarquilla de Gorgor;;;;start;end;vollmer;2
-6001001;Caras;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.4368;-76.8727;No localizado;No localizado;;PER;Caras;;;;start;end;vollmer;3
-6001002;Carhuapampa;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.4667;-77.2333;Suficiente;Geoservice;;PER;Carhuapampa;;;;start;end;vollmer;2
-6001003;Conchao;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.7458;-76.8867;No localizado;No localizado;;PER;Conchao;;;;start;end;vollmer;3
-6001004;Huncapon;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.5486;-77.1142;Buena;Geoservice;;PER;Huncapon;;;;start;end;vollmer;2
-6001005;Machaca;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.4342;-77.3157;No localizado;No localizado;;PER;Machaca;;;;start;end;vollmer;3
-6001006;Malay;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.7263;-76.8693;Buena;Geoservice;;PER;Malay;Malsay @;;;start;end;vollmer;2
-6001007;Matara;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.2079;-77.157;Buena;Geoservice;;PER;Matara;;;;start;end;vollmer;2
-6001008;Nanis;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.379;-77.1291;Suficiente;Geoservice;;PER;Nanis;;;;start;end;vollmer;2
-6001009;Raclla;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.49;-77.4918;No localizado;No localizado;;PER;Raclla;;;;start;end;vollmer;3
-6001010;Roca;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.22;-77.1804;Buena;Geoservice;;PER;Roca;;;;start;end;vollmer;2
-6001011;Taucur;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.8556;-76.8;Buena;Geoservice;;PER;Taucur;Tausin @;;;start;end;vollmer;2
-6001012;Yarocaya;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.846;-77.0919;Buena;Geoservice;;PER;San Juan Yarocaya;Yarocaya @ Yarocaba;;San Juan;start;end;vollmer;2
-6001013;Huari del Rey;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.3482;-77.1709;Buena;Geoservice;Huari del Rey;PER;Santo Domingo Huari del Rey;;;Santo Domingo;start;end;vollmer;4
-6001014;Llapo;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.5144;-78.042;Buena;Geoservice;Llapo;PER;Llapo;;;;start;end;vollmer;3
-6001015;Tauca;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.4705;-78.0375;Buena;Geoservice;Tauca;PER;Tauca;;;;start;end;vollmer;3
-6001016;Cabana;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.3939;-78.008;Buena;Geoservice;Cabana;PER;Cabana;;;;start;end;vollmer;3
-6001017;Pallasca;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.2532;-77.999;Buena;Geoservice;Pallasca;PER;Pallasca;;;;start;end;vollmer;3
-6001018;Corongo;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.5698;-77.8976;Buena;Geoservice;Corongo;PER;Corongo;;;;start;end;vollmer;3
-6001019;Sihuas;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.5562;-77.6286;Buena;Geoservice;Sihuas;PER;Sihuas;;;;start;end;vollmer;3
-6001020;Pomabamba;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.8209;-77.4604;Buena;Geoservice;Pomabamba;PER;Pomabamba;;;;start;end;vollmer;3
-6001021;Chacas;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.1619;-77.3662;Buena;Geoservice;Chacas;PER;Chacas;;;;start;end;vollmer;3
-6001022;Piscobamba;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.8655;-77.3577;Buena;Geoservice;Piscobamba;PER;Piscobamba;;;;start;end;vollmer;3
-6001023;San Luis;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.0945;-77.3291;Buena;Geoservice;San Luis;PER;San Luis;;;San Luis;start;end;vollmer;3
-6001024;Chavin de Huantar;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.5928;-77.1769;Buena;Geoservice;Chavin de Huantar;PER;Chavin de Huantar;;;;start;end;vollmer;3
-6001025;San Marcos;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.523;-77.1567;Buena;Geoservice;San Marcos;PER;San Marcos Collanapincos;Collanapincos;;San Marcos;start;end;vollmer;3
-6001026;Llamellin;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.1013;-77.0168;Buena;Geoservice;Llamellin;PER;Llamellin;;;;start;end;vollmer;3
-6001027;Uco;1111;9999;Conchucos;Tarma;PER;Curato;OdeMerc;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.1889;-76.9289;Buena;Geoservice;Uco;PER;San Cristobal Uco;;;San Cristobal;start;end;vollmer;3
-6001028;Ancos;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.4898;-78.0935;Buena;Geoservice;;PER;Ancos;;;;start;end;vollmer;2
-6001029;Huandoval;1111;1710;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.3312;-77.9742;Buena;Geoservice;Huandoval;PER;Huandoval;;;;start;end;vollmer;3
-6001029;Huandoval;1711;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.3312;-77.9742;Buena;Geoservice;Cabana;PER;Huandoval;;;;not_after;end;vollmer;2
-6001030;Yupan;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.6157;-77.9689;Buena;Geoservice;;PER;Yupan;;;;start;end;vollmer;2
-6001031;Lacabamba;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.2619;-77.8993;Buena;Geoservice;;PER;Lacabamba;;;;start;end;vollmer;2
-6001032;Pampas;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.1967;-77.896;Buena;Geoservice;;PER;Pampas;;;;start;end;vollmer;2
-6001033;Conchucos;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.2681;-77.8531;Buena;Geoservice;;PER;Conchucos;;;;start;end;vollmer;2
-6001034;Huantar;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.4523;-77.1771;Buena;Geoservice;Chavin de Huantar;PER;San Gregorio Huantar;;;San Gregorio;start;end;vollmer;2
-6001035;Mirgas;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.0789;-77.0925;Buena;Geoservice;;PER;Mirgas;;;;start;end;vollmer;2
-6001036;Aczo;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.1551;-76.9906;Buena;Geoservice;;PER;Aczo;;;;start;end;vollmer;2
-6001037;Paucas;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.1537;-76.8998;Buena;Geoservice;;PER;Paucas;;;;start;end;vollmer;2
-6001038;Huachi;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.2008;-76.7868;Buena;Geoservice;;PER;Huachi;;Huacchis;;start;end;vollmer;2
-6001039;Rapayan;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.2036;-76.7576;Buena;Geoservice;;PER;Rapayan;;;;start;end;vollmer;2
-6001040;Huacachi;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.3167;-76.9395;Suficiente;Geoservice;Zinga;PER;Huacachi;;;;start;end;vollmer;2
-6001041;Yauquia;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.3849;-77.1703;Buena;Geoservice;;PER;Jauquia;San Juan Yaquia;;;start;end;vollmer;2
-6001042;San Cristobal;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.3778;-77.0583;Buena;Geoservice;San Marcos;PER;San Cristobal;;;San Cristobal;start;end;vollmer;2
-6001043;San Ildefonso;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.4096;-77.1003;Buena;Geoservice;San Marcos;PER;San Ildefonso;;;San Ildefonso;start;end;vollmer;2
-6001044;Siccican;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.3082;-77.1589;No localizado;No localizado;;PER;Siccican;;;;start;end;vollmer;3
-6001045;Yanas;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.16;-76.7999;Buena;Geoservice;;PER;Yanas;;;;start;end;vollmer;2
-6001046;Yunga;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.5209;-77.1274;No localizado;No localizado;San Marcos;PER;Yunga;Yungui;;;start;end;vollmer;3
-6001047;Pajaten;1767;1786;Hibitos;Trujillo;PER;Mision visita;OFM;Pueblo;Pueblo de indios;s.d.;No;1000000;-7.507;-77.3318;Suficiente;Mapa historico;;PER;Jesus de Pajaten;Ochanache @;;Jesus;ca;hgis;vollmer;2
-6001047;Pajaten;1787;1808;Hibitos;Trujillo;PER;Mision cabecera;OFM;Pueblo;Pueblo de indios;s.d.;No;1000000;-7.507;-77.3318;Suficiente;Mapa historico;;PER;Jesus de Pajaten;Ochanache @;;Jesus;ca;hgis;vollmer;3
-6001047;Pajaten;1111;1766;Hibitos;Trujillo;PER;Mision cabecera;OFM;Pueblo;Pueblo de indios;s.d.;No;1000000;-7.507;-77.3318;Suficiente;Mapa historico;;PER;Jesus de Pajaten;Ochanache @;;Jesus;start;hgis;vollmer;3
-6001048;San Buenaventura del Valle;1111;1808;Hibitos;Trujillo;PER;Mision cabecera;OFM;Pueblo;Pueblo de indios;s.d.;No;1000000;-7.5746;-76.8063;Suficiente;Mapa historico;;PER;San Buenaventura del Valle;;;San Buenaventura;start;hgis;vollmer;3
-6001049;Jesus de Monte Sion;1111;1808;Hibitos;Trujillo;PER;Mision cabecera;OFM;Pueblo;Pueblo de indios;s.d.;No;1000000;-7.6627;-76.7921;Suficiente;Mapa historico;;PER;Jesus de Monte Sion;;;Jesus;start;hgis;vollmer;3
-6001050;Pisano;1111;1766;Hibitos;Trujillo;PER;Mision;OFM;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.0154;-76.6531;Suficiente;Geoservice;;PER;Pisano;Pampa Hermosa @;;;start;hgis;vollmer;2
-6001050;Pisano;1787;1808;Hibitos;Trujillo;PER;Mision;OFM;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.0154;-76.6531;Suficiente;Geoservice;;PER;Pisano;Pampa Hermosa @;;;ca;hgis;vollmer;2
-6001050;Pisano;1767;1786;Hibitos;Trujillo;PER;Mision visita;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.0154;-76.6531;Suficiente;Geoservice;;PER;Pisano;Pampa Hermosa @;;;ca;hgis;vollmer;2
-6001051;Huacarachuco;1111;9999;Huamalies;Tarma;PER;Curato;OdeMerc;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.6059;-77.1487;Buena;Geoservice;Huacarachuco;PER;Huacarachuco;Huacrachuco;Huascrachuco;;start;end;vollmer;3
-6001052;Huacaybamba;1111;9999;Huamalies;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.0394;-76.9543;Buena;Geoservice;Huacaybamba;PER;Huacaybamba;;;;start;end;vollmer;3
-6001053;Llacta;1111;9999;Huamalies;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.5506;-76.8157;Buena;Geoservice;Llacta;PER;Llacta;;Llata;;start;end;vollmer;4
-6001054;Zinga;1111;9999;Huamalies;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.3872;-76.8129;Buena;Geoservice;Zinga;PER;Zinga;;Singa;;start;end;vollmer;3
-6001055;Pachas;1111;9999;Huamalies;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.7076;-76.7719;Suficiente;Geoservice;Pachas;PER;Pachas;;;;start;end;vollmer;3
-6001056;Chavin de Pariarca;1111;9999;Huamalies;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.4244;-76.7696;Buena;Geoservice;Chavin de Pariarca;PER;Chavin de Pariarca;;;;start;end;vollmer;3
-6001057;Baños;1111;9999;Huamalies;Tarma;PER;Curato;OdeMerc;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.0768;-76.7367;Buena;Geoservice;Baños;PER;Concepcion Baños;;Baños;Concepcion;start;end;vollmer;3
-6001058;Jesus;1111;9999;Huamalies;Tarma;PER;Curato;OdeMerc;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.0786;-76.6318;Suficiente;Geoservice;Jesus;PER;Jesus;Nocon;;;start;end;vollmer;3
-6001059;Rondobamba;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.0218;-76.981;Buena;Geoservice;;PER;San Francisco Rondobamba;Rundabamba @  @;;San Francisco;start;end;vollmer;2
-6001060;Puños;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.5;-76.885;Buena;Geoservice;;PER;Puños;;Puños;;start;end;vollmer;2
-6001061;Miraflores;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.4948;-76.8176;Suficiente;Geoservice;;PER;Miraflores;;Pampas de Flores;;start;end;vollmer;2
-6001062;Punchao;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.4632;-76.8191;Buena;Geoservice;;PER;Punchao;;;;start;end;vollmer;2
-6001063;Sillapata;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.7588;-76.7758;Suficiente;Geoservice;;PER;Sillapata;;;;start;end;vollmer;2
-6001064;Tantamayo;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.394;-76.7181;Buena;Geoservice;;PER;Tantamayo;;;;start;end;vollmer;2
-6001065;Chusquis;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.6777;-76.7051;Buena;Geoservice;;PER;Chusquis;Chuquis @;;;start;end;vollmer;2
-6001066;Marias;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.6073;-76.7041;Buena;Geoservice;;PER;Marias;;;;start;end;vollmer;2
-6001067;Rondos;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.984;-76.6885;Exacta;Geoservice;Baños;PER;Rondos;;;;start;end;vollmer;2
-6001068;Jivia;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.0238;-76.6779;Buena;Geoservice;;PER;Jivia;;;;start;end;vollmer;2
-6001069;Huancrin;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.9761;-76.6769;Buena;Geoservice;;PER;Huancrin;;Huarin;;start;end;vollmer;2
-6001070;Chupan;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.7478;-76.6487;Suficiente;Geoservice;;PER;Chupan;;;;start;end;vollmer;2
-6001071;Ovas;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.7949;-76.6661;Buena;Geoservice;;PER;Ovas;;Obas;;start;end;vollmer;2
-6001072;Cosma;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.9546;-76.6512;Suficiente;Geoservice;;PER;Cosma;;;;start;end;vollmer;2
-6001073;Cahuac;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.8539;-76.6316;Buena;Geoservice;;PER;Cahuac;Carhuac @  Cohuac @;;;start;end;vollmer;2
-6001074;Chavinillos;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.8596;-76.6086;Buena;Geoservice;;PER;Chavinillos;;;;start;end;vollmer;2
-6001075;Choras;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.9115;-76.6052;Buena;Geoservice;;PER;Choras;;;;start;end;vollmer;2
-6001076;Monzon;1111;1788;Huamalies;Tarma;PER;Mision;OFM;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.2797;-76.3957;Suficiente;Geoservice;;PER;San Francisco Monzon;Chicoplaya @;;San Francisco;start;end;vollmer;2
-6001076;Monzon;1789;9999;Huamalies;Tarma;PER;Anexo;Secular;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.2797;-76.3957;Suficiente;Geoservice;;PER;San Francisco Monzon;Chicoplaya @;;San Francisco;exact;end;vollmer;2
-6001077;Hacas;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.541;-76.7368;Buena;Geoservice;;PER;Hacas;;;;start;end;vollmer;2
-6001078;Huarigancha;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.9382;-77.0855;Interpolada;Mapa historico;;PER;Huarigancha;Marigancha @;;;start;end;vollmer;3
-6001079;Jican;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.2472;-76.72;Buena;Geoservice;;PER;Jican;;;;start;end;vollmer;2
-6001080;Llamos;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.6008;-77.1377;Buena;Geoservice;;PER;Llamos;;Yamos;;start;end;vollmer;2
-6001081;Llanas;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.7147;-76.7484;Buena;Geoservice;;PER;Llanas;;;;start;end;vollmer;2
-6001082;Quirin;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.7474;-77.217;Suficiente;Mapa historico;;PER;Quirin;;;;start;end;vollmer;2
-6001083;Quispas;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.6672;-76.7188;Buena;Geoservice;;PER;Quispas;;San Francisco de Quipas;;start;end;vollmer;2
-6001084;Huanuco;1543;9999;Huanuco;Tarma;PER;Curato;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;-9.9299;-76.2431;Buena;Geoservice;Huanuco;PER;Leon de Huanuco;;;;exact;end;vollmer;6
-6001084;Huanuco;1539;1541;Huanuco;Tarma;PER;Curato;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;-9.8752;-76.815;Exacta;Geoservice;Huanuco;PER;Leon de Huanuco;;;;exact;exact;vollmer;5
-6001085;Huacar;1111;9999;Huanuco;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.1613;-76.2346;Buena;Geoservice;Huacar;PER;San Miguel Huacar;;;San Miguel;start;end;vollmer;3
-6001086;Valle;1111;9999;Huanuco;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.8647;-76.1743;Suficiente;Geoservice;Valle;PER;Santa Maria del Valle;;;Santa Maria;start;end;vollmer;3
-6001087;Caulan;1111;9999;Huanuco;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.1315;-76.3993;Buena;Geoservice;;PER;Caulan;Chaulan @;;;start;end;vollmer;2
-6001088;Cayran;1111;9999;Huanuco;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.9811;-76.2845;Suficiente;Geoservice;;PER;Cayran;;Cairan;;start;end;vollmer;2
-6001089;Llacon;1111;9999;Huanuco;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.8073;-76.3069;Suficiente;Geoservice;;PER;Llacon;Placon @;;;start;end;vollmer;2
-6001090;Conchamarca;1111;9999;Huanuco;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.0359;-76.2177;Buena;Geoservice;;PER;Conchamarca;Cochamarca @;;;start;end;vollmer;2
-6001091;Ambo;1111;9999;Huanuco;Tarma;PER;s.d.;s.d.;Poblacion;Mineral;s.d.;No;1000000;-10.1296;-76.2051;Buena;Geoservice;;PER;Ambo;;;;start;end;vollmer;2
-6001092;Pachabamba;1111;9999;Huanuco;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.8533;-76.1964;Buena;Geoservice;;PER;Pachabamba;;;;start;end;vollmer;2
-6001093;Ñauza;1111;9999;Huanuco;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.0762;-76.2907;Suficiente;Geoservice;;PER;Ñauza;;Ñauza;;start;end;vollmer;2
-6001094;Churubamba;1111;9999;Huanuco;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.827;-76.136;Buena;Geoservice;;PER;Churubamba;;;;start;end;vollmer;2
-6001095;Cani;1111;9999;Huanuco;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.8875;-76.3844;Buena;Geoservice;;PER;Cani;;;;start;end;vollmer;2
-6001096;Pachacoto;1111;9999;Huanuco;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.8749;-76.2881;No localizado;No localizado;;PER;Pachacoto;;;;start;end;vollmer;3
 6000763;Carhua;1111;9999;Canta;Lima;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-11.5221;-76.647;Buena;Geoservice;;PER;Carhua;;;;start;end;vollmer;2
 6000764;Chasqui;1111;9999;Canta;Lima;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-11.4547;-76.5984;No localizado;No localizado;;PER;Chasqui;;;;start;end;vollmer;3
 6000765;Obragillo;1111;9999;Canta;Lima;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-11.4528;-76.6192;Buena;Geoservice;;PER;Obragillo;;;;start;end;vollmer;2
@@ -11940,6 +11836,110 @@ NS de la Victoria Casa Fuerte de los Nadadores";;;;exact;end;navarro-noriega;4
 6000997;Oyon;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.6688;-76.7721;Buena;Geoservice;;PER;Oyon;;;;start;end;vollmer;2
 6000998;Rapas;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.873;-76.7063;Buena;Geoservice;;PER;Rapas;;Rapaz;;start;end;vollmer;2
 6000999;Astobambas;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.479;-76.9946;Buena;Geoservice;;PER;Astobambas;;;;start;end;vollmer;2
+6001000;Cajamarquilla de Gorgor;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.5001;-77.0568;Buena;Geoservice;;PER;Cajamarquilla de Gorgor;;;;start;end;vollmer;2
+6001001;Caras;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.4368;-76.8727;No localizado;No localizado;;PER;Caras;;;;start;end;vollmer;3
+6001002;Carhuapampa;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.4667;-77.2333;Suficiente;Geoservice;;PER;Carhuapampa;;;;start;end;vollmer;2
+6001003;Conchao;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.7458;-76.8867;No localizado;No localizado;;PER;Conchao;;;;start;end;vollmer;3
+6001004;Huncapon;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.5486;-77.1142;Buena;Geoservice;;PER;Huncapon;;;;start;end;vollmer;2
+6001005;Machaca;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.4342;-77.3157;No localizado;No localizado;;PER;Machaca;;;;start;end;vollmer;3
+6001006;Malay;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.7263;-76.8693;Buena;Geoservice;;PER;Malay;Malsay @;;;start;end;vollmer;2
+6001007;Matara;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.2079;-77.157;Buena;Geoservice;;PER;Matara;;;;start;end;vollmer;2
+6001008;Nanis;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.379;-77.1291;Suficiente;Geoservice;;PER;Nanis;;;;start;end;vollmer;2
+6001009;Raclla;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.49;-77.4918;No localizado;No localizado;;PER;Raclla;;;;start;end;vollmer;3
+6001010;Roca;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.22;-77.1804;Buena;Geoservice;;PER;Roca;;;;start;end;vollmer;2
+6001011;Taucur;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.8556;-76.8;Buena;Geoservice;;PER;Taucur;Tausin @;;;start;end;vollmer;2
+6001012;Yarocaya;1111;9999;Cajatambo;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.846;-77.0919;Buena;Geoservice;;PER;San Juan Yarocaya;Yarocaya @ Yarocaba;;San Juan;start;end;vollmer;2
+6001013;Huari del Rey;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.3482;-77.1709;Buena;Geoservice;Huari del Rey;PER;Santo Domingo Huari del Rey;;;Santo Domingo;start;end;vollmer;4
+6001014;Llapo;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.5144;-78.042;Buena;Geoservice;Llapo;PER;Llapo;;;;start;end;vollmer;3
+6001015;Tauca;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.4705;-78.0375;Buena;Geoservice;Tauca;PER;Tauca;;;;start;end;vollmer;3
+6001016;Cabana;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.3939;-78.008;Buena;Geoservice;Cabana;PER;Cabana;;;;start;end;vollmer;3
+6001017;Pallasca;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.2532;-77.999;Buena;Geoservice;Pallasca;PER;Pallasca;;;;start;end;vollmer;3
+6001018;Corongo;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.5698;-77.8976;Buena;Geoservice;Corongo;PER;Corongo;;;;start;end;vollmer;3
+6001019;Sihuas;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.5562;-77.6286;Buena;Geoservice;Sihuas;PER;Sihuas;;;;start;end;vollmer;3
+6001020;Pomabamba;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.8209;-77.4604;Buena;Geoservice;Pomabamba;PER;Pomabamba;;;;start;end;vollmer;3
+6001021;Chacas;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.1619;-77.3662;Buena;Geoservice;Chacas;PER;Chacas;;;;start;end;vollmer;3
+6001022;Piscobamba;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.8655;-77.3577;Buena;Geoservice;Piscobamba;PER;Piscobamba;;;;start;end;vollmer;3
+6001023;San Luis;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.0945;-77.3291;Buena;Geoservice;San Luis;PER;San Luis;;;San Luis;start;end;vollmer;3
+6001024;Chavin de Huantar;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.5928;-77.1769;Buena;Geoservice;Chavin de Huantar;PER;Chavin de Huantar;;;;start;end;vollmer;3
+6001025;San Marcos;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.523;-77.1567;Buena;Geoservice;San Marcos;PER;San Marcos Collanapincos;Collanapincos;;San Marcos;start;end;vollmer;3
+6001026;Llamellin;1111;9999;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.1013;-77.0168;Buena;Geoservice;Llamellin;PER;Llamellin;;;;start;end;vollmer;3
+6001027;Uco;1111;9999;Conchucos;Tarma;PER;Curato;OdeMerc;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.1889;-76.9289;Buena;Geoservice;Uco;PER;San Cristobal Uco;;;San Cristobal;start;end;vollmer;3
+6001028;Ancos;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.4898;-78.0935;Buena;Geoservice;;PER;Ancos;;;;start;end;vollmer;2
+6001029;Huandoval;1111;1710;Conchucos;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.3312;-77.9742;Buena;Geoservice;Huandoval;PER;Huandoval;;;;start;end;vollmer;3
+6001029;Huandoval;1711;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.3312;-77.9742;Buena;Geoservice;Cabana;PER;Huandoval;;;;not_after;end;vollmer;2
+6001030;Yupan;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.6157;-77.9689;Buena;Geoservice;;PER;Yupan;;;;start;end;vollmer;2
+6001031;Lacabamba;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.2619;-77.8993;Buena;Geoservice;;PER;Lacabamba;;;;start;end;vollmer;2
+6001032;Pampas;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.1967;-77.896;Buena;Geoservice;;PER;Pampas;;;;start;end;vollmer;2
+6001033;Conchucos;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.2681;-77.8531;Buena;Geoservice;;PER;Conchucos;;;;start;end;vollmer;2
+6001034;Huantar;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.4523;-77.1771;Buena;Geoservice;Chavin de Huantar;PER;San Gregorio Huantar;;;San Gregorio;start;end;vollmer;2
+6001035;Mirgas;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.0789;-77.0925;Buena;Geoservice;;PER;Mirgas;;;;start;end;vollmer;2
+6001036;Aczo;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.1551;-76.9906;Buena;Geoservice;;PER;Aczo;;;;start;end;vollmer;2
+6001037;Paucas;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.1537;-76.8998;Buena;Geoservice;;PER;Paucas;;;;start;end;vollmer;2
+6001038;Huachi;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.2008;-76.7868;Buena;Geoservice;;PER;Huachi;;Huacchis;;start;end;vollmer;2
+6001039;Rapayan;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.2036;-76.7576;Buena;Geoservice;;PER;Rapayan;;;;start;end;vollmer;2
+6001040;Huacachi;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.3167;-76.9395;Suficiente;Geoservice;Zinga;PER;Huacachi;;;;start;end;vollmer;2
+6001041;Yauquia;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.3849;-77.1703;Buena;Geoservice;;PER;Jauquia;San Juan Yaquia;;;start;end;vollmer;2
+6001042;San Cristobal;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.3778;-77.0583;Buena;Geoservice;San Marcos;PER;San Cristobal;;;San Cristobal;start;end;vollmer;2
+6001043;San Ildefonso;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.4096;-77.1003;Buena;Geoservice;San Marcos;PER;San Ildefonso;;;San Ildefonso;start;end;vollmer;2
+6001044;Siccican;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.3082;-77.1589;No localizado;No localizado;;PER;Siccican;;;;start;end;vollmer;3
+6001045;Yanas;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.16;-76.7999;Buena;Geoservice;;PER;Yanas;;;;start;end;vollmer;2
+6001046;Yunga;1111;9999;Conchucos;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.5209;-77.1274;No localizado;No localizado;San Marcos;PER;Yunga;Yungui;;;start;end;vollmer;3
+6001047;Pajaten;1767;1786;Hibitos;Trujillo;PER;Mision visita;OFM;Pueblo;Pueblo de indios;s.d.;No;1000000;-7.507;-77.3318;Suficiente;Mapa historico;;PER;Jesus de Pajaten;Ochanache @;;Jesus;ca;hgis;vollmer;2
+6001047;Pajaten;1787;1808;Hibitos;Trujillo;PER;Mision cabecera;OFM;Pueblo;Pueblo de indios;s.d.;No;1000000;-7.507;-77.3318;Suficiente;Mapa historico;;PER;Jesus de Pajaten;Ochanache @;;Jesus;ca;hgis;vollmer;3
+6001047;Pajaten;1111;1766;Hibitos;Trujillo;PER;Mision cabecera;OFM;Pueblo;Pueblo de indios;s.d.;No;1000000;-7.507;-77.3318;Suficiente;Mapa historico;;PER;Jesus de Pajaten;Ochanache @;;Jesus;start;hgis;vollmer;3
+6001048;San Buenaventura del Valle;1111;1808;Hibitos;Trujillo;PER;Mision cabecera;OFM;Pueblo;Pueblo de indios;s.d.;No;1000000;-7.5746;-76.8063;Suficiente;Mapa historico;;PER;San Buenaventura del Valle;;;San Buenaventura;start;hgis;vollmer;3
+6001049;Jesus de Monte Sion;1111;1808;Hibitos;Trujillo;PER;Mision cabecera;OFM;Pueblo;Pueblo de indios;s.d.;No;1000000;-7.6627;-76.7921;Suficiente;Mapa historico;;PER;Jesus de Monte Sion;;;Jesus;start;hgis;vollmer;3
+6001050;Pisano;1111;1766;Hibitos;Trujillo;PER;Mision;OFM;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.0154;-76.6531;Suficiente;Geoservice;;PER;Pisano;Pampa Hermosa @;;;start;hgis;vollmer;2
+6001050;Pisano;1787;1808;Hibitos;Trujillo;PER;Mision;OFM;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.0154;-76.6531;Suficiente;Geoservice;;PER;Pisano;Pampa Hermosa @;;;ca;hgis;vollmer;2
+6001050;Pisano;1767;1786;Hibitos;Trujillo;PER;Mision visita;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.0154;-76.6531;Suficiente;Geoservice;;PER;Pisano;Pampa Hermosa @;;;ca;hgis;vollmer;2
+6001051;Huacarachuco;1111;9999;Huamalies;Tarma;PER;Curato;OdeMerc;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.6059;-77.1487;Buena;Geoservice;Huacarachuco;PER;Huacarachuco;Huacrachuco;Huascrachuco;;start;end;vollmer;3
+6001052;Huacaybamba;1111;9999;Huamalies;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.0394;-76.9543;Buena;Geoservice;Huacaybamba;PER;Huacaybamba;;;;start;end;vollmer;3
+6001053;Llacta;1111;9999;Huamalies;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.5506;-76.8157;Buena;Geoservice;Llacta;PER;Llacta;;Llata;;start;end;vollmer;4
+6001054;Zinga;1111;9999;Huamalies;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.3872;-76.8129;Buena;Geoservice;Zinga;PER;Zinga;;Singa;;start;end;vollmer;3
+6001055;Pachas;1111;9999;Huamalies;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.7076;-76.7719;Suficiente;Geoservice;Pachas;PER;Pachas;;;;start;end;vollmer;3
+6001056;Chavin de Pariarca;1111;9999;Huamalies;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.4244;-76.7696;Buena;Geoservice;Chavin de Pariarca;PER;Chavin de Pariarca;;;;start;end;vollmer;3
+6001057;Baños;1111;9999;Huamalies;Tarma;PER;Curato;OdeMerc;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.0768;-76.7367;Buena;Geoservice;Baños;PER;Concepcion Baños;;Baños;Concepcion;start;end;vollmer;3
+6001058;Jesus;1111;9999;Huamalies;Tarma;PER;Curato;OdeMerc;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.0786;-76.6318;Suficiente;Geoservice;Jesus;PER;Jesus;Nocon;;;start;end;vollmer;3
+6001059;Rondobamba;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.0218;-76.981;Buena;Geoservice;;PER;San Francisco Rondobamba;Rundabamba @  @;;San Francisco;start;end;vollmer;2
+6001060;Puños;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.5;-76.885;Buena;Geoservice;;PER;Puños;;Puños;;start;end;vollmer;2
+6001061;Miraflores;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.4948;-76.8176;Suficiente;Geoservice;;PER;Miraflores;;Pampas de Flores;;start;end;vollmer;2
+6001062;Punchao;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.4632;-76.8191;Buena;Geoservice;;PER;Punchao;;;;start;end;vollmer;2
+6001063;Sillapata;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.7588;-76.7758;Suficiente;Geoservice;;PER;Sillapata;;;;start;end;vollmer;2
+6001064;Tantamayo;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.394;-76.7181;Buena;Geoservice;;PER;Tantamayo;;;;start;end;vollmer;2
+6001065;Chusquis;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.6777;-76.7051;Buena;Geoservice;;PER;Chusquis;Chuquis @;;;start;end;vollmer;2
+6001066;Marias;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.6073;-76.7041;Buena;Geoservice;;PER;Marias;;;;start;end;vollmer;2
+6001067;Rondos;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.984;-76.6885;Exacta;Geoservice;Baños;PER;Rondos;;;;start;end;vollmer;2
+6001068;Jivia;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.0238;-76.6779;Buena;Geoservice;;PER;Jivia;;;;start;end;vollmer;2
+6001069;Huancrin;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.9761;-76.6769;Buena;Geoservice;;PER;Huancrin;;Huarin;;start;end;vollmer;2
+6001070;Chupan;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.7478;-76.6487;Suficiente;Geoservice;;PER;Chupan;;;;start;end;vollmer;2
+6001071;Ovas;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.7949;-76.6661;Buena;Geoservice;;PER;Ovas;;Obas;;start;end;vollmer;2
+6001072;Cosma;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.9546;-76.6512;Suficiente;Geoservice;;PER;Cosma;;;;start;end;vollmer;2
+6001073;Cahuac;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.8539;-76.6316;Buena;Geoservice;;PER;Cahuac;Carhuac @  Cohuac @;;;start;end;vollmer;2
+6001074;Chavinillos;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.8596;-76.6086;Buena;Geoservice;;PER;Chavinillos;;;;start;end;vollmer;2
+6001075;Choras;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.9115;-76.6052;Buena;Geoservice;;PER;Choras;;;;start;end;vollmer;2
+6001076;Monzon;1111;1788;Huamalies;Tarma;PER;Mision;OFM;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.2797;-76.3957;Suficiente;Geoservice;;PER;San Francisco Monzon;Chicoplaya @;;San Francisco;start;end;vollmer;2
+6001076;Monzon;1789;9999;Huamalies;Tarma;PER;Anexo;Secular;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.2797;-76.3957;Suficiente;Geoservice;;PER;San Francisco Monzon;Chicoplaya @;;San Francisco;exact;end;vollmer;2
+6001077;Hacas;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.541;-76.7368;Buena;Geoservice;;PER;Hacas;;;;start;end;vollmer;2
+6001078;Huarigancha;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.9382;-77.0855;Interpolada;Mapa historico;;PER;Huarigancha;Marigancha @;;;start;end;vollmer;3
+6001079;Jican;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.2472;-76.72;Buena;Geoservice;;PER;Jican;;;;start;end;vollmer;2
+6001080;Llamos;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.6008;-77.1377;Buena;Geoservice;;PER;Llamos;;Yamos;;start;end;vollmer;2
+6001081;Llanas;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.7147;-76.7484;Buena;Geoservice;;PER;Llanas;;;;start;end;vollmer;2
+6001082;Quirin;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.7474;-77.217;Suficiente;Mapa historico;;PER;Quirin;;;;start;end;vollmer;2
+6001083;Quispas;1111;9999;Huamalies;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.6672;-76.7188;Buena;Geoservice;;PER;Quispas;;San Francisco de Quipas;;start;end;vollmer;2
+6001084;Huanuco;1543;9999;Huanuco;Tarma;PER;Curato;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;-9.9299;-76.2431;Buena;Geoservice;Huanuco;PER;Leon de Huanuco;;;;exact;end;vollmer;6
+6001084;Huanuco;1539;1541;Huanuco;Tarma;PER;Curato;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;-9.8752;-76.815;Exacta;Geoservice;Huanuco;PER;Leon de Huanuco;;;;exact;exact;vollmer;5
+6001085;Huacar;1111;9999;Huanuco;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.1613;-76.2346;Buena;Geoservice;Huacar;PER;San Miguel Huacar;;;San Miguel;start;end;vollmer;3
+6001086;Valle;1111;9999;Huanuco;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.8647;-76.1743;Suficiente;Geoservice;Valle;PER;Santa Maria del Valle;;;Santa Maria;start;end;vollmer;3
+6001087;Caulan;1111;9999;Huanuco;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.1315;-76.3993;Buena;Geoservice;;PER;Caulan;Chaulan @;;;start;end;vollmer;2
+6001088;Cayran;1111;9999;Huanuco;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.9811;-76.2845;Suficiente;Geoservice;;PER;Cayran;;Cairan;;start;end;vollmer;2
+6001089;Llacon;1111;9999;Huanuco;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.8073;-76.3069;Suficiente;Geoservice;;PER;Llacon;Placon @;;;start;end;vollmer;2
+6001090;Conchamarca;1111;9999;Huanuco;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.0359;-76.2177;Buena;Geoservice;;PER;Conchamarca;Cochamarca @;;;start;end;vollmer;2
+6001091;Ambo;1111;9999;Huanuco;Tarma;PER;s.d.;s.d.;Poblacion;Mineral;s.d.;No;1000000;-10.1296;-76.2051;Buena;Geoservice;;PER;Ambo;;;;start;end;vollmer;2
+6001092;Pachabamba;1111;9999;Huanuco;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.8533;-76.1964;Buena;Geoservice;;PER;Pachabamba;;;;start;end;vollmer;2
+6001093;Ñauza;1111;9999;Huanuco;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-10.0762;-76.2907;Suficiente;Geoservice;;PER;Ñauza;;Ñauza;;start;end;vollmer;2
+6001094;Churubamba;1111;9999;Huanuco;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.827;-76.136;Buena;Geoservice;;PER;Churubamba;;;;start;end;vollmer;2
+6001095;Cani;1111;9999;Huanuco;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.8875;-76.3844;Buena;Geoservice;;PER;Cani;;;;start;end;vollmer;2
+6001096;Pachacoto;1111;9999;Huanuco;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.8749;-76.2881;No localizado;No localizado;;PER;Pachacoto;;;;start;end;vollmer;3
 6001097;Pumacucho;1111;9999;Huanuco;Tarma;PER;Anexo;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.8285;-76.2486;Suficiente;Geoservice;;PER;Pumacucho;Pumaccho @;;;start;end;vollmer;2
 6001098;Huaraz;1111;9999;Huaylas;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-9.5296;-77.5289;Buena;Geoservice;Huaraz;PER;San Sebastian Huaraz;;;San Sebastian;start;end;vollmer;4
 6001099;Macate;1111;9999;Huaylas;Tarma;PER;Curato;s.d.;Pueblo;Pueblo de indios;s.d.;No;1000000;-8.7609;-78.0606;Buena;Geoservice;Macate;PER;Macate;;;;start;end;vollmer;3
@@ -12944,7 +12944,7 @@ NS de la Victoria Casa Fuerte de los Nadadores";;;;exact;end;navarro-noriega;4
 7000362;La Mocha;1774;9999;Puchacai;Concepcion;CHL;Mision cabecera;OdeMerc;Pueblo;Pueblo de indios;s.d.;No;1000000;-36.8524;-73.0505;Buena;Geoservice;;CHL;La Mocha;La Mochita;;;ca;end;bueno;4
 7000363;Rere;1765;9999;Rere;Concepcion;CHL;Curato;s.d.;Villa;Villa;s.d.;No;1000000;-37.1319;-72.7272;Buena;Geoservice;Rere;CHL;San Luis Gonzaga de Rere;Estancia del Rey @  Buena Esperanza @;;San Luis Gonzaga;exact;end;goyeneche;5
 7000363;Rere;1721;1764;Rere;Concepcion;CHL;Mision;SJ;Fuerte;Fuerte;s.d.;No;1000000;-37.1319;-72.7272;Buena;Geoservice;Rere;CHL;Buena Esperanza de Rere;Estancia del Rey @  Buena Esperanza @;;;exact;exact;goyeneche;4
-7000364;Santa Juana;1765;9999;Arauco;Concepcion;CHL;Curato;s.d.;Villa;Doublette;s.d.;Si;7000492;-37.175;-72.9376;Buena;Geoservice;Santa Juana;CHL;Santa Juana;;;Santa Juana;exact;end;goyeneche;0
+7000364;Santa Juana;1765;9999;Arauco;Concepcion;CHL;Curato;s.d.;Dubleta;Dubleta;s.d.;Si;7000492;-37.175;-72.9376;Buena;Geoservice;Santa Juana;CHL;Santa Juana;;;Santa Juana;exact;end;goyeneche;0
 7000365;San Cristobal;1767;9999;Rere;Concepcion;CHL;Mision;OFM;Pueblo;Pueblo de indios;s.d.;No;1000000;-37.2308;-72.6536;Buena;Geoservice;San Cristobal;CHL;San Cristobal;;;San Cristobal;ca;end;goyeneche;3
 7000365;San Cristobal;1646;1766;Rere;Concepcion;CHL;Mision cabecera;SJ;Pueblo;Pueblo de indios;s.d.;No;1000000;-37.2308;-72.6536;Buena;Geoservice;San Cristobal;CHL;San Cristobal;;;San Cristobal;not_after;end;goyeneche;4
 7000366;Talcamavida;1757;9999;Rere;Concepcion;CHL;s.d.;s.d.;Villa;Villa;No;No;1000000;-37.1622;-72.9075;Buena;Geoservice;Santa Juana;CHL;San Rafael Talcamavida;;;San Rafael;exact;end;goyeneche;3
@@ -14068,8 +14068,8 @@ NS de la Victoria Casa Fuerte de los Nadadores";;;;exact;end;navarro-noriega;4
 9000033;Maldonado;1777;1783;Maldonado;Banda oriental;RPL;Curato;s.d.;Poblacion;Poblacion;s.d.;No;1000000;-34.9087;-54.9583;Buena;Geoservice;Maldonado;URY;San Fernando de Maldonado;;;San Fernando;exact;exact;capillas_castellanos;5
 9000033;Maldonado;1786;1808;Maldonado;Banda oriental;RPL;Curato;s.d.;Ciudad;Ciudad;Cabildo;No;1000000;-34.9087;-54.9583;Buena;Geoservice;Maldonado;URY;San Fernando de Maldonado;;;San Fernando;exact;hgis;capillas_castellanos;7
 9000034;San Jose;1783;1803;Montevideo;Banda oriental;RPL;s.d.;s.d.;Villa;Villa;No;No;1000000;-34.3373;-56.7135;Buena;Geoservice;;URY;Villa de San Jose;;San Jose de Mayo;;exact;exact;capillas_castellanos;3
-9000034;San Jose;1805;9999;Montevideo;Banda oriental;RPL;Curato;s.d.;Villa;Villa;s.d.;No;1000000;-34.3373;-56.7135;Buena;Geoservice;San Jose;URY;Villa de San Jose;;San Jose de Mayo;;exact;end;capillas_castellanos;4
 9000034;San Jose;1804;1804;Montevideo;Banda oriental;RPL;Curato;s.d.;Villa;Villa;No;No;1000000;-34.3373;-56.7135;Buena;Geoservice;San Jose;URY;Villa de San Jose;;San Jose de Mayo;;exact;exact;capillas_castellanos;4
+9000034;San Jose;1805;9999;Montevideo;Banda oriental;RPL;Curato;s.d.;Villa;Villa;s.d.;No;1000000;-34.3373;-56.7135;Buena;Geoservice;San Jose;URY;Villa de San Jose;;San Jose de Mayo;;exact;end;capillas_castellanos;4
 9000035;Santa Lucia;1781;9999;Montevideo;Banda oriental;RPL;Viceparroquia;s.d.;Poblacion;Villa;s.d.;No;1000000;-34.455;-56.3888;Buena;Geoservice;San Juan Bautista;URY;Villa de San Juan Bautista de Santa Lucia;San Juan Bautista;Santa Lucia;;exact;end;capillas_castellanos;4
 9000036;San Carlos;1777;9999;Maldonado;Banda oriental;RPL;Curato;s.d.;Poblacion;"""Pueblo""";s.d.;No;1000000;-34.792;-54.9204;Buena;Geoservice;San Carlos;URY;Villa de San Carlos;Maldonado chico @  Maldonado Nuevo @;;;exact;end;archivo-artigas;5
 9000036;San Carlos;1763;1776;Maldonado;Banda oriental;RPL;s.d.;s.d.;Poblacion;"""Pueblo""";s.d.;No;1000000;-34.792;-54.9204;Buena;Geoservice;San Carlos;URY;Villa de San Carlos;Maldonado chico @  Maldonado Nuevo @;;;exact;end;archivo-artigas;4
@@ -14224,8 +14224,8 @@ NS de la Victoria Casa Fuerte de los Nadadores";;;;exact;end;navarro-noriega;4
 9000122;Flores;1806;9999;Buenos Aires;Buenos Aires;RPL;Curato;s.d.;Poblacion;"""Pueblo""";No;No;1000000;-34.6282;-58.4636;Buena;Geoservice;Flores;ARG;San Jose Flores;;;San Jose;exact;end;parroquias-ba;4
 9000123;La Matanza;1780;9999;Buenos Aires;Buenos Aires;RPL;Curato;s.d.;Poblacion;"""Pueblo""";s.d.;No;1000000;-34.7499;-58.5844;Buena;Geoservice;Matanza;ARG;La Matanza;;Gregorio de Laferrere;;exact;end;parroquias-ba;4
 9000123;La Matanza;1111;1779;Buenos Aires;Buenos Aires;RPL;s.d.;s.d.;Poblacion;Poblacion;s.d.;No;1000000;-34.7499;-58.5844;Buena;Geoservice;Moron;ARG;La Matanza;;Gregorio de Laferrere;;start;exact;parroquias-ba;3
-9000124;San Vicente;1734;1779;Buenos Aires;Buenos Aires;RPL;s.d.;s.d.;Poblacion;"""Pueblo""";No;No;1000000;-35.0248;-58.424;Buena;Geoservice;;ARG;San Vicente;Laguna de la Reduccion @;San Vicente;San Vicente;exact;exact;parroquias-ba;3
 9000124;San Vicente;1780;1780;Buenos Aires;Buenos Aires;RPL;s.d.;s.d.;Poblacion;"""Pueblo""";s.d.;No;1000000;-35.0248;-58.424;Buena;Geoservice;;ARG;San Vicente;Laguna de la Reduccion @;San Vicente;San Vicente;exact;end;parroquias-ba;3
+9000124;San Vicente;1734;1779;Buenos Aires;Buenos Aires;RPL;s.d.;s.d.;Poblacion;"""Pueblo""";No;No;1000000;-35.0248;-58.424;Buena;Geoservice;;ARG;San Vicente;Laguna de la Reduccion @;San Vicente;San Vicente;exact;exact;parroquias-ba;3
 9000124;San Vicente;1781;9999;Buenos Aires;Buenos Aires;RPL;Curato;s.d.;Poblacion;"""Pueblo""";s.d.;No;1000000;-35.0248;-58.424;Buena;Geoservice;Laguna;ARG;San Vicente;Laguna de la Reduccion @;San Vicente;San Vicente;exact;end;parroquias-ba;4
 9000125;Magdalena;1780;9999;Buenos Aires;Buenos Aires;RPL;Curato;s.d.;Poblacion;"""Pueblo""";No;No;1000000;-35.0783;-57.515;Buena;Geoservice;Magdalena;ARG;Magdalena;;;;exact;end;parroquias-ba;4
 9000126;Pergamino;1626;1773;Buenos Aires;Buenos Aires;RPL;s.d.;s.d.;Localidad;Paraje;s.d.;No;1000000;-33.8963;-60.5711;Buena;Geoservice;Arrecifes;ARG;Pergamino;;;;not_after;exact;parroquias-ba;2
@@ -14234,8 +14234,8 @@ NS de la Victoria Casa Fuerte de los Nadadores";;;;exact;end;navarro-noriega;4
 9000127;Pilar;1780;9999;Lujan;Buenos Aires;RPL;Curato;s.d.;Poblacion;"""Pueblo""";s.d.;No;1000000;-34.4571;-58.9142;Buena;Geoservice;Lujan;ARG;Pilar;;;;exact;end;parroquias-ba;4
 9000127;Pilar;1745;1779;Lujan;Buenos Aires;RPL;s.d.;s.d.;Poblacion;"""Pueblo""";No;No;1000000;-34.4571;-58.9142;Buena;Geoservice;Lujan;ARG;Pilar;;;;exact;exact;parroquias-ba;3
 9000128;San Fernando;1806;9999;Buenos Aires;Buenos Aires;RPL;Curato;s.d.;Villa;Villa;s.d.;No;1000000;-34.4472;-58.5702;Buena;Geoservice;San Fernando;ARG;Villa de San Fernando;;;;exact;end;parroquias-ba;4
-9000129;San Nicolas;1748;1778;Buenos Aires;Buenos Aires;RPL;Curato;s.d.;Poblacion;"""Pueblo""";No;No;1000000;-33.3374;-60.2193;Buena;Geoservice;Arroyos;ARG;San Nicolas;San Vicente Ferrer @;;San Nicolas;exact;exact;parroquias-ba;4
 9000129;San Nicolas;1779;1779;Buenos Aires;Buenos Aires;RPL;Curato;s.d.;Poblacion;"""Pueblo""";s.d.;No;1000000;-33.3374;-60.2193;Buena;Geoservice;Arroyos;ARG;San Nicolas;San Vicente Ferrer @;;San Nicolas;exact;end;parroquias-ba;4
+9000129;San Nicolas;1748;1778;Buenos Aires;Buenos Aires;RPL;Curato;s.d.;Poblacion;"""Pueblo""";No;No;1000000;-33.3374;-60.2193;Buena;Geoservice;Arroyos;ARG;San Nicolas;San Vicente Ferrer @;;San Nicolas;exact;exact;parroquias-ba;4
 9000129;San Nicolas;1780;9999;Buenos Aires;Buenos Aires;RPL;Curato;s.d.;Poblacion;"""Pueblo""";s.d.;No;1000000;-33.3374;-60.2193;Buena;Geoservice;;ARG;San Nicolas;San Vicente Ferrer @;;San Nicolas;exact;end;parroquias-ba;4
 9000130;San Pedro;1780;9999;Buenos Aires;Buenos Aires;RPL;Curato;s.d.;Poblacion;"""Pueblo""";s.d.;No;1000000;-33.6759;-59.6628;Buena;Geoservice;San Pedro;ARG;San Pedro;Rincon de San Pedro;;San Pedro;exact;end;parroquias-ba;4
 9000130;San Pedro;1748;1779;Buenos Aires;Buenos Aires;RPL;s.d.;s.d.;Poblacion;"""Pueblo""";No;No;1000000;-33.6759;-59.6628;Buena;Geoservice;Arrecifes;ARG;San Pedro;Rincon de San Pedro;;San Pedro;exact;exact;parroquias-ba;3
