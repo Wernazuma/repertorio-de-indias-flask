@@ -66,30 +66,135 @@
         if (pop) pop.parentNode.removeChild(pop);
       }
     });
+
+    // Tabs (pages with tabs of their own redefine this with the same effect).
+    function openTab(evt, tabName) {
+      document.querySelectorAll('.tabcontent').forEach(function (d) { d.style.display = 'none'; });
+      document.querySelectorAll('.tablinks').forEach(function (b) { b.classList.remove('active'); });
+      document.getElementById(tabName).style.display = 'block';
+      evt.currentTarget.classList.add('active');
+    }
+
+    // "Suggestions / Discussion" tab: fetched when first opened, so that neither
+    // the log nor Cloudflare's script is requested for every page view.
+    (function () {
+      var FAILED = {{ t('disc_failed')|tojson }}, widget = null;
+      function drawTurnstile(box) {
+        widget = window.turnstile.render(box, { sitekey: box.getAttribute('data-sitekey'), theme: 'auto' });
+      }
+      function fill(pane, html) {
+        pane.innerHTML = html;
+        widget = null;
+        var box = pane.querySelector('.disc-turnstile');
+        if (box) {
+          if (window.turnstile) { drawTurnstile(box); }
+          else {
+            var s = document.createElement('script');
+            s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+            s.onload = function () { drawTurnstile(box); };
+            document.head.appendChild(s);
+          }
+        }
+        var form = pane.querySelector('.disc-form');
+        if (form) form.addEventListener('submit', function (e) { e.preventDefault(); send(pane, form); });
+      }
+      function send(pane, form) {
+        var btn = form.querySelector('button[type=submit]'), msg = form.querySelector('.disc-msg');
+        function fail(text) {
+          msg.textContent = text; msg.hidden = false; btn.disabled = false;
+          if (widget !== null && window.turnstile) window.turnstile.reset(widget);
+        }
+        btn.disabled = true; msg.hidden = true;
+        fetch(form.action, { method: 'POST', body: new FormData(form) })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function (d) {
+            if (!d.ok) return fail(d.message);
+            fill(pane, d.html);
+            pane.scrollIntoView({ block: 'nearest' });
+          })
+          .catch(function () { fail(FAILED); });
+      }
+      document.addEventListener('click', function (e) {
+        var pane = document.getElementById('Discusion');
+        if (!pane || pane.dataset.loaded || !e.target.closest('.tablinks') || pane.style.display === 'none') return;
+        pane.dataset.loaded = '1';
+        fetch(pane.dataset.src)
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+          .then(function (html) { fill(pane, html); })
+          .catch(function () {
+            delete pane.dataset.loaded;         // opening the tab again retries
+            pane.innerHTML = '<p class="disc-note"></p>';
+            pane.firstChild.textContent = FAILED;
+          });
+      });
+    })();
   </script>
   <style>
+    /* Encyclopedia text a little smaller than the rest of the site; the small
+       elements below are scaled up in turn so that they stay legible. */
+    .enc-central { font-size:.87em; }
     /* Small "suggest / correct" buttons placed inside detail-page sections. */
-    .suggest-btn { display:inline-block; font-size:.76em; padding:.18rem .55rem; margin-top:.5rem;
+    .suggest-btn { display:inline-block; font-size:.88em; padding:.18rem .55rem; margin-top:.5rem;
       border:1px solid var(--border,#ccc); border-radius:6px; text-decoration:none;
       color:var(--accent,#2b4b68); background:var(--surface-2,rgba(0,0,0,.03)); white-space:nowrap; }
     button.suggest-btn { font-family:inherit; cursor:pointer; }
     /* Year + download button on the territory pages */
     .year-dl { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .6rem; margin:0 0 .7rem; }
-    .year-dl label { font-size:.85em; margin:0; }
+    .year-dl label { font-size:1em; margin:0; }
     .year-dl input[type="number"] { width:7.5rem; max-width:none; box-sizing:border-box; margin:0; padding:.2rem .4rem; }
     .year-dl .suggest-btn { margin-top:0; }
     .year-dl select { max-width:12rem; margin:0; padding:.2rem .4rem; font-size:1em; }
     .infobox[hidden] { display:none; }
+    /* Invitation to contribute: small, set apart from the data by colour */
+    .collab-box { margin-top:1rem; padding:.5rem .7rem .6rem; font-size:.82em; line-height:1.4;
+      border:1px dashed var(--accent-2,#b06f2f); border-left:4px solid var(--accent-2,#b06f2f); border-radius:6px;
+      background:color-mix(in srgb, var(--accent-2,#b06f2f) 10%, var(--surface,#fff)); color:var(--ink,#222); }
+    .collab-box .suggest-btn { font-size:.95em; background:var(--surface,#fff); }
     /* Map of the territory's shape; own stacking level so it stays below menus */
     .shape-map { flex:0 0 100%; height:260px; border:1px solid var(--border,#ccc); border-radius:6px;
       position:relative; z-index:0; }
-    .shape-note { flex:0 0 100%; margin:0; font-size:.8em; }
+    .shape-note { flex:0 0 100%; margin:0; font-size:.92em; }
     .shape-note:empty { display:none; }
     .suggest-btn:hover { border-color:var(--accent,#2b4b68); }
+    /* Buttons that invite a contribution, in the colours of .collab-box (downloads keep the plain look) */
+    .collab-btn { border:1px dashed var(--accent-2,#b06f2f); color:var(--ink,#222);
+      background:color-mix(in srgb, var(--accent-2,#b06f2f) 10%, var(--surface,#fff)); }
+    .collab-btn:hover { border-style:solid; border-color:var(--accent-2,#b06f2f); }
+    /* Suggestions / Discussion tab */
+    .disc-box { max-width:44rem; font-size:.92em; }
+    .disc-form { max-width:none; }
+    .disc-form label { display:block; margin:.5rem 0 .15rem; font-weight:600; }
+    .disc-form .hint { font-weight:400; font-size:.9em; color:var(--muted,#777); }
+    .disc-form input:not([type=hidden]), .disc-form textarea { width:100%; box-sizing:border-box; font:inherit; }
+    .disc-form textarea { padding:.4rem .5rem; border:1px solid var(--border,#ccc); border-radius:6px; background:var(--surface,#fff); color:var(--ink,#222); }
+    .disc-contact { display:flex; flex-wrap:wrap; gap:0 1rem; }
+    .disc-contact > div { flex:1 1 14rem; min-width:0; }
+    .disc-hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+    .disc-turnstile { margin:.6rem 0; min-height:65px; }
+    .disc-msg { padding:.45rem .7rem; border-left:3px solid #c0563a; border-radius:6px; background:var(--surface-2,rgba(0,0,0,.03)); }
+    .disc-msg.ok { border-left-color:#3f9b63; }
+    .disc-note { color:var(--muted,#777); }
+    .disc-log { list-style:none; margin:1rem 0 0; padding:0; max-width:44rem; }
+    .disc-entry { margin:0 0 .7rem; padding:.55rem .8rem; border:1px solid var(--border,#ccc); border-radius:6px;
+      background:var(--surface,#fff); color:var(--ink,#222); overflow-wrap:anywhere; }
+    .disc-head { margin:0 0 .3rem; }
+    .disc-kind { display:inline-block; margin-left:.4rem; padding:0 .5rem; font-size:.85em; border:1px solid var(--border,#ccc); border-radius:999px; }
+    .disc-comment .disc-kind { border-color:var(--accent-2,#b06f2f); }
+    .disc-entry dl { display:grid; grid-template-columns:max-content 1fr; gap:.1rem .8rem; margin:0 0 .3rem; }
+    .disc-entry dt { color:var(--muted,#777); }
+    .disc-entry dd { margin:0; }
+    .disc-text { margin:0; white-space:pre-line; }
 
-    /* Identifier line under detail-page headings ("Indias-ID: ..."): 4pt
-       smaller than the heading and muted. */
-    .enc-id { font-size:calc(1em - 4pt); color:var(--muted,#777); }
+    /* Name and Indias-ID of the record: two boxes side by side above the tabs */
+    .enc-ident { display:flex; flex-wrap:wrap; align-items:stretch; gap:.5rem; margin:0 0 .8rem; }
+    .enc-ident-name, .enc-ident-id { font-family:var(--serif); font-size:1.15em; font-weight:600; line-height:1.25;
+      padding:.4rem .8rem; border:1px solid var(--accent,#2b4b68); border-radius:6px; overflow-wrap:anywhere; }
+    .enc-ident-name { background:var(--surface,#fff); color:var(--ink,#222); }
+    .enc-cite { margin:0 0 .8rem; font-size:.92em; }
+    .enc-cite > summary { cursor:pointer; width:fit-content; color:var(--accent,#2b4b68); font-weight:600; }
+    .enc-cite > p { margin:.35rem 0 0; padding:.5rem .8rem; background:var(--surface,#fff); color:var(--ink,#222);
+      border:1px solid var(--border,#ccc); border-radius:6px; overflow-wrap:anywhere; }
+    .enc-ident-id { background:var(--accent,#2b4b68); color:var(--accent-ink,#fff); }
 
     /* "More" raw-row popup. Lives here (not in style.css) because the
        encyclopedia loads the app-level /static/style.css, which lacked these

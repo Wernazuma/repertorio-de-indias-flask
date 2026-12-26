@@ -61,6 +61,7 @@
   <form class="sf-form" method="post" enctype="multipart/form-data"
         action="{{ url_for('enciclopedia.territory_oficiales_lista', territory_id=entity_id) }}">
     {{ contact() }}
+    {% include '_public_name.html' %}
 
     <label>{{ t('oflist_file_label') }} *
       <span class="hint">— <code class="fname">{{ _fname }}</code></span></label>

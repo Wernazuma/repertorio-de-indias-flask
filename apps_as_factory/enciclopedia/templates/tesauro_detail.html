@@ -48,6 +48,12 @@
   <h1>{{ page.label }}</h1>
   <p class="tesauro-id">ID:{{ page.id }}{% if page.alt_labels %} · {{ page.alt_labels | join(' · ') }}{% endif %}</p>
 
+<div class="tab">
+  <button class="tablinks active" onclick="openTab(event, 'Entrada')">{{ t('disc_tab_entry') }}</button>
+  <button class="tablinks" onclick="openTab(event, 'Discusion')">{{ t('disc_tab') }}</button>
+</div>
+
+<div id="Entrada" class="tabcontent" style="display:block;">
   <div class="tesauro-meta">
     <dl>
       {% if page.categories %}
@@ -62,12 +68,12 @@
   </div>
 
   <p class="tesauro-suggest">
-    <a class="suggest-btn" target="_blank" rel="noopener"
+    <a class="suggest-btn collab-btn" target="_blank" rel="noopener"
        href="{{ url_for('enciclopedia.tesauro_suggest', term_id=page.id, kind='te_change') }}">{{ t('sug_btn_change') }}</a>
-    <a class="suggest-btn" target="_blank" rel="noopener"
+    <a class="suggest-btn collab-btn" target="_blank" rel="noopener"
        href="{{ url_for('enciclopedia.tesauro_suggest', term_id=page.id, kind='te_source') }}">{{ t('sug_btn_biblio') }}</a>
     {% if not page.sections %}
-    <a class="suggest-btn" target="_blank" rel="noopener"
+    <a class="suggest-btn collab-btn" target="_blank" rel="noopener"
        href="{{ url_for('enciclopedia.tesauro_suggest', term_id=page.id, kind='te_claim') }}">{{ t('sug_btn_claim') }}</a>
     {% endif %}
   </p>
@@ -109,6 +115,9 @@
     </ul>
   </section>
   {% endif %}
+</div>
+
+{% with disc_scope='term', disc_id=page.id %}{% include '_discussion_tab.html' %}{% endwith %}
 {% endif %}
 {% endblock %}
 

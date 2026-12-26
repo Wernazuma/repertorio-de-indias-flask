@@ -49,9 +49,19 @@ def _request(method, path, payload=None, token=None):
         'User-Agent': 'arca-suggestions',
         'Content-Type': 'application/json',
     })
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        body = resp.read().decode('utf-8')
-        return resp.status, (json.loads(body) if body else {})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            body = resp.read().decode('utf-8')
+            return resp.status, (json.loads(body) if body else {})
+    except urllib.error.HTTPError as e:
+        # Callers fail soft, so leave a trace of the causes only the owner can fix.
+        if e.code == 401:
+            current_app.logger.error('GitHub rejects the token (expired or revoked?): %s %s',
+                                     method, path)
+        elif e.code == 403:
+            current_app.logger.error('GitHub refuses %s %s (missing permission or rate limit)',
+                                     method, path)
+        raise
 
 
 def _ensure_label(name):

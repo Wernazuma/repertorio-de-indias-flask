@@ -40,10 +40,8 @@
   }
 
   function formatDate(date) {
-    const day = date.getDate();
-    const month = date.toLocaleString('en-GB', { month: 'long' });
-    const year = date.getFullYear();
-    return `${day} ${month} ${year}`;
+    return date.toLocaleDateString({{ ('en-GB' if lang == 'en' else 'es')|tojson }},
+      { day: 'numeric', month: 'long', year: 'numeric' });
   }
   function setDynamicContent() {
     const currentDate = new Date();
@@ -70,6 +68,7 @@
   <button class="tablinks" onclick="openTab(event, 'Data')">{{ t('tab_data') }}</button>
   <button class="tablinks" onclick="openTab(event, 'Fuentes')">{{ t('resources_sources') }}</button>
   <button class="tablinks" onclick="openTab(event, 'Citar')">{{ t('tab_cite') }}</button>
+  <button class="tablinks" onclick="openTab(event, 'Discusion')">{{ t('disc_tab') }}</button>
 </div>
 
 <div id="Informacion" class="tabcontent" style="display:none;">
@@ -139,11 +138,13 @@
     <h3>{{ t('how_to_cite_resource') }}</h3>
     <p>
       "{{ inst.Label }} ({{ inst.InstID }})",
-      Werner Stangl (ed.), Compendio digital de Indias.
+      Werner Stangl (ed.), Repertorio geográfico e histórico de las Indias.
       <span id="url"></span> {{ t('retrieved') }} <span id="datetime"></span>
     </p>
   </div>
 </div>
+
+{% with disc_scope='institution', disc_id=inst.InstID %}{% include '_discussion_tab.html' %}{% endwith %}
 {% endblock %}
 
 {% block right_block %}{% endblock %}

@@ -37,10 +37,8 @@
     evt.currentTarget.className += " active";
   }
   function formatDate(date) {
-    const day = date.getDate();
-    const month = date.toLocaleString('en-GB', { month: 'long' });
-    const year = date.getFullYear();
-    return `${day} ${month} ${year}`;
+    return date.toLocaleDateString({{ ('en-GB' if lang == 'en' else 'es')|tojson }},
+      { day: 'numeric', month: 'long', year: 'numeric' });
   }
   function setDynamicContent() {
     const currentDate = new Date();
@@ -60,30 +58,29 @@
     if (def) def.click();
   });
 </script>
-<style>
-  .suggest-btn { display:inline-block; font-size:.76em; padding:.18rem .55rem; margin-top:.5rem;
-    border:1px solid var(--border,#ccc); border-radius:6px; text-decoration:none;
-    color:var(--accent,#2b4b68); background:var(--surface-2,rgba(0,0,0,.03)); white-space:nowrap; }
-  .suggest-btn:hover { border-color:var(--accent,#2b4b68); }
-</style>
 {% endblock %}
 
 {% block enc_content %}
-{# Entity heading shown at the top of every tab; the tab's own title sits below it as a subheading. #}
-{% macro entity_heading() %}
-  <h1>{{ people.NOM_entero }}
-    <span style="font-weight:400; color:var(--muted,#777); font-size:var(--step-0);">persIndias{{ people.OficialID }}</span>
-  </h1>
-{% endmacro %}
+{# What the page is about, above the tabs so that it shows with every tab. #}
+<div class="enc-ident">
+  <h1 class="enc-ident-name">{{ people.NOM_entero }}</h1>
+  <span class="enc-ident-id">{{ t('indias_id') }}: persIndias{{ people.OficialID }}</span>
+</div>
+<details class="enc-cite">
+  <summary>{{ t('tab_cite') }}</summary>
+  <p>
+    "{{ people.NOM_entero }} (persIndias{{ people.OficialID }})",
+    Werner Stangl (ed.), Repertorio geográfico e histórico de las Indias.
+    <span id="url"></span> {{ t('retrieved') }} <span id="datetime"></span>
+  </p>
+</details>
 <div class="tab">
   <button class="tablinks" onclick="openTab(event, 'Informacion')" id="defaultOpen">{{ t('td_tab_info') }}</button>
   <button class="tablinks" onclick="openTab(event, 'Biografia')">{{ t('tab_biography') }}</button>
-  <button class="tablinks" onclick="openTab(event, 'Citar')">{{ t('tab_cite') }}</button>
+  <button class="tablinks" onclick="openTab(event, 'Discusion')">{{ t('disc_tab') }}</button>
 </div>
 
 <div id="Informacion" class="tabcontent" style="display:none;">
-  {{ entity_heading() }}
-
   <div class="infobox-grid">
     <div class="infobox">
       <h3>{{ t('pp_biographical_data') }}</h3>
@@ -131,7 +128,7 @@
            style="font-size: small;">{{ t('more') }}</a><br/>
       {% endif %}
 
-      <a class="suggest-btn" target="_blank" rel="noopener"
+      <a class="suggest-btn collab-btn" target="_blank" rel="noopener"
          href="{{ url_for('enciclopedia.people_suggest', OficialID=people.OficialID, kind='bio') }}">{{ t('suggest_btn_bio') }}</a>
 
       <hr/>
@@ -142,7 +139,7 @@
           <a href="{{ o.prefixurl }}{{ o.foreignkey }}{{ o.suffixurl }}">{{ o.foreignkey }}</a><br/>
         {% endif %}
       {% endfor %}
-      <a class="suggest-btn" target="_blank" rel="noopener"
+      <a class="suggest-btn collab-btn" target="_blank" rel="noopener"
          href="{{ url_for('enciclopedia.people_suggest', OficialID=people.OficialID, kind='link') }}">{{ t('suggest_btn_link') }}</a>
     </div>
   </div>
@@ -158,29 +155,17 @@
            onclick='showRawRow(event, {{ o._more|tojson }}, {{ o.entidad_nombre|tojson }})'
            style="font-size: small;">{{ t('more') }}</a>{% endif %}<br/>
       {% endfor %}
-      <a class="suggest-btn" target="_blank" rel="noopener"
+      <a class="suggest-btn collab-btn" target="_blank" rel="noopener"
          href="{{ url_for('enciclopedia.people_suggest', OficialID=people.OficialID, kind='office') }}">{{ t('suggest_btn_office') }}</a>
     </div>
   </div>
 </div>
 
 <div id="Biografia" class="tabcontent" style="display:none;">
-  {{ entity_heading() }}
   <h2>{{ t('tab_biography') }}</h2>
 </div>
 
-<div id="Citar" class="tabcontent" style="display:none;">
-  {{ entity_heading() }}
-  <h2>{{ t('tab_cite') }}</h2>
-  <div id="citeme">
-    <h3>{{ t('how_to_cite_resource') }}</h3>
-    <p>
-      "{{ people.NOM_entero }} (persIndias{{ people.OficialID }})",
-      Werner Stangl (ed.), Compendio digital de Indias.
-      <span id="url"></span> {{ t('retrieved') }} <span id="datetime"></span>
-    </p>
-  </div>
-</div>
+{% with disc_scope='people', disc_id='persIndias' ~ people.OficialID %}{% include '_discussion_tab.html' %}{% endwith %}
 {% endblock %}
 
 {% block right_block %}{% endblock %}

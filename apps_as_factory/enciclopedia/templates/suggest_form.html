@@ -57,6 +57,7 @@
   <form class="sf-form" method="post"
         action="{{ url_for('enciclopedia.people_suggest', OficialID=people.OficialID, kind=kind) }}">
     {{ contact() }}
+    {% include '_public_name.html' %}
 
     {% if kind == 'link' %}
       <label>{{ t('suggest_link') }} *</label>

@@ -1,0 +1,6 @@
+{# Pane of the "Suggestions / Discussion" tab. Needs disc_scope and disc_id. Its
+   contents are fetched when the tab is first opened (script in enc_base.html). #}
+<div id="Discusion" class="tabcontent" style="display:none;"
+     data-src="{{ url_for('enciclopedia.discussion', scope=disc_scope, entity_id=disc_id) }}">
+  <p class="disc-note">{{ t('disc_loading') }}</p>
+</div>

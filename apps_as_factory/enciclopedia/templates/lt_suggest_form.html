@@ -70,6 +70,7 @@
   <form class="sf-form" method="post"
         action="{{ form_action }}">
     {{ contact() }}
+    {% include '_public_name.html' %}
 
     {% if source_classes %}
       {# The related place / territory comes from the page; shown, not editable. #}
@@ -183,6 +184,8 @@
           <option value="">{{ t('sug_category_pick') }}</option>
           {% for c in place_categories %}<option value="{{ c[0] }}">{{ c[2] if lang == 'en' else c[1] }}</option>{% endfor %}
         </select>
+      {% elif col == 'fundacion' %}
+        <input type="text" name="{{ col }}" maxlength="4" inputmode="numeric" pattern="[0-9]{4}"{% if req %} required{% endif %}>
       {% elif col == 'Fuente' %}
         <textarea name="{{ col }}" maxlength="600" rows="2"{% if req %} required{% endif %}></textarea>
       {% else %}

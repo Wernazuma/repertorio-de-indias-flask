@@ -1,0 +1,54 @@
+{# Contents of the discussion tab: the form, then the log (see discussion.py). #}
+<h1>{{ t('disc_title') }}</h1>
+{% if sent %}<p class="disc-msg ok" role="status">{{ t('disc_thanks') }}</p>{% endif %}
+
+<div class="collab-box disc-box">
+  <p>{{ t('disc_intro', name=entity_name) }}</p>
+  <form class="disc-form" method="post" action="{{ url_for('enciclopedia.discussion', scope=scope, entity_id=entity_id) }}">
+    <label for="disc-comment">{{ t('suggest_comment') }} *</label>
+    <textarea id="disc-comment" name="comment" maxlength="2000" rows="4" required></textarea>
+    <label for="disc-screen">{{ t('disc_public_name') }} * <span class="hint">— {{ t('disc_public_name_hint_comment') }}</span></label>
+    <input type="text" id="disc-screen" name="screen_name" minlength="2" maxlength="60" pattern="[^@<>`]+" autocomplete="nickname" required>
+    <div class="disc-contact">
+      <div><label for="disc-name">{{ t('suggest_name') }} * <span class="hint">— {{ t('disc_not_public') }}</span></label>
+        <input type="text" id="disc-name" name="submitter_name" maxlength="100" autocomplete="name" required></div>
+      <div><label for="disc-email">{{ t('suggest_email') }} * <span class="hint">— {{ t('disc_not_public') }}</span></label>
+        <input type="email" id="disc-email" name="submitter_email" maxlength="120" autocomplete="email" required></div>
+    </div>
+    <p class="hint">{{ t('disc_privacy') }}
+      <a href="{{ url_for('impressum') }}#privacy" target="_blank" rel="noopener">{{ t('suggest_privacy_more') }}</a></p>
+    <div class="disc-hp" aria-hidden="true"><label>Website</label><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+    <input type="hidden" name="_ct" value="{{ challenge.token }}">
+    {% if turnstile_sitekey %}
+      <div class="disc-turnstile" data-sitekey="{{ turnstile_sitekey }}"></div>
+    {% else %}
+      <label for="disc-sum">{{ t('suggest_challenge', a=challenge.a, b=challenge.b) }} *</label>
+      <input type="text" id="disc-sum" name="challenge" inputmode="numeric" autocomplete="off" style="max-width:8rem;" required>
+    {% endif %}
+    <p class="disc-msg err" role="alert" hidden></p>
+    <button type="submit" class="suggest-btn collab-btn">{{ t('disc_submit') }}</button>
+  </form>
+</div>
+
+{% if not available %}
+  <p class="disc-note">{{ t('disc_unavailable') }}</p>
+{% elif not entries %}
+  <p class="disc-note">{{ t('disc_empty') }}</p>
+{% else %}
+  <ol class="disc-log">
+    {% for e in entries %}
+    <li class="disc-entry{% if e.kind == 'comment' %} disc-comment{% endif %}">
+      <p class="disc-head"><strong>{{ e.name or t('disc_anonymous') }}</strong> · {{ e.date }}
+        <span class="disc-kind">{{ t('disc_kind_' ~ e.kind) }}</span></p>
+      {% if e.rows %}
+      <dl>
+        {% for r in e.rows %}<dt>{{ r.label }}</dt><dd>
+          {%- if r.link %}<a href="{{ r.value }}" target="_blank" rel="nofollow ugc noopener noreferrer">{{ r.value }}</a>{% else %}{{ r.value }}{% endif -%}
+        </dd>{% endfor %}
+      </dl>
+      {% endif %}
+      {% if e.comment %}<p class="disc-text">{{ e.comment }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+{% endif %}

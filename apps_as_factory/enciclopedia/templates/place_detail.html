@@ -42,10 +42,8 @@
 
   // Date/URL for citation
   function formatDate(date) {
-    const day = date.getDate();
-    const month = date.toLocaleString('en-GB', { month: 'long' });
-    const year = date.getFullYear();
-    return `${day} ${month} ${year}`;
+    return date.toLocaleDateString({{ ('en-GB' if lang == 'en' else 'es')|tojson }},
+      { day: 'numeric', month: 'long', year: 'numeric' });
   }
   function setDynamicContent() {
     const currentDate = new Date();
@@ -128,21 +126,28 @@
 {% endblock %}
 
 {% block enc_content %}
-{# Entity heading shown at the top of every tab; the tab's own title sits below it as a subheading. #}
-{% macro entity_heading() %}
-  <h1>{{ place.label }}, {{ vt(place.categoria) }}, {{ place.region }}.<br/><span class="enc-id">{{ t('indias_id') }}: {{ place.gz_id }}</span></h1>
-{% endmacro %}
+{# What the page is about, above the tabs so that it shows with every tab. #}
+<div class="enc-ident">
+  <h1 class="enc-ident-name">{{ place.label }}, {{ vt(place.categoria) }}, {{ place.region }}</h1>
+  <span class="enc-ident-id">{{ t('indias_id') }}: {{ place.gz_id }}</span>
+</div>
+<details class="enc-cite">
+  <summary>{{ t('tab_cite') }}</summary>
+  <p>
+    "{{ place.label }}, {{ vt(place.categoria) }} ({{ place.partido_generico }}/{{ place.provincia_generica }}/{{ place.region }})",
+    Werner Stangl (ed.), Repertorio geográfico e histórico de las Indias.
+    <span id="url"></span> {{ t('retrieved') }} <span id="datetime"></span>
+  </p>
+</details>
 <div class="tab">
   <button class="tablinks" onclick="openTab(event, 'Informacion')" id="defaultOpen">{{ t('td_tab_info') }}</button>
   <button class="tablinks" onclick="openTab(event, 'Historia')">{{ t('td_tab_history') }}</button>
   <button class="tablinks" onclick="openTab(event, 'Data')">{{ t('tab_data') }}</button>
   <button class="tablinks" onclick="openTab(event, 'Fuentes')">{{ t('td_tab_sources') }}</button>
-  <button class="tablinks" onclick="openTab(event, 'Citar')">{{ t('tab_cite') }}</button>
+  <button class="tablinks" onclick="openTab(event, 'Discusion')">{{ t('disc_tab') }}</button>
 </div>
 
 <div id="Informacion" class="tabcontent" style="display:none;">
-  {{ entity_heading() }}
-
   <div class="infobox-grid">
     <div class="infobox" id="info-1-base">
       <p><span style="font-weight: bold;">{{ t('pd_external_ids') }}: </span><br/>
@@ -151,14 +156,16 @@
           <a href="{{ f.foreignprefix }}{{ f.foreignID }}">{{ f.foreignkey }}</a>{% if not loop.last %}, {% endif %}
         {% endfor %}
         </span><br/>
-        <a class="suggest-btn" target="_blank" rel="noopener"
+        <a class="suggest-btn collab-btn" target="_blank" rel="noopener"
            href="{{ url_for('enciclopedia.place_suggest', place_id=place.gz_id, kind='pl_url') }}">{{ t('sug_btn_url') }}</a>
       </p>
 
       {% if place.fundacion %}
-      <p><span style="font-weight: bold;">{{ t('foundation_date') }}:</span>
+      <p style="margin-top:.7rem;"><span style="font-weight: bold;">{{ t('foundation_date') }}:</span>
         {{ place.fundacion }}{% if place.fundacion_ex %} ({{ place.fundacion_ex }}){% endif %}</p>
       {% endif %}
+      <a class="suggest-btn collab-btn" target="_blank" rel="noopener"
+         href="{{ url_for('enciclopedia.place_suggest', place_id=place.gz_id, kind='pl_foundation') }}">{{ t('sug_btn_foundation') }}</a>
 
       <hr/>
       <h3>{{ t('pd_location') }}</h3>
@@ -179,9 +186,9 @@
           {{ n.nombre }}, {{ timespan(n.start, n.end_) }}
           <a href="javascript:void(0)" onclick='showRawRow(event, {{ more_popup('name', n, place.label, place.gz_id)|tojson }}, {{ t("pd_names")|tojson }})' style="font-size: small;">{{ t('more') }}</a><br/>
         {% endfor %}
-        <p><span style="font-weight: bold;">{{ t('variant_names') }}:</span> {{ place.variantes }}</p>
+        <p><span style="font-weight: bold;">{{ t('variant_names') }}:</span> {{ (place.variantes or '').split('@')|map('trim')|select|reject('equalto', place.nombre)|join(', ') }}</p>
         <p><span style="font-weight: bold;">{{ t('pd_name_today') }}:</span> {{ place.nombrehoy }}</p>
-        <a class="suggest-btn" target="_blank" rel="noopener"
+        <a class="suggest-btn collab-btn" target="_blank" rel="noopener"
            href="{{ url_for('enciclopedia.place_suggest', place_id=place.gz_id, kind='pl_name') }}">{{ t('sug_btn_name') }}</a>
         <hr/>
       </div>
@@ -194,7 +201,7 @@
           {{ timespan(ct.start, ct.end_) }}
           <a href="javascript:void(0)" onclick='showRawRow(event, {{ more_popup('category', ct, place.label, place.gz_id)|tojson }}, {{ t("pd_urban_category")|tojson }})' style="font-size: small;">{{ t('more') }}</a><br/>
         {% endfor %}
-        <a class="suggest-btn" target="_blank" rel="noopener"
+        <a class="suggest-btn collab-btn" target="_blank" rel="noopener"
            href="{{ url_for('enciclopedia.place_suggest', place_id=place.gz_id, kind='pl_category') }}">{{ t('sug_btn_category') }}</a>
         <hr/>
       </div>
@@ -207,7 +214,7 @@
           {{ timespan(c.start, c.end_) }}
           <a href="javascript:void(0)" onclick='showRawRow(event, {{ more_popup('church', c, place.label, place.gz_id)|tojson }}, {{ t("pd_church")|tojson }})' style="font-size: small;">{{ t('more') }}</a><br/>
         {% endfor %}
-        <a class="suggest-btn" target="_blank" rel="noopener"
+        <a class="suggest-btn collab-btn" target="_blank" rel="noopener"
            href="{{ url_for('enciclopedia.place_suggest', place_id=place.gz_id, kind='pl_church') }}">{{ t('sug_btn_church') }}</a>
       </div>
     </div>
@@ -305,7 +312,6 @@
 </div>
 
 <div id="Historia" class="tabcontent" style="display:none;">
-  {{ entity_heading() }}
   <h2>{{ t('history') }}</h2>
   {% if history_exists or reconstruction_exists %}
     {% if lang == 'en' %}
@@ -325,36 +331,23 @@
   {% else %}
     <p style="font-weight:bold;">{{ t('no_article_place') }}</p>
   {% endif %}
-  <p><a class="suggest-btn" target="_blank" rel="noopener"
+  <p><a class="suggest-btn collab-btn" target="_blank" rel="noopener"
      href="{{ url_for('enciclopedia.place_suggest', place_id=place.gz_id, kind='pl_claim') }}">{{ t('sug_btn_claim') }}</a></p>
 </div>
 
 <div id="Data" class="tabcontent" style="display:none;">
-  {{ entity_heading() }}
   <h2>{{ t('tab_data') }}</h2>
   <p>{{ t('data_soon') }}</p>
 </div>
 
 <div id="Fuentes" class="tabcontent" style="display:none;">
-  {{ entity_heading() }}
   <h2>{{ t('resources') }}</h2>
   <!-- Content for Fuentes y Bibliografía -->
-  <p><a class="suggest-btn" target="_blank" rel="noopener"
+  <p><a class="suggest-btn collab-btn" target="_blank" rel="noopener"
      href="{{ url_for('enciclopedia.place_suggest', place_id=place.gz_id, kind='pl_source') }}">{{ t('sug_btn_source') }}</a></p>
 </div>
 
-<div id="Citar" class="tabcontent" style="display:none;">
-  {{ entity_heading() }}
-  <h2>{{ t('tab_cite') }}</h2>
-  <div id="citeme">
-    <h3>{{ t('how_to_cite') }}</h3>
-    <p>
-      "{{ place.label }}, {{ vt(place.categoria) }} ({{ place.partido_generico }}/{{ place.provincia_generica }}/{{ place.region }})",
-      Werner Stangl (ed.), Compendio digital de Indias.
-      <span id="url"></span> {{ t('retrieved') }} <span id="datetime"></span>
-    </p>
-  </div>
-</div>
+{% with disc_scope='place', disc_id=place.gz_id %}{% include '_discussion_tab.html' %}{% endwith %}
 {% endblock %}
 
 {% block right_block %}{% endblock %}

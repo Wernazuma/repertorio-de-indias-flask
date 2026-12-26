@@ -29,7 +29,7 @@ from datetime import datetime
 
 from flask import (request, render_template, redirect, url_for, abort,
                    current_app, send_file)
-from . import bp, github_sink, antibot
+from . import bp, github_sink, antibot, discussion
 from .routes import oficiales_csv, gz_entidades_csv, entidades_csv, fuentes_csv
 from i18n import resolve_locale
 
@@ -103,7 +103,7 @@ BIO_FIELD_META = [
 # territory
 # Entidad id. Source (Fuente) is required on every box.
 LT_SCHEMA = ['gz_id', 'name_attest', 'iglesia_cat', 'category', 'categoria_esp', 'capital',
-             'foreignurl', 'claim', 'change', 'Desde', 'Hasta', 'Fuente',
+             'fundacion', 'foreignurl', 'claim', 'change', 'Desde', 'Hasta', 'Fuente',
              'IPAddress', 'User name', 'User email', 'Comment']
 
 # kind -> editable columns shown in that box's form.
@@ -111,6 +111,7 @@ LT_KIND_FIELDS = {
     'pl_name':     ['name_attest', 'Desde', 'Hasta', 'Fuente'],
     'pl_church':   ['iglesia_cat', 'Desde', 'Hasta', 'Fuente'],
     'pl_category': ['category', 'categoria_esp', 'Desde', 'Hasta', 'Fuente'],
+    'pl_foundation': ['fundacion', 'Fuente'],
     'pl_url':      ['foreignurl'],
     'pl_claim':    ['claim'],
     'pl_source':   ['Fuente', 'foreignurl'],
@@ -129,18 +130,20 @@ LT_KIND_FIELDS = {
 # link / proposal itself is the content) so they only require their own field.
 LT_REQUIRED = {
     'pl_name': ['name_attest', 'Fuente'], 'pl_church': ['iglesia_cat', 'Fuente'],
-    'pl_category': ['category', 'Fuente'], 'pl_url': ['foreignurl'],
+    'pl_category': ['category', 'Fuente'], 'pl_foundation': ['fundacion', 'Fuente'],
+    'pl_url': ['foreignurl'],
     'pl_claim': ['claim'], 'pl_source': ['Fuente'],
     'tr_name': ['name_attest', 'Fuente'], 'tr_capital': ['capital', 'Fuente'],
     'tr_url': ['foreignurl'], 'tr_claim': ['claim'], 'tr_source': ['Fuente'],
     'te_change': ['change'], 'te_claim': ['claim'], 'te_source': ['Fuente'],
 }
-LT_PLACE_KINDS = {'pl_name', 'pl_church', 'pl_category', 'pl_url', 'pl_claim', 'pl_source'}
+LT_PLACE_KINDS = {'pl_name', 'pl_church', 'pl_category', 'pl_foundation', 'pl_url', 'pl_claim',
+                  'pl_source'}
 LT_TERR_KINDS = {'tr_name', 'tr_capital', 'tr_url', 'tr_claim', 'tr_source'}
 LT_TERM_KINDS = {'te_change', 'te_claim', 'te_source'}
 # kind -> title/desc translation-key suffix (shared where the wording matches).
 LT_LABEL = {'pl_name': 'name', 'tr_name': 'name', 'pl_church': 'church',
-            'pl_category': 'category', 'tr_capital': 'capital',
+            'pl_category': 'category', 'pl_foundation': 'foundation', 'tr_capital': 'capital',
             'pl_url': 'url', 'tr_url': 'url', 'pl_claim': 'claim', 'tr_claim': 'claim',
             'pl_source': 'source', 'tr_source': 'source',
             'te_change': 'change', 'te_claim': 'claim', 'te_source': 'biblio'}
@@ -156,6 +159,9 @@ LT_FIELD_META = {
     'categoria_esp': ('Categoría específica', 'Specific category',
                       'Tal como consta en la fuente, p. ej. pueblo de indios, real de minas, hacienda',
                       'As given in the source, e.g. pueblo de indios, real de minas, hacienda'),
+    'fundacion':   ('Año de fundación', 'Foundation year',
+                    'Solo el año; si es aproximado, indíquelo en el comentario',
+                    'Year only; if it is approximate, say so in the comment'),
     'capital':     ('Capital / cabecera', 'Capital / head town',
                     'Lugar que fue capital del territorio', 'Place that served as the capital of the territory'),
     'foreignurl':  ('Enlace externo (URL)', 'External link (URL)',
@@ -403,7 +409,7 @@ def _lt_field_meta(kind):
 
 
 # --- Limits & validators -------------------------------------------------
-MAX_LEN = {'submitter_name': 100, 'submitter_email': 120, 'comment': 2000,
+MAX_LEN = {'submitter_name': 100, 'screen_name': 60, 'submitter_email': 120, 'comment': 2000,
            'url': 500, 'foreignurl': 500, 'claim': 1000, 'Fuente': 600,
            # source-table fields (others use the default)
            'title': 600, 'author': 1000, 'editor': 600, 'translator': 400,
@@ -560,8 +566,16 @@ def _append(kind, oficial, name, email, comment, extra):
                     'submittedTime': now, 'Comment': comment})
     person = oficial.get('NOM_entero') or oficial.get('OficialID', '')
     title = '[{}] {} (persIndias{})'.format(kind, person, oficial.get('OficialID', ''))
-    return github_sink.create_issue(title, _issue_table(row),
-                                    labels=['suggestion', kind]) is not None
+    row['Public name'] = discussion.public_name()
+    issue = github_sink.create_issue(title, _issue_table(row), labels=['suggestion', kind])
+    if issue is None:
+        return False
+    # The biography form comes prefilled: log only what was changed.
+    shown = {f: v for f, v in extra.items()
+             if kind != 'bio' or f == 'Fuente' or v != _clean(oficial.get(f), f)}
+    discussion.add_entry('people', 'persIndias' + oficial.get('OficialID', ''), person, kind,
+                         row['Public name'], comment, shown, issue)
+    return True
 
 
 # --- Submit route --------------------------------------------------------
@@ -592,7 +606,7 @@ def people_suggest(OficialID, kind):
     if _embargoed():
         return _done('embargo')
     parsed = _validate(kind, request.form)
-    if parsed is None:
+    if parsed is None or not discussion.public_name():
         return _done('invalid')
     if _over_send_cap():
         return _done('embargo')
@@ -623,6 +637,8 @@ def _lt_validate(kind, form):
         return None
     if 'category' in extra and extra['category'] not in _PL_CATEGORY_VALUES:
         return None
+    if 'fundacion' in extra and not re.fullmatch(r'[0-9]{4}', extra['fundacion']):
+        return None
     # code / markup guard on every free-text field except the URL-validated link
     for key, val in [('submitter_name', name), ('comment', comment)] + list(extra.items()):
         if key == 'foreignurl':
@@ -641,8 +657,14 @@ def _lt_append(entity_id, kind, name, email, comment, extra, entity_name='', sco
     row.update({'IPAddress': _client_ip(), 'User name': name,
                 'User email': email, 'Comment': comment})
     title = '[{}] {} ({})'.format(kind, entity_name or entity_id, entity_id)
-    return github_sink.create_issue(title, _issue_table(row),
-                                    labels=['suggestion', scope or 'place']) is not None
+    row['Public name'] = discussion.public_name()
+    issue = github_sink.create_issue(title, _issue_table(row),
+                                     labels=['suggestion', scope or 'place'])
+    if issue is None:
+        return False
+    discussion.add_entry(scope or 'place', entity_id, entity_name or entity_id, LT_LABEL[kind],
+                         row['Public name'], comment, extra, issue)
+    return True
 
 
 # ---------------------------------------------------------------------------
@@ -786,8 +808,8 @@ def _src_store(recs, name, email, comment, entity_id, entity_name, scope, fname=
         return None
 
     related = {'Related {}'.format(scope): '{} ({})'.format(entity_name, entity_id)}
-    contact = {'Submitter': name, 'Email': email, 'IP': _client_ip(),
-               'Source file': os.path.basename(fname or ''), 'Comment': comment}
+    contact = {'Submitter': name, 'Public name': discussion.public_name(), 'Email': email,
+               'IP': _client_ip(), 'Source file': os.path.basename(fname or ''), 'Comment': comment}
     if len(recs) == 1:
         rec = recs[0]
         fields = dict({'fuenteID': ids[0]}, **related)
@@ -812,8 +834,15 @@ def _src_store(recs, name, email, comment, entity_id, entity_name, scope, fname=
         title = '[sources {}–{}] {} ({}) — {} rows'.format(ids[0], ids[-1], entity_name,
                                                           entity_id, len(recs))
     body += '\n\n[Open the source table]({})\n'.format(url)
-    github_sink.create_issue(title, body, labels=['suggestion', 'source', scope])
+    issue = github_sink.create_issue(title, body, labels=['suggestion', 'source', scope])
     # The rows are already committed; a failed Issue only loses the notification.
+    if len(recs) == 1:
+        shown = {c: v for c, v in recs[0].items() if c == 'doc_type' or c in SRC_FIELD_META}
+    else:
+        shown = {'rows': len(recs), 'title': '; '.join(r.get('title', '')[:120] for r in recs[:20])
+                 + (' …' if len(recs) > 20 else '')}
+    discussion.add_entry(scope, entity_id, entity_name, 'source', contact['Public name'],
+                         comment, shown, issue)
     return ids
 
 
@@ -847,7 +876,7 @@ def _lt_handle(entity, entity_id, entity_name, scope, kind):
     if _embargoed():
         return _done('embargo')
     parsed = _src_validate(request.form) if is_source else _lt_validate(kind, request.form)
-    if parsed is None:
+    if parsed is None or not discussion.public_name():
         return _done('invalid')
     if _over_send_cap():
         return _done('embargo')
@@ -1059,7 +1088,7 @@ def _src_bulk_handle(scope, entity_id):
     name = _clean(request.form.get('submitter_name'), 'submitter_name')
     email = _clean(request.form.get('submitter_email'), 'submitter_email')
     comment = _clean(request.form.get('comment'), 'comment')
-    if not name or not _EMAIL.match(email):
+    if not name or not _EMAIL.match(email) or not discussion.public_name():
         return _done('invalid')
     for val in (name, comment):
         if val and _BAD_TEXT.search(val):
@@ -1247,12 +1276,18 @@ def _oflista_store(rows, name, email, comment, fname, territory_id, territory_na
         return False
 
     fields = {'Territory': '{} ({})'.format(territory_name, territory_id),
-              'Rows': len(rows), 'Submitter': name, 'Email': email,
+              'Rows': len(rows), 'Submitter': name, 'Public name': discussion.public_name(),
+              'Email': email,
               'IP': ip, 'Source file': base, 'Comment': comment}
     body = _issue_table(fields) + '\n\n[Open the committed CSV]({})\n'.format(url)
-    return github_sink.create_issue(
+    issue = github_sink.create_issue(
         '[officials-list] {} ({}) — {} rows'.format(territory_name, territory_id, len(rows)),
-        body, labels=['suggestion', 'officials-list']) is not None
+        body, labels=['suggestion', 'officials-list'])
+    if issue is None:
+        return False
+    discussion.add_entry('territory', territory_id, territory_name, 'officials',
+                         fields['Public name'], comment, {'rows': len(rows)}, issue)
+    return True
 
 
 @bp.route('/territory/<territory_id>/oficiales-template')
@@ -1287,7 +1322,7 @@ def territory_oficiales_lista(territory_id):
     name = _clean(request.form.get('submitter_name'), 'submitter_name')
     email = _clean(request.form.get('submitter_email'), 'submitter_email')
     comment = _clean(request.form.get('comment'), 'comment')
-    if not name or not _EMAIL.match(email):
+    if not name or not _EMAIL.match(email) or not discussion.public_name():
         return _done('invalid')
     storage = request.files.get('listfile')
     if storage is None or not storage.filename:

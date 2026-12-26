@@ -1,0 +1,4 @@
+{# Public name asked for in every suggestion form: shown in the discussion tab. #}
+<label for="sf-screen">{{ t('disc_public_name') }} *
+  <span class="hint">— {{ t('disc_public_name_hint') }}</span></label>
+<input type="text" id="sf-screen" name="screen_name" minlength="2" maxlength="60" pattern="[^@<>`]+" autocomplete="nickname" required>

@@ -31,6 +31,12 @@
 {% endblock %}
 
 {% block enc_content %}
+<div class="tab">
+  <button class="tablinks active" onclick="openTab(event, 'Entrada')">{{ t('disc_tab_entry') }}</button>
+  <button class="tablinks" onclick="openTab(event, 'Discusion')">{{ t('disc_tab') }}</button>
+</div>
+
+<div id="Entrada" class="tabcontent" style="display:block;">
 {% if row.variantes %}
 <p class="pueblos-variants" style="font-size: small; color: var(--muted, #777);">
   {{ t('variant_names') }}: {{ row.variantes }}
@@ -50,6 +56,9 @@
      background: var(--surface-2, rgba(0,0,0,.03)); padding: var(--sp-3);
      border-radius: 8px;">{{ t('pueblos_no_article') | safe }}</p>
 {% endif %}
+</div>
+
+{% with disc_scope='pueblo', disc_id=row.peopleID or row.numID %}{% include '_discussion_tab.html' %}{% endwith %}
 {% endblock %}
 
 {% block right_block %}{% endblock %}

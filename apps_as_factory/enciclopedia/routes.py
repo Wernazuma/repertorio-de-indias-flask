@@ -44,6 +44,45 @@ oficiales_csv = read_csv('data/da_adm_Oficiales.csv')
 oficiales_foreignkeys_csv = read_csv('data/da_adm_Oficiales_foreignkeys.csv')
 
 
+def _repair_accents(text):
+    """Undo UTF-8 text that was once read as Latin-1 ('CaquetÃ¡' -> 'Caquetá')."""
+    if 'Ã' in text or 'Â' in text:
+        for encoding in ('cp1252', 'latin-1'):
+            try:
+                return text.encode(encoding).decode('utf-8')
+            except UnicodeError:
+                pass
+    return text
+
+
+def _read_variants(filename, id_field, name_field):
+    """{id: [variant, ...]} from a variants table, without repetitions."""
+    variants = {}
+    if os.path.isfile(filename):
+        for row in read_csv(filename):
+            name = _repair_accents((row.get(name_field) or '').strip())
+            names = variants.setdefault((row.get(id_field) or '').strip(), [])
+            if name and name not in names:
+                names.append(name)
+    return {key: names for key, names in variants.items() if key and names}
+
+
+def _use_variants(rows, id_field, field, variants):
+    """Replace the old variants field of `rows` by the names of the variants
+    table, for display, search, API and downloads alike. If the table has no rows
+    at all (blank export) the old field stays, else every variant would vanish."""
+    if variants:
+        for row in rows:
+            row[field] = ' @ '.join(variants.get(row[id_field], []))
+
+
+place_variants = _read_variants('data/gz_variantes.csv', 'gz_id', 'Variante')
+territory_variants = _read_variants('data/entidades_variantes.csv', 'Entidad', 'Nombre')
+_use_variants(gz_entidades_csv, 'gz_id', 'variantes', place_variants)
+_use_variants(gz_info_csv, 'gz_id', 'variantes', place_variants)
+_use_variants(entidades_csv, 'Entidad', 'Variantes', territory_variants)
+
+
 #############################################
 ### reference_gazetteer belonging helpers ###
 #############################################
@@ -194,7 +233,8 @@ def _build_territory_index():
                     v = (row.get(key) or '').strip()
                     if v:
                         names.add(fold_name(v))
-                for vv in (row.get(prefix + '_variantes') or '').split('@'):
+                for vv in (territory_variants.get(ent, []) if territory_variants
+                           else (row.get(prefix + '_variantes') or '').split('@')):
                     vv = vv.strip()
                     if vv:
                         names.add(fold_name(vv))
@@ -337,6 +377,24 @@ def reference_belongings(row):
             'overlap_end': oend,
         })
     return out
+
+def _combine_belongings(parts):
+    """Join the belongings of one place that follow each other without a gap in
+    the same territory with the same name and type. The table starts a new slice
+    for all levels whenever the territory of ANY level changes."""
+    out = []
+    latest = {}                 # (level, territory, type, name) -> its last row
+    for part in sorted(parts, key=lambda p: _to_int(p['overlap_start'], 0)):
+        key = (part['Nivel'], part['polygon_entidad_id'], part['polygon_tipo'], part['polygon_label'])
+        last = latest.get(key)
+        if last and _to_int(part['overlap_start'], 0) <= _to_int(last['overlap_end'], 9999) + 1:
+            if _to_int(part['overlap_end'], 9999) > _to_int(last['overlap_end'], 9999):
+                last['overlap_end'] = part['overlap_end']
+        else:
+            latest[key] = dict(part)
+            out.append(latest[key])
+    return out
+
 
 # gz_id -> its wide rows (one per time slice), for quick per-place lookup.
 reference_by_gzid = {}
@@ -811,7 +869,7 @@ def place_detail(place_id):
     geometry_data = sorted(geometry_data, key=lambda x: x['start'])
     category_data = sorted(category_data, key=lambda x: x['start'])
     cabildo_data = sorted(cabildo_data, key=lambda x: x['start'])
-    espartede_data = sorted(espartede_data, key=lambda x: x['overlap_start'])
+    espartede_data = _combine_belongings(espartede_data)
     dependent_data = sorted(dependent_data, key=lambda x: x['start'])
     capital_data = sorted(capital_data, key=lambda x: (x['Entidad_ID'], x['start']))
     institution_data = sorted(institution_data, key=lambda x: x['START_'])

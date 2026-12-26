@@ -56,6 +56,7 @@
     </div>
     <p class="hint" style="margin:.45rem 0 .2rem;">{{ t('suggest_privacy') }}
       <a href="{{ url_for('impressum') }}#privacy" target="_blank" rel="noopener">{{ t('suggest_privacy_more') }}</a></p>
+    {% include '_public_name.html' %}
 
     <label>{{ t('src_bulk_file') }} *</label>
     <input type="file" name="listfile" accept=".csv,text/csv" required>
