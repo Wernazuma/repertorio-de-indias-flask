@@ -185,11 +185,6 @@ def create_app():
         # the Encyclopedia's filtered CSV exports, stable record URLs, RIS, thesaurus).
         return render_template("pages/data-access.html")
 
-    @app.route("/interact")
-    def interact():
-        # Role-aware overview of everything you can do with the resources.
-        return render_template("pages/interact.html")
-
     @app.route("/collaborate")
     def collaborate():
         return render_template("pages/collaborate.html")
