@@ -146,15 +146,8 @@ def create_app():
     # ---- ARCA static/site pages ----
     @app.route("/")
     def index():
-        # Welcome landing page. The right-hand teaser reuses the Encyclopedia's
-        # random-preview helper; fail soft to an empty carousel if anything there
-        # is unavailable, so the home page never 500s.
-        try:
-            from enciclopedia import routes as enc_routes
-            carousel = enc_routes._random_previews()
-        except Exception:
-            carousel = []
-        return render_template("pages/home.html", carousel=carousel)
+        # Welcome landing page.
+        return render_template("pages/home.html")
 
     @app.route("/arca")
     def arca_hub():
