@@ -13,7 +13,7 @@ from flask import Blueprint, jsonify, request, url_for
 
 from .routes import (
     # loaded tables
-    gz_info_csv, entidades_csv, oficiales_csv, oficiales_entity_csv,
+    gz_info_csv, entidades_csv, infotable_csv, oficiales_csv, oficiales_entity_csv,
     oficiales_foreignkeys_csv, foreignkeys_csv,
     # shared query + helpers
     query_places, query_territories, normalize_string, _last_office,
@@ -122,6 +122,29 @@ _PLACE_ROW_BY_ID = {}
 for _r in gz_info_csv:
     _PLACE_ROW_BY_ID.setdefault(_r.get('gz_id'), _r)
 
+# infotable periods per territory, for the period-accurate label/type of the
+# territory as it stood during a given office (tenure).
+_INFOTABLE_BY_ENTIDAD = {}
+for _r in infotable_csv:
+    _INFOTABLE_BY_ENTIDAD.setdefault(_r.get('Entidad'), []).append(_r)
+
+
+def _period_for(entidad_id, year):
+    """The infotable period row for this territory covering `year` (its label/type
+    at that time). Falls back to the single period when there is only one, else None."""
+    rows = _INFOTABLE_BY_ENTIDAD.get(entidad_id, [])
+    if not rows:
+        return None
+    if year is not None:
+        for r in rows:
+            s = _i(r.get('START'))
+            e = _i(r.get('END'))
+            s = s if s is not None else -9999
+            e = e if e is not None else 9999
+            if s <= year <= e:
+                return r
+    return rows[0] if len(rows) == 1 else None
+
 
 # --------------------------------------------------------------------------
 # serializers (stable snake_case keys)
@@ -178,14 +201,25 @@ def serialize_territory(r):
 def serialize_office(l):
     oid = l.get('OficialID')
     eid = l.get('EntidadID')
+    # Year the tenure sits in, used to pick the territory's period label/type.
+    rep_year = (_i(l.get('Posesion_y')) or _i(l.get('Nombramiento_y'))
+                or _i(l.get('Primera_Fecha_y')) or _i(l.get('Ultima_Fecha_y'))
+                or _i(l.get('Fin_y')))
+    period = _period_for(eid, rep_year)
     return {
         'official_id': oid,
         'official_name': _s(l.get('oficial_nombre')),
         'title': _s(l.get('Titulo')),
         'title_2': _s(l.get('Titulo 2')),
         'entidad_id': eid,
+        # Generic (time-independent) territory name/type from the link table …
         'territory_name': _s(l.get('entidad_nombre')) or _s(l.get('Entidad_nombre_generico')),
         'territory_type': _s(l.get('Entidad_tipo_generico')),
+        # … plus the territory as it stood during this tenure (from infotable).
+        'territory_period_label': _s(period.get('Label')) if period else '',
+        'territory_period_type': _s(period.get('tipo')) if period else '',
+        'territory_period_start': _i(period.get('START')) if period else None,
+        'territory_period_end': _i(period.get('END')) if period else None,
         'emanator': _s(l.get('Emanador')),
         'appointment_year': _i(l.get('Nombramiento_y')),
         'possession_year': _i(l.get('Posesion_y')),

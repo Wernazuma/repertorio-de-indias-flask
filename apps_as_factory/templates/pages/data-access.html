@@ -157,6 +157,11 @@
   <p class="code-label">Resolve a World Historical Gazetteer id to an ARCA place</p>
   <pre class="code-block"><code>curl "{{ BASE }}{{ url_for('api.resolve') }}?id=whg:167886"</code></pre>
 
+  <p class="da-muted">Each office (tenure) carries both the territory&rsquo;s generic
+    name/type and the <code>territory_period_label</code> / <code>territory_period_type</code>
+    it held <em>at the time of that office</em> — e.g. a Lima prelate before 1546 is
+    returned as an <em>Obispado</em>, after 1546 as an <em>Arzobispado</em>.</p>
+
   <p class="da-muted">External authorities covered by <code>/foreignkeys</code> and
     <code>/resolve</code> include the World Historical Gazetteer (<code>whg</code>),
     Wikidata (<code>wd</code>), Getty TGN (<code>tgn</code>), GeoNames (<code>gn</code>),
