@@ -620,7 +620,9 @@ pre.code-block code { background: none; border: 0; padding: 0; font-size: inheri
 .site-footer { flex: none; background: var(--surface-2);
   border-top: 1px solid var(--border-strong); margin-top: var(--sp-6); }
 .footer-inner { padding-block: var(--sp-4); display: grid; gap: var(--sp-4); }
-.support-group { display: grid; gap: var(--sp-2); }
+/* the two "supported by" blocks sit side by side, wrapping to a stack only when cramped */
+.support-groups { display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-6); }
+.support-group { display: grid; gap: var(--sp-2); flex: 1 1 18rem; }
 .footer-lead { font-size: var(--step--1); text-transform: uppercase;
   letter-spacing: .16em; color: var(--muted); font-weight: 700; }
 .inst-row { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3);
