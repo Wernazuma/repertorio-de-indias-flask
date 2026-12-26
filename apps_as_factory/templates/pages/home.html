@@ -12,17 +12,6 @@
 
 <div class="card-grid interact-grid">
   <article class="card interact-card">
-    <img class="card-media" src="{{ url_for('static', filename='images/logo_arca.jpg') }}" alt="">
-    <h3>Learn about ARCA</h3>
-    <p>What ARCA is, where it comes from, and how it connects resources for the
-      history of the Americas.</p>
-    <div class="card-links">
-      <a href="{{ url_for('arca_hub') }}">Learn about ARCA</a>
-      <a href="{{ url_for('atlas') }}">Learn about HGIS-Indias</a>
-    </div>
-  </article>
-
-  <article class="card interact-card">
     <img class="card-media" src="{{ url_for('static', filename='images/cards/atlas.png') }}" alt="">
     <h3>Browse the Atlas</h3>
     <p>Historical maps and the interactive WebGIS of HGIS de las Indias.</p>
@@ -48,6 +37,17 @@
     <div class="card-links">
       <a href="{{ url_for('datasets') }}">Browse datasets</a>
       <a href="{{ url_for('data_access') }}">Data access &amp; API</a>
+    </div>
+  </article>
+
+  <article class="card interact-card">
+    <img class="card-media" src="{{ url_for('static', filename='images/logo_arca.jpg') }}" alt="">
+    <h3>Learn about ARCA</h3>
+    <p>What ARCA is, where it comes from, and how it connects resources for the
+      history of the Americas.</p>
+    <div class="card-links">
+      <a href="{{ url_for('arca_hub') }}">Learn about ARCA</a>
+      <a href="{{ url_for('atlas') }}">Learn about HGIS-Indias</a>
     </div>
   </article>
 
