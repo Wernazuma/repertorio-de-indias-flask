@@ -188,6 +188,8 @@ p { margin: 0; }
 /* tighter hero for role-filter pages: smaller heading + less space before the filter */
 .hero-compact { gap: var(--sp-1); margin-bottom: var(--sp-3); max-width: 46rem; }
 .hero-compact h1 { font-size: var(--step-2); }
+/* home hero: also shrink the intro line to match the smaller heading */
+.hero--home p.lead { font-size: var(--step-0); }
 .hero-actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: var(--sp-1); }
 
 .section-head { display: flex; align-items: baseline; gap: var(--sp-3);
@@ -365,6 +367,12 @@ pre.code-block code { background: none; border: 0; padding: 0; font-size: inheri
 .interact-card p { margin: 0; color: var(--muted); font-size: var(--step--1); }
 .interact-card .go { margin-top: auto; padding-top: 10px; }
 .interact-card .go-muted { color: var(--muted); }
+/* a card that holds several destinations: stacked accent links (home page) */
+.card-links { margin-top: auto; padding-top: 10px; display: flex;
+  flex-direction: column; gap: 4px; }
+.card-links a { color: var(--accent); text-decoration: none; font-weight: 700;
+  font-size: var(--step--1); letter-spacing: .04em; text-transform: uppercase; }
+.card-links a:hover { text-decoration: underline; }
 .interact-badge { font-size: var(--step--1); font-weight: 700; text-transform: uppercase;
   letter-spacing: .04em; color: var(--muted); border: 1px solid var(--border);
   border-radius: 999px; padding: 1px 8px; vertical-align: middle; white-space: nowrap; }

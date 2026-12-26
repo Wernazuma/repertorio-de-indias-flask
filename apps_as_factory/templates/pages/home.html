@@ -3,47 +3,75 @@
 {% block title %}ARCA — Archive &amp; Resource Center for the Americas{% endblock %}
 
 {% block content %}
-<div class="hero">
-  <span class="eyebrow">Historical GIS · Spanish America, 1500–1808</span>
+<div class="hero hero-compact hero--home">
   <h1>A hub and shared framework for the history of the Americas</h1>
   <p class="lead">ARCA compiles, connects, and distributes historical resources and
     datasets related to the Americas, expanding on the work of
     <i>HGIS de las Indias</i>, focussing on colonial Spanish America.</p>
-  <p class="hero-actions">
-    <a class="btn" href="{{ url_for('arca_hub') }}">Learn about ARCA</a>
-    <a class="btn secondary" href="{{ url_for('atlas') }}">Learn about HGIS-Indias</a>
-  </p>
 </div>
 
 <div class="section-head">
   <h2>What you can do here</h2>
   <span class="rule"></span>
 </div>
-<div class="card-grid duo">
-  <a class="card" href="{{ url_for('atlas') }}">
+<div class="card-grid interact-grid">
+  <article class="card interact-card">
+    <img class="card-media" src="{{ url_for('static', filename='images/logo_arca.jpg') }}" alt="">
+    <h3>Learn about ARCA</h3>
+    <p>What ARCA is, where it comes from, and how it connects resources for the
+      history of the Americas.</p>
+    <div class="card-links">
+      <a href="{{ url_for('arca_hub') }}">Learn about ARCA →</a>
+      <a href="{{ url_for('atlas') }}">Learn about HGIS-Indias →</a>
+    </div>
+  </article>
+
+  <article class="card interact-card">
     <img class="card-media" src="{{ url_for('static', filename='images/cards/atlas.png') }}" alt="">
     <h3>Browse the Atlas</h3>
     <p>Historical maps and the interactive WebGIS of HGIS de las Indias.</p>
-    <span class="go">Atlas →</span>
-  </a>
-  <a class="card" href="{{ url_for('enciclopedia.index') }}">
+    <div class="card-links">
+      <a href="{{ url_for('atlas') }}">Open the Atlas →</a>
+    </div>
+  </article>
+
+  <article class="card interact-card">
     <img class="card-media" src="{{ url_for('static', filename='images/cards/encyclopedia.png') }}" alt="">
     <h3>Explore the Encyclopedia</h3>
     <p>Search places, territories, and people; read the sources behind each record.</p>
-    <span class="go">Encyclopedia →</span>
-  </a>
-  <a class="card" href="{{ url_for('datasets') }}">
+    <div class="card-links">
+      <a href="{{ url_for('enciclopedia.index') }}">Open the Encyclopedia →</a>
+      <a href="{{ url_for('enciclopedia.tesauro_index') }}">Browse the Thesaurus →</a>
+    </div>
+  </article>
+
+  <article class="card interact-card">
     <img class="card-media" src="{{ url_for('static', filename='images/cards/dataverse.png') }}" alt="">
-    <h3>Discover Datasets</h3>
-    <p>Browse and download the open datasets that underpin ARCA.</p>
-    <span class="go">Datasets →</span>
-  </a>
-  <a class="card" href="{{ url_for('bring_your_data') }}">
+    <h3>Retrieve Data</h3>
+    <p>Download entire datasets or query the data using an API.</p>
+    <div class="card-links">
+      <a href="{{ url_for('datasets') }}">Browse datasets →</a>
+      <a href="{{ url_for('data_access') }}">Data access &amp; API →</a>
+    </div>
+  </article>
+
+  <article class="card interact-card">
     <img class="card-media" src="{{ url_for('static', filename='images/cards/joindata.png') }}" alt="">
     <h3>Join your Data</h3>
     <p>Upload, transform, and match your own data against the gazetteer.</p>
-    <span class="go">Geodata workflow →</span>
-  </a>
+    <div class="card-links">
+      <a href="{{ url_for('bring_your_data') }}">Geodata workflow →</a>
+    </div>
+  </article>
+
+  <article class="card interact-card">
+    <img class="card-media" src="{{ url_for('static', filename='images/cards/collaborate.png') }}" alt="">
+    <h3>Collaborate</h3>
+    <p>Find out how to work with us — from small contributions to partnerships.</p>
+    <div class="card-links">
+      <a href="{{ url_for('collaborate') }}">Ways to collaborate →</a>
+    </div>
+  </article>
 </div>
 
 <div class="section-head" style="margin-top: var(--sp-5);">
