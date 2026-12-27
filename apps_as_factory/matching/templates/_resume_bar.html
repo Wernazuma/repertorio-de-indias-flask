@@ -6,7 +6,8 @@
      border:1px solid #d9c98a;background:#fdf7e3;border-radius:8px;font-size:.85em;
      color:#5a4b1a;display:flex;gap:.8em;align-items:center;justify-content:space-between;
      flex-wrap:wrap;">
-  <span>💾 Progress is checkpointed at each step under prefix
+  {% include '_home_link.html' %}
+  <span style="flex:1 1 18em;">💾 Progress is checkpointed at each step under prefix
     <code style="background:#f0e7c4;padding:0 5px;border-radius:3px;">{{ prefix }}</code>.
     Save now to get a resume code before you leave.</span>
   <form method="POST" action="{{ url_for('matching.pause_run', prefix=prefix) }}" style="margin:0;">

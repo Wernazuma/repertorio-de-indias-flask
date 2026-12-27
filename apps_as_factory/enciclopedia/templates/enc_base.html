@@ -155,6 +155,38 @@
       position:relative; z-index:0; }
     .shape-note { flex:0 0 100%; margin:0; font-size:.92em; }
     .shape-note:empty { display:none; }
+    /* "Create map" tab (mapmaker.js): switches on the left, map on the right */
+    .mm-box { display:flex; flex-wrap:wrap; gap:1rem; align-items:flex-start; }
+    .mm-form { flex:1 1 19rem; max-width:none; min-width:0; }
+    .mm-form h3 { margin:.8rem 0 .3rem; }
+    .mm-form label { display:inline-block; margin:0; font-size:1em; font-weight:400; }
+    .mm-form input[type="checkbox"] { width:auto; margin:0 .2rem 0 0; vertical-align:middle; }
+    .mm-row { display:flex; flex-wrap:wrap; align-items:center; gap:.15rem .9rem; padding:.35rem 0;
+      border-top:1px solid var(--border,#ccc); }
+    .mm-row .mm-name { flex:0 0 100%; font-weight:600; }
+    .mm-row select { width:auto; margin:0; padding:.05rem .3rem; font-size:.95em; }
+    .mm-form .year-dl { flex-direction:column; align-items:flex-start; }
+    .mm-form .year-dl select, .mm-form .year-dl input[type="number"] { display:block; margin-top:.2rem; }
+    .mm-key { width:14px; height:18px; margin-right:.15em; vertical-align:-3px; }
+    .mm-defs { position:absolute; width:0; height:0; }
+    .mm-form .mm-inside { margin-bottom:.4rem; }
+    .mm-hint { margin:.6rem 0 0; font-size:.92em; opacity:.8; }
+    .mm-side { flex:3 1 26rem; min-width:0; }
+    .mm-map { height:min(75vh, 640px); min-height:340px; border:1px solid var(--border,#ccc); border-radius:6px;
+      position:relative; z-index:0; background:#fff; }
+    .mm-enlarged .mm-form { display:none; }
+    .mm-enlarged .mm-map { height:85vh; }
+    .mm-foot { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.4rem 1rem; margin:.4rem 0 0; }
+    .mm-foot .suggest-btn { margin-top:0; }
+    .mm-save:disabled { opacity:.5; cursor:default; }
+    /* Labels lie on the white relief in every theme, so their colours are fixed */
+    .mm-text { white-space:nowrap; font:11px/15px sans-serif; padding:0 3px; color:#222;
+      text-shadow:0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff, 0 0 3px #fff; }
+    .mm-text-big { font-size:13px; line-height:17px; }
+    .mm-text-water { color:#1f5f94; font-style:italic; }
+    .mm-text-people { color:#a04a08; font-style:italic; }
+    .mm-text-frontier { font-size:13px; line-height:17px; color:#4d5a64; font-style:italic; }
+    .mm-text-diocese { font-size:13px; line-height:17px; color:#9c1173; }
     .suggest-btn:hover { border-color:var(--accent,#2b4b68); }
     /* Buttons that invite a contribution, in the colours of .collab-box (downloads keep the plain look) */
     .collab-btn { border:1px dashed var(--accent-2,#b06f2f); color:var(--ink,#222);

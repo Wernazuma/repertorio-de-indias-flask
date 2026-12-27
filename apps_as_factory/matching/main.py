@@ -37,9 +37,12 @@ def load_collapsed_reference(logger=None):
         if (os.path.exists(COLLAPSED_REF_CACHE)
                 and os.path.getmtime(COLLAPSED_REF_CACHE) >= os.path.getmtime(REF_SOURCE)):
             ref = pd.read_csv(COLLAPSED_REF_CACHE, sep=";", encoding="utf-8", low_memory=False)
-            if logger:
-                logger.info(f"Loaded collapsed reference from cache: {len(ref)} places")
-            return ensure_dtype_consistency(ref)
+            # Caches written before the comma-decimal fix lost every coordinate,
+            # which silently disabled the bounding-box constraint: rebuild those.
+            if ref["lat"].notna().any():
+                if logger:
+                    logger.info(f"Loaded collapsed reference from cache: {len(ref)} places")
+                return ensure_dtype_consistency(ref)
     except Exception as e:  # corrupt/unreadable cache — fall through and rebuild
         if logger:
             logger.warning(f"Collapsed-reference cache unusable ({e}); rebuilding")

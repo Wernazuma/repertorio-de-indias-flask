@@ -26,6 +26,7 @@
 </head>
 <body>
   <div class="wrap">
+    <p style="margin:0 0 1em;">{% include '_home_link.html' %}</p>
     <h1>Finalize &amp; export — territories</h1>
     <div class="prefix">Prefix: <code>{{ prefix }}</code></div>
 
@@ -37,7 +38,7 @@
       </div>
     </div>
 
-    <form method="POST" action="{{ url_for('matching.territory_export', prefix=prefix) }}">
+    <form class="export-form" method="POST" action="{{ url_for('matching.territory_export', prefix=prefix) }}">
       <div class="card">
         <h3>Bundle contents</h3>
         <ul class="mand">
@@ -56,6 +57,7 @@
     <p style="margin-top:1.4em;">
       <a class="link" href="{{ url_for('matching.territory_match', prefix=prefix) }}">← Back to territory matching</a>
     </p>
+    {% with run_deleted = false %}{% include '_download_done.html' %}{% endwith %}
   </div>
 </body>
 </html>

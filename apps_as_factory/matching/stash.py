@@ -27,7 +27,7 @@ STASH_SUFFIXES = (
     "_domain.txt", "_metadata.txt", "_bibliography.txt", "_field_definitions.csv",
     "_constraints.json",
     "_phase1a_complete.flag", "_phase1b_complete.flag",
-    "_reviewed.flag", "_undo.csv", "_undo.json",
+    "_reviewed.flag", "_undo.csv", "_undo.json", "_missing_sent.json",
     "_territory_results.csv",
     "_token.txt",
 )

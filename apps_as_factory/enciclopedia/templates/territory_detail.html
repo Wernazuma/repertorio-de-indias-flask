@@ -4,6 +4,7 @@
 {% block header_h1 %}{{ territory.Nombre }}, {{ vt(territory.tipo) }} ({{ territory.Region }}){% endblock %}
 
 {% block enc_head %}
+<script src="{{ url_for('enciclopedia.static', filename='mapmaker.js') }}"></script>
 <script>
   // Include external HTML chunks (for history articles)
   function includeHTML() {
@@ -73,6 +74,21 @@
       .then(function(r) { return r.ok ? r.json() : { levels: [] }; })
       .then(function(data) {
         if (!data.levels.length) return;
+        var tab = document.getElementById('mapTab');
+        tab.addEventListener('click', initMapMaker(document.getElementById('Mapa'), data.levels, {
+          url: {{ url_for('enciclopedia.territory_map_data', territory_id=territory.Entidad, part='PART')|tojson }},
+          place: {{ url_for('enciclopedia.place_detail', place_id='PLACE')|tojson }},
+          people: {{ url_for('enciclopedia.pueblos_detail', pid='PEOPLE')|tojson }},
+          reliefZoom: 9,
+          name: {{ (territory.Nombre ~ ', ' ~ vt(territory.tipo) ~ ', ' ~ territory.Region)|tojson }},
+          file: {{ ((('map_' if lang == 'en' else 'mapa_')) ~ territory.Entidad)|tojson }},
+          texts: { hidePanel: {{ t('mm_hide_panel')|tojson }}, showPanel: {{ t('mm_show_panel')|tojson }},
+                   importance: {{ t('mm_importance')|tojson }}, relief: {{ t('mm_relief')|tojson }},
+                   saving: {{ t('mm_saving')|tojson }}, saveFailed: {{ t('mm_save_failed')|tojson }},
+                   loading: {{ t('mm_loading')|tojson }}, failed: {{ t('shape_service')|tojson }},
+                   years: {{ t('shape_years')|tojson }}, count: {{ t('mm_count')|tojson }} }
+        }));
+        tab.hidden = false;
         boxes.forEach(function(box) {
           var select = box.querySelector('select'), year = box.querySelector('input');
           data.levels.forEach(function(l) { select.add(new Option(l.label, l.value)); });
@@ -199,6 +215,7 @@
   <button class="tablinks" onclick="openTab(event, 'Historia')">{{ t('td_tab_history') }}</button>
   <button class="tablinks" onclick="openTab(event, 'Data')">{{ t('tab_data') }}</button>
   <button class="tablinks" onclick="openTab(event, 'Fuentes')">{{ t('td_tab_sources') }}</button>
+  <button class="tablinks" id="mapTab" onclick="openTab(event, 'Mapa')" hidden>{{ t('mm_tab') }}</button>
   <button class="tablinks" onclick="openTab(event, 'Discusion')">{{ t('disc_tab') }}</button>
 </div>
 
@@ -374,6 +391,64 @@
   <hr/>
   <p><a class="suggest-btn collab-btn" target="_blank" rel="noopener"
      href="{{ url_for('enciclopedia.territory_suggest', territory_id=territory.Entidad, kind='tr_source') }}">{{ t('sug_btn_source') }}</a></p>
+</div>
+
+{# Map the user puts together; the tab shows once the territory is known to have a shape. #}
+{% macro map_key(shape, color) %}
+{%- set fog_path = 'M4 15a3 3 0 0 1-.3-6A4 4 0 0 1 11 8a3.5 3.5 0 0 1 0 7Z' %}
+<svg class="mm-key" viewBox="0 0 14 18" data-shape="{{ shape }}" data-color="{{ color }}"{% if shape == 'fog' %} data-path="{{ fog_path }}"{% endif %} aria-hidden="true">
+  {%- if shape == 'line' %}<path d="M0 11H14" stroke="{{ color }}" stroke-width="2.5"/>
+  {%- elif shape == 'triangle' %}<path d="M7 5L13 16H1Z" fill="{{ color }}"/>
+  {%- elif shape == 'fog' %}<path d="{{ fog_path }}" fill="#d3d9de" stroke="{{ color }}"/>
+  {%- else %}<circle cx="7" cy="12.5" r="4.5" fill="{{ color }}"/>
+    {%- if shape == 'cross' %}<path d="M7 9V2.5M4.6 5H9.4" stroke="{{ color }}" stroke-width="1.5"/>{% endif %}
+  {%- endif %}</svg>
+{%- endmacro %}
+{% macro map_row(name, text, shape, color, checked=false, labelled=false, by_importance=true) %}
+      <div class="mm-row">
+        <label class="mm-name"><input type="checkbox" class="mm-show" name="{{ name }}"{% if checked %} checked{% endif %}>
+          {{ map_key(shape, color) }} {{ text }}</label>
+        <label><input type="checkbox" class="mm-label" name="{{ name }}_label"{% if labelled %} checked{% endif %}> {{ t('mm_labels') }}</label>
+        {% if by_importance %}
+        <label>{{ t('mm_importance') }} <select name="{{ name }}_min">
+          <option value="">{{ t('mm_all') }}</option>
+          {% for n in range(2, 9) %}<option value="{{ n }}">&ge; {{ n }}</option>{% endfor %}
+        </select></label>
+        {% endif %}
+      </div>
+{% endmacro %}
+<div id="Mapa" class="tabcontent" style="display:none;">
+  <h2>{{ t('mm_title') }}</h2>
+  <p>{{ t('mm_intro') }}</p>
+  <div class="mm-box">
+    <form class="mm-form" autocomplete="off">
+      <div class="year-dl">
+        <label>{{ t('shape_level') }}: <select name="level"></select></label>
+        <label>{{ t('lbl_year') }}: <input type="number" name="year"></label>
+      </div>
+      <h3>{{ t('mm_places') }}</h3>
+      <label class="mm-inside"><input type="checkbox" name="inside" checked> {{ t('mm_inside') }}</label>
+      {{ map_row('towns', t('mm_towns'), 'dot', '#b3261e', true, true) }}
+      {{ map_row('parishes', t('mm_parishes'), 'cross', '#4a3aa7', true) }}
+      {{ map_row('missions', t('mm_missions'), 'cross', '#1b7f4b') }}
+      {{ map_row('forts', t('mm_forts'), 'dot', '#222222') }}
+      {{ map_row('mines', t('mm_mines'), 'dot', '#c98a00') }}
+      {{ map_row('others', t('mm_others'), 'dot', '#7a7a7a') }}
+      <h3>{{ t('mm_more') }}</h3>
+      {{ map_row('water', t('mm_water'), 'line', '#3b86c4', true, false, false) }}
+      {{ map_row('dioceses', t('mm_dioceses'), 'line', '#c2188f', false, true, false) }}
+      {{ map_row('frontiers', t('mm_frontiers'), 'fog', '#8f99a1', false, true, false) }}
+      {{ map_row('peoples', t('mm_peoples'), 'triangle', '#e0701b', false, true, false) }}
+      <p class="mm-hint">{{ t('mm_hint') }}</p>
+    </form>
+    <div class="mm-side">
+      <div class="mm-map"></div>
+      <p class="mm-foot"><span class="mm-note" role="status"></span>
+        <span class="mm-buttons"><button type="button" class="suggest-btn mm-wide" aria-expanded="true">{{ t('mm_hide_panel') }}</button>
+        <button type="button" class="suggest-btn mm-fit">{{ t('mm_fit') }}</button>
+        <button type="button" class="suggest-btn mm-save" disabled>{{ t('mm_save') }}</button></span></p>
+    </div>
+  </div>
 </div>
 
 {% with disc_scope='territory', disc_id=territory.Entidad %}{% include '_discussion_tab.html' %}{% endwith %}

@@ -193,17 +193,19 @@
           <label><input type="checkbox" name="ciudadvilla" value="1" id="fCiudad" {{ 'checked' if filters.ciudadvilla else '' }}> Ciudad / Villa only</label>
         </div>
         <div class="lookup-row">
-          <input type="text" name="q" id="fLookup" value="{{ lookup }}" placeholder="Look up any place by name (within these filters)…">
+          <input type="text" name="q" id="fLookup" value="{{ lookup }}" placeholder="Search all places by name (OR and * allowed)…">
           <button type="submit" class="btn-id">Search</button>
           {% if lookup %}<a class="clear-lookup" href="{{ url_for('matching.territory_choice', prefix=prefix, idx=idx, region=filters.region, province=filters.province, district=filters.district, central=filters.central, ciudadvilla=filters.ciudadvilla) }}">✕ clear</a>{% endif %}
         </div>
       </form>
       {% if lookup %}<p class="hint">Showing lookup results for “<b>{{ search_term }}</b>” — not the row label.</p>{% endif %}
 
-      {% if not filters.region and not filters.province %}
-        <p class="hint">Select at least a region to search for candidates.</p>
+      {% if candidates and direct %}
+        <p class="count">{{ candidates|length }} place(s) found with this name.</p>
+      {% elif candidates %}
+        <p class="count">No place has this name. {{ candidates|length }} with a similar name:</p>
       {% else %}
-        <p class="count">{{ candidates|length }} candidate(s) found, ranked by toponym &amp; saint match.</p>
+        <p class="hint">No place with this or a similar name{% if filters.region or filters.central or filters.ciudadvilla %} within these filters{% endif %}.</p>
       {% endif %}
 
       <!-- Decision form -->
@@ -255,6 +257,8 @@
             </label>
             <span class="coord-readout" id="coordReadout">Click the map to set the coordinates.</span>
             <button type="button" class="btn-new" id="btnAdoptNew">✓ Save new place</button>
+            <button type="button" class="btn-skip" id="btnMissing" title="The row gets no coordinates">Not in the database, location unknown</button>
+            <span class="hint">Either way, ARCA is told about the missing place when you export.</span>
           </div>
         </div>
         <input type="hidden" name="manual_lat" id="manualLat" value="">
@@ -283,9 +287,8 @@
             </div>
             <div class="matchbar">
               <span class="mb {{ 'mb-orange' if c.match_field == 'variante' else 'mb-green' }}">Toponym: {{ c.match_field }} ({{ c.match_score }})</span>
-              {% if c.saint_status == 'saint_match' %}<span class="mb mb-green">Saint: match</span>
-              {% elif c.saint_status == 'saint_mismatch' %}<span class="mb mb-red">Saint: mismatch</span>
-              {% else %}<span class="mb mb-gray">Saint: none</span>{% endif %}
+              {% if c.outside %}<span class="mb mb-red" title="This place breaks the global constraints set for this run (bounding box, region or province). You can still adopt it.">Outside your constraints</span>{% endif %}
+              {% if c.distance_km is not none %}<span class="mb mb-gray" title="Distance from the centre of the territory this row names, or from its coordinates">{{ c.distance_km }} km</span>{% endif %}
               {% if c.lugar_iglesia_cat in ['Curato', 'Mision cabecera'] %}<span class="mb mb-green">{{ c.lugar_iglesia_cat }}</span>{% endif %}
             </div>
             {% if c.also_adopted_for %}
@@ -485,6 +488,10 @@
       if (!document.getElementById('placeType').value) { alert('Choose a place type.'); return; }
       if (!manualLat.value || !manualLon.value) { alert('Click the map to set the coordinates.'); return; }
       actionInput.value = 'adopt_new'; decisionForm.submit();
+    });
+
+    document.getElementById('btnMissing').addEventListener('click', () => {
+      actionInput.value = 'missing_unlocated'; decisionForm.submit();
     });
 
     // ---- reuse a new place already created for this same toponym ----

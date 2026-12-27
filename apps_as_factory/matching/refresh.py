@@ -52,7 +52,8 @@ import pandas as pd
 #     exactly these from a published results CSV recovers the original base table
 #     that the builder merged onto, so we can re-run the merge with fresh coords.
 _PLACES_NON_COORD = ["gz_id", "cert", "iglesia_cat", "categoria", "categoria_esp",
-                     "coord_start", "coord_end", "matched_coord_start", "matched_coord_end"]
+                     "coord_start", "coord_end", "matched_coord_start", "matched_coord_end",
+                     "outside_gazetteer_dates", "matched_outside_gazetteer_dates"]
 _TERR_NON_COORD = ["entidad_id", "nivel", "tipo", "start", "end"]
 # The coordinate pair has been named differently over time; detect which one a
 # bundle actually used (so a user's OWN lat/lon column is never mistaken for it).
@@ -229,7 +230,10 @@ def refresh_one(prefix, old_zip, routes, workroot, log=print):
         out["error"] = "no _processing.csv or _territory_results.csv in bundle"
         return out
 
+    # A run without a formatted table only has the original one.
     old_results = os.path.join(work, "%s_results.csv" % prefix)
+    if not os.path.exists(old_results):
+        old_results = os.path.join(work, "%s_original_results.csv" % prefix)
 
     # Reconstruct the base tables (user's formatted + original) that the builder
     # merged onto, by stripping the columns a previous export added.
@@ -239,6 +243,13 @@ def refresh_one(prefix, old_zip, routes, workroot, log=print):
         if os.path.exists(src):
             base = _reconstruct_base(_read_csv(src), domain)
             base.to_csv(os.path.join(work, base_name), sep=";", index=False, encoding="utf-8")
+
+    # _reconstruct_base drops fully identical rows; do the same to the cleaned
+    # input so both still hold the same rows per ID (the builder pairs on that).
+    cleaned = os.path.join(work, "%s_cleaned.csv" % prefix)
+    if domain == "places" and os.path.exists(cleaned):
+        _read_csv(cleaned).drop_duplicates().to_csv(
+            cleaned, sep=";", index=False, encoding="utf-8")
 
     # Which optional place fields were in the old bundle -> keep them.
     opt_fields = []

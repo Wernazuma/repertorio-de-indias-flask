@@ -107,15 +107,25 @@ def _importance_rank(categoria):
     return IMPORTANCE_ORDER.index(cat) if cat in IMPORTANCE_ORDER else len(IMPORTANCE_ORDER)
 
 
+def _name_points(row):
+    """5 = the input is the whole nombre, 4 = the whole label, 3 = a whole variant,
+    1 = similar. The matcher's own "exact" is no proof of an identical name: it also
+    covers a name contained in a longer one ("Santa" in "Santa Fe")."""
+    wanted = clean_toponym(str(row.get("ref_Label", "") or ""))
+    kind = str(row.get("toponym_match", ""))
+    if wanted:
+        for col, points in (("lugar_nombre", 5), ("lugar_label", 4), ("lugar_variantes", 3)):
+            value = row.get(col)
+            if value is None or pd.isna(value):
+                continue
+            if wanted in [clean_toponym(p) for p in str(value).split("@")]:
+                return points
+    return {"toponym_nombre": 5, "toponym_label": 4, "toponym_variante": 3,
+            "exact": 1, "fuzzy": 1}.get(kind, 0)
+
+
 def score_row(row):
-    score = 0
-    score += {
-        "toponym_nombre": 5,
-        "toponym_label": 4,
-        "toponym_variante": 3,
-        "fuzzy": 1,
-        "none": 0
-    }.get(str(row.get("toponym_match", "")), 0)
+    score = _name_points(row)
 
     score += {
         "saint_match": 5,
@@ -143,13 +153,13 @@ def score_row(row):
 def disambiguate_candidates(df: pd.DataFrame, ref_point_fn=None) -> pd.DataFrame:
     """Rank each rowID's candidates for the manual disambiguation screen.
 
-    ``ref_point_fn(group_first_row) -> (lat, lon) | None`` supplies the location
-    the input row is expected to sit near (its own coordinates, or the centroid
-    of the territory it names). When given, candidates are ranked by great-circle
-    distance to that point FIRST (proximity-primary), so a place in a neighbouring
-    container outranks an equally-named one far away. Without it, the explicit
-    ref_lat / ref_lon columns are used if present, else distance is unavailable
-    and ranking falls back to score / importance.
+    ``ref_point_fn(group_first_row) -> (lat, lon, precise) | None`` supplies the
+    location the input row is expected to sit near. A PRECISE one (the row's own
+    coordinates, the partido / jurisdiccion it names) ranks candidates by distance
+    first, so a place in a neighbouring container outranks an equally-named one far
+    away. The centre of a diocese or province is too rough for that: identical
+    names come first, then the score, and distance only separates equals. Without
+    ref_point_fn the ref_lat / ref_lon columns are used if present.
     """
     candidates = df[df["phase_1a_outcome"] == "candidate"].copy()
     grouped = candidates.groupby("rowID")
@@ -159,9 +169,12 @@ def disambiguate_candidates(df: pd.DataFrame, ref_point_fn=None) -> pd.DataFrame
         group = group.drop_duplicates(subset=["gz_id"], keep="first").copy()
 
         # Prefer stronger toponym matches if available
-        strong = {"toponym_nombre", "toponym_label"}
-        if group["toponym_match"].isin(strong).any():
-            group = group[group["toponym_match"].isin(strong)].copy()
+        core = _input_core(group["ref_Label"].iloc[0]) if "ref_Label" in group.columns else ""
+        strong = group["toponym_match"].isin({"toponym_nombre", "toponym_label"})
+        if core:    # a bare saint's name is identical to far too many places
+            strong |= group.apply(_name_points, axis=1) >= 4
+        if strong.any():
+            group = group[strong].copy()
 
         # Drop saint mismatches if any saint match exists
         if (group["saint_match"] == "saint_match").any():
@@ -174,8 +187,6 @@ def disambiguate_candidates(df: pd.DataFrame, ref_point_fn=None) -> pd.DataFrame
         # is far more identifying than one agreeing only on the saint dedication
         # ("San Pedro" is everywhere). Reward a core match, and neutralise a saint
         # bonus that rests on nothing but a coincidental saint agreement.
-        core = _input_core(group["ref_Label"].iloc[0]) if "ref_Label" in group.columns else ""
-
         def _name_adjust(r):
             if not core:
                 return 0
@@ -190,16 +201,14 @@ def disambiguate_candidates(df: pd.DataFrame, ref_point_fn=None) -> pd.DataFrame
 
         # Proximity: the reference point is where the input row is expected to
         # sit — its own coordinates, or (via ref_point_fn) the centroid of the
-        # territory it names. Each candidate's great-circle distance to it is the
-        # PRIMARY ranking key, so the geographically closest candidate is offered
-        # first and a far-off container sinks to the bottom. Candidates (or inputs)
-        # without a usable distance get NaN and sort last, falling back to
-        # score / importance.
+        # territory it names. Candidates (or inputs) without a usable distance get
+        # NaN and sort last, falling back to score / importance.
         ref_pt = ref_point_fn(group.iloc[0]) if ref_point_fn is not None else None
         if ref_pt is None:
             il = _coord(group["ref_lat"].iloc[0]) if "ref_lat" in group.columns else None
             io = _coord(group["ref_lon"].iloc[0]) if "ref_lon" in group.columns else None
-            ref_pt = (il, io) if (il is not None and io is not None) else None
+            ref_pt = (il, io, True) if (il is not None and io is not None) else None
+        precise = ref_pt is not None and (len(ref_pt) < 3 or bool(ref_pt[2]))
         if ref_pt is not None and "lat" in group.columns and "lon" in group.columns:
             dist = group.apply(
                 lambda r: _haversine_km(ref_pt[0], ref_pt[1], r.get("lat"), r.get("lon")),
@@ -212,14 +221,22 @@ def disambiguate_candidates(df: pd.DataFrame, ref_point_fn=None) -> pd.DataFrame
         else:
             group["distance_km"] = float("nan")
 
-        # Proximity BAND, not raw distance, is the primary key: candidates within
+        # With a precise reference point the proximity BAND, not raw distance, is
+        # the primary key: candidates within
         # the same ~PROXIMITY_BUCKET_KM band are then ordered by name score (so the
         # better toponym wins among nearby places — e.g. Chipao over a same-area
         # San Pedro), while a far-off container lands in a higher band and sinks.
-        # No usable distance -> last band, ranked on name score alone.
-        def _band(d):
+        # No usable distance -> last band, ranked on name score alone. A candidate
+        # INSIDE the partido / jurisdiccion named is in the first band wherever in
+        # that unit it lies. With a rough point there is only one band.
+        def _band(r):
+            if not precise:
+                return 0
+            if str(r.get("territories_match", "")).startswith(("partido", "jurisdiccion")):
+                return 0
+            d = r["distance_km"]
             return int(d // PROXIMITY_BUCKET_KM) if pd.notna(d) else 10 ** 6
-        group["_band"] = group["distance_km"].apply(_band)
+        group["_band"] = group.apply(_band, axis=1)
 
         # Break remaining ties by place importance (Ciudad > Villa > … ).
         group["_importance"] = group.get("lugar_categoria", "").apply(_importance_rank) \

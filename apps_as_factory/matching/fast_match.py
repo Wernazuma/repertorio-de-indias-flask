@@ -1,5 +1,7 @@
 # main/matching/fast_match.py
+import os
 import re
+import unicodedata
 import pandas as pd
 from rapidfuzz import process, fuzz
 from .score import decide_phase_outcome
@@ -21,6 +23,12 @@ FUZZY_PREFILTER_MIN_LEN = 4      # only expand tokens of at least this length
 COMMON_PREFILTER_TOKENS = {"santa", "san", "santo", "nuestra", "senora", "maria"}
 
 
+def territorial_columns(ref_df: pd.DataFrame) -> list:
+    """Gazetteer columns that belong to any territorial level."""
+    return [c for c in ref_df.columns if not c.startswith("ref_")
+            and any(level in c for level, _ in _TERRITORY_LEVELS)]
+
+
 def collapse_reference(ref_df: pd.DataFrame, logger=None) -> pd.DataFrame:
     """Collapse the per-time-slice reference to one row per place (gz_id).
 
@@ -39,11 +47,7 @@ def collapse_reference(ref_df: pd.DataFrame, logger=None) -> pd.DataFrame:
     if "gz_id" not in ref_df.columns:
         return ref_df
 
-    terr_cols = set()
-    for level, _ in _TERRITORY_LEVELS:
-        for c in ref_df.columns:
-            if level in c and not c.startswith("ref_"):
-                terr_cols.add(c)
+    terr_cols = set(territorial_columns(ref_df))
 
     def uniq_join(series):
         seen = []
@@ -158,6 +162,18 @@ def get_candidates(clean_label: str, ref_df: pd.DataFrame, ref_index: dict,
     
     return candidates
 
+def _fold(text):
+    """Lower-cased, without accents: "Vélez" and "Velez" are the same name."""
+    text = unicodedata.normalize("NFD", str(text).lower())
+    return "".join(ch for ch in text if not unicodedata.combining(ch))
+
+
+def _fold_series(ser):
+    """_fold for a whole column."""
+    return (ser.astype(str).str.lower().str.normalize("NFD")
+            .str.replace(r"[\u0300-\u036f]", "", regex=True))
+
+
 def _level_compare(ref_in_val, ref_vals):
     """Compare one input value against the gazetteer values at a single level.
 
@@ -196,6 +212,10 @@ _TERRITORY_LEVELS = [
     ("region", ["ref_Region"]),
 ]
 
+# A unit one source calls a partido is often filed as a jurisdiccion, and the
+# reverse, so each of the two also answers for the other.
+_SIBLING_LEVEL = {"partido": "jurisdiccion", "jurisdiccion": "partido"}
+
 
 def _input_value_at_level(row, level, possible_fields):
     """Return the (lower-cased, region-mapped) input value for a level, or None
@@ -218,7 +238,7 @@ def _input_value_at_level(row, level, possible_fields):
         if not code:
             return None
         return code.lower()
-    return ref_in_val.lower()
+    return _fold(ref_in_val)
 
 
 def _gazetteer_values_at_level(ref_row, level):
@@ -229,7 +249,26 @@ def _gazetteer_values_at_level(ref_row, level):
         # Canonicalise to the code, matching the code-based input (robust whether
         # lugar_region holds "CHA" or "Charcas"); keep the raw value if unknown.
         vals = [(region_to_code(v) or v) for v in vals]
-    return [v.lower() for v in vals]
+    return [_fold(v) for v in vals]
+
+
+def _compare_at_level(ref_in_val, ref_row, level):
+    """(match_type, comparable) of an input value at a level of one candidate.
+
+    match_type: "exact" | "fuzzy" | "via_<other level>" | None. The other level of
+    the partido / jurisdiccion pair is only tried when the named one disagrees, and
+    must carry the whole name. ``comparable`` is False when the gazetteer has no
+    value at the named level (absence is no contradiction)."""
+    ref_vals = _gazetteer_values_at_level(ref_row, level)
+    match_type = _level_compare(ref_in_val, ref_vals) if ref_vals else None
+    if match_type:
+        return match_type, True
+    sibling = _SIBLING_LEVEL.get(level)
+    if sibling:
+        whole = re.compile(r"\b" + re.escape(ref_in_val) + r"\b")
+        if any(whole.search(v) for v in _gazetteer_values_at_level(ref_row, sibling)):
+            return f"via_{sibling}", True
+    return None, bool(ref_vals)
 
 
 # ---------------------------------------------------------------------------
@@ -261,8 +300,8 @@ def _level_blob(ref_df: pd.DataFrame, level: str) -> pd.Series:
         ser = ref_df[cols[0]].astype(str).map(lambda v: (region_to_code(v) or v))
         blob = ser.replace("nan", "").fillna("").astype(str).str.strip().str.lower()
     elif cols:
-        blob = (ref_df[cols].replace("nan", "").fillna("")
-                .astype(str).agg(" ".join, axis=1).str.strip().str.lower())
+        blob = _fold_series(ref_df[cols].replace("nan", "").fillna("")
+                            .astype(str).agg(" ".join, axis=1).str.strip())
     else:
         blob = pd.Series([""] * len(ref_df), index=ref_df.index)
     cache[level] = blob
@@ -284,6 +323,7 @@ def context_allowed_ids(ref_df: pd.DataFrame, level, value):
     """Index labels of reference rows whose gazetteer value AT ``level`` matches
     ``value`` — the same exact, level-specific gate the old prefilter_by_territory
     used (input Provincia_menor/Jurisdiccion == that level in the reference).
+    Partido and jurisdiccion answer for each other (see _SIBLING_LEVEL).
 
     Rows without a value at this level are NOT kept here: a Tlaxcala-jurisdiccion
     input should only fuzzy-score places in Tlaxcala's jurisdiccion. Anything
@@ -296,9 +336,11 @@ def context_allowed_ids(ref_df: pd.DataFrame, level, value):
     """
     if not level or not value:
         return None
-    blob = _level_blob(ref_df, level)
     pattern = r"\b" + re.escape(value) + r"\b"
-    present = blob.str.contains(pattern, regex=True, na=False)
+    present = _level_blob(ref_df, level).str.contains(pattern, regex=True, na=False)
+    if level in _SIBLING_LEVEL:
+        present |= _level_blob(ref_df, _SIBLING_LEVEL[level]).str.contains(
+            pattern, regex=True, na=False)
     if not present.any():
         return None  # context unknown at this level — don't filter
     return set(ref_df.index[present])
@@ -348,8 +390,8 @@ def _all_territory_blob(ref_df):
         cols += [c for c in ref_df.columns if level in c and not c.startswith("ref_")]
     cols = list(dict.fromkeys(cols))
     if cols:
-        blob = (ref_df[cols].replace("nan", "").fillna("")
-                .astype(str).agg(" ".join, axis=1).str.strip().str.lower())
+        blob = _fold_series(ref_df[cols].replace("nan", "").fillna("")
+                            .astype(str).agg(" ".join, axis=1).str.strip())
     else:
         blob = pd.Series([""] * len(ref_df), index=ref_df.index)
     cache["blob"] = blob
@@ -386,57 +428,115 @@ def _centroid_of(ref_df, ids):
     return None, 0
 
 
+_NIVELES_FILE = os.path.join("data", "Niveles_matching.csv")
+_SMALL_ENTITIES = None     # folded name -> {Entidad_ID} of partidos/jurisdicciones
+
+
+def _small_entities():
+    """Which partidos / jurisdicciones carry a name (as Label, Nombre or variant).
+    One entity filed at both levels keeps one ID, so it counts once."""
+    global _SMALL_ENTITIES
+    if _SMALL_ENTITIES is None:
+        names = {}
+        niv = pd.read_csv(_NIVELES_FILE, sep=";", dtype=str, encoding="utf-8-sig").fillna("")
+        niv = niv[niv["Nivel"].str.lower().isin(_SIBLING_LEVEL)]
+        for lab, nom, var, ent in zip(niv["Label"], niv["Nombre"], niv["Variantes"],
+                                      niv["Entidad_ID"]):
+            for name in [lab, nom] + var.split("@"):
+                name = _fold(name).strip()
+                if name:
+                    names.setdefault(name, set()).add(ent)
+        _SMALL_ENTITIES = names
+    return _SMALL_ENTITIES
+
+
+def _places_in_small_unit(ref_df, value):
+    """Index labels of the places in the partido / jurisdiccion called ``value``.
+    None when no such unit is known OR when several different ones share the name:
+    the centre of homonyms in, say, Oaxaca and Paraguay means nothing. Memoised."""
+    cache = ref_df.attrs.setdefault("_places_in_small_unit", {})
+    if value in cache:
+        return cache[value]
+    ids = None
+    entities = _small_entities().get(value, set())
+    if len(entities) == 1:
+        ent = next(iter(entities))
+        hit = pd.Series(False, index=ref_df.index)
+        for level in _SIBLING_LEVEL:
+            col = f"{level}_entidad_id"
+            if col in ref_df.columns:
+                hit |= ref_df[col].astype(str).str.split().map(lambda t: ent in t)
+        ids = set(ref_df.index[hit]) or None
+    elif not entities and "lugar_partido_generico" in ref_df.columns:
+        # Not a historical unit, but perhaps one of the generic partidos.
+        same = ref_df[_fold_series(ref_df["lugar_partido_generico"]) == value]
+        if len(same.groupby(["lugar_provincia_generica", "lugar_region"])) == 1:
+            ids = set(same.index)
+    cache[value] = ids
+    return ids
+
+
+def _places_at_level(ref_df, level, value):
+    """Places carrying ``value`` at that level, else at any level."""
+    present = _level_blob(ref_df, level).str.contains(
+        r"\b" + re.escape(value) + r"\b", regex=True, na=False)
+    return set(ref_df.index[present]) if present.any() else _places_for_value(ref_df, value)
+
+
 def row_reference_point(row, ref_df):
-    """The (lat, lon) an input row is expected to sit near, for proximity ranking:
+    """Where an input row is expected to sit, for proximity ranking:
+    (lat, lon, precise), or None when nothing locates it.
 
-      1. the row's OWN coordinates (ref_lat / ref_lon) when it supplied them;
-      2. otherwise the median centroid of the gazetteer places that satisfy the
-         row's territorial context. Every level the row names (jurisdiccion,
-         obispado, region, …) is located across ALL gazetteer territorial columns
-         (so a vocabulary mismatch — input "Jurisdiccion Azangaro" vs gazetteer
-         "Partido Azangaro" — still finds the cluster), then those row-sets are
-         INTERSECTED from the finest level outward. A clue is only folded in while
-         the intersection stays backed by >= _MIN_CONTAINER_PLACES, so a second
-         clue PINS an ambiguous toponym — "Santa Fe" + "Obispado Buenos Aires"
-         lands in the Río de la Plata, not at same-named Santa Fe de Bogotá — yet
-         a clue that would wipe the set out (a mismatch) is simply skipped.
+    ``precise`` is True for the row's OWN coordinates and for the centre of the
+    partido / jurisdiccion it names. The centre of anything larger (a diocese, a
+    province) is only a rough hint: ranking must not let it outweigh the name.
 
-    Returns None when neither coordinates nor a locatable container is available.
+    A partido / jurisdiccion is not used when several units share its name, nor
+    when it has no place in common with the larger territory the row names; the
+    larger territory then provides the (rough) centre.
     """
     lat = _parse_coord(row.get("ref_lat"))
     lon = _parse_coord(row.get("ref_lon"))
     if lat is not None and lon is not None:
-        return (lat, lon)
+        return (lat, lon, True)
     if "lat" not in ref_df.columns or "lon" not in ref_df.columns:
         return None
 
-    acc = None            # running intersection of clue row-sets (>= min)
-    weak = None           # a thin (< min) finest centroid, last-resort fallback
+    small, coarse = [], []
     for level, fields in _TERRITORY_LEVELS:
         val = _input_value_at_level(row, level, fields)
         if not val:
             continue
-        ids = _places_for_value(ref_df, val)
-        if not ids:
-            continue
-        if acc is None:
-            centroid, count = _centroid_of(ref_df, ids)
-            if count >= _MIN_CONTAINER_PLACES:
-                acc = ids
-            elif weak is None and centroid is not None:
-                weak = centroid
-            continue
-        nxt = acc & ids
-        # Fold this coarser clue in only if it keeps a well-populated cluster;
-        # otherwise it conflicts with (or doesn't refine) the finer context — skip it.
-        if len(nxt) >= _MIN_CONTAINER_PLACES:
-            acc = nxt
+        if level in _SIBLING_LEVEL:
+            ids = _places_in_small_unit(ref_df, val)
+            if ids:
+                small.append(ids)
+        else:
+            ids = _places_at_level(ref_df, level, val)
+            if ids:
+                coarse.append(ids)
 
+    for ids in small:
+        if any(not (ids & larger) for larger in coarse):
+            continue
+        centroid, _ = _centroid_of(ref_df, ids)
+        if centroid is not None:
+            return centroid + (True,)
+
+    # Rough centre: the larger territories intersected from the finest outward,
+    # each folded in only while a well-populated cluster remains.
+    acc = None
+    for ids in coarse:
+        if acc is None:
+            if _centroid_of(ref_df, ids)[1] >= _MIN_CONTAINER_PLACES:
+                acc = ids
+        elif len(acc & ids) >= _MIN_CONTAINER_PLACES:
+            acc = acc & ids
     if acc is not None:
         centroid, _ = _centroid_of(ref_df, acc)
         if centroid is not None:
-            return centroid
-    return weak
+            return centroid + (False,)
+    return None
 
 
 def global_constraint_ids(ref_df: pd.DataFrame, constraints):
@@ -507,11 +607,9 @@ def territory_match(row, ref_row):
         if ref_in_val is None:
             continue  # level not available in input — skip
 
-        ref_vals = _gazetteer_values_at_level(ref_row, level)
-        if not ref_vals:
+        match_type, comparable = _compare_at_level(ref_in_val, ref_row, level)
+        if not comparable:
             continue  # gazetteer absence at this level — not a contradiction
-
-        match_type = _level_compare(ref_in_val, ref_vals)
         if match_type is None:
             # Both sides had a value but disagreed — contradiction; veto.
             return ("", "", True)
@@ -526,7 +624,8 @@ def territory_detail(row, ref_row):
     """For display in disambiguation: report the FINEST level at which both the
     input and the gazetteer candidate have a value, and whether they agree.
 
-    Returns (level_key, status) with status in 'exact' | 'fuzzy' | 'mismatch',
+    Returns (level_key, status) with status in 'exact' | 'fuzzy' | 'mismatch' |
+    'via_partido' | 'via_jurisdiccion' (found at the other one of the two levels),
     or ('', '') when no level is comparable. Unlike territory_match (used for
     filtering), this surfaces a fine-level disagreement even when a coarser level
     would match — e.g. the candidate is in the right Region but NOT in the
@@ -537,10 +636,9 @@ def territory_detail(row, ref_row):
         ref_in_val = _input_value_at_level(row, level, possible_fields)
         if ref_in_val is None:
             continue
-        ref_vals = _gazetteer_values_at_level(ref_row, level)
-        if not ref_vals:
+        match_type, comparable = _compare_at_level(ref_in_val, ref_row, level)
+        if not comparable:
             continue  # not comparable at this level — look coarser
-        match_type = _level_compare(ref_in_val, ref_vals)
         return (level, match_type if match_type else "mismatch")
     return ("", "")
 
@@ -813,6 +911,13 @@ def match_batch(input_df, ref_df, ref_index, saints_list, start=0, end=None, log
                 else:
                     # Regular comparison against label/nombre/variantes
                     saint_status, toponym_type, score_val = compare_toponyms(label_cleaned, ref_row, saints_list)
+
+                # The label is the whole name too ("Salta", whose nombre is
+                # "Salta del Tucuman"): identical, though second to a nombre match.
+                label_match = (not nombre_match and clean_toponym(
+                    str(ref_row.get("lugar_label", "") or "")) == label_cleaned)
+                if label_match:
+                    toponym_type = "toponym_label"
                 
                 cat_status = compare_category(
                     row.get("ref_categoria"),
@@ -888,7 +993,8 @@ def match_batch(input_df, ref_df, ref_index, saints_list, start=0, end=None, log
                     "lugar_label": ref_row.get("lugar_label", ""),
                     "lugar_partido_generico": ref_row.get("lugar_partido_generico", ""),
                     "lugar_provincia_generica": ref_row.get("lugar_provincia_generica", ""),
-                    "nombre_match": nombre_match,
+                    # 2 = whole nombre, 1 = whole label, 0 = anything less.
+                    "identical": 2 if nombre_match else int(label_match and not is_saint_only),
                     "saint_only": is_saint_only,
                     "had_mismatch": had_mismatch,
                 })
@@ -989,23 +1095,30 @@ def match_batch(input_df, ref_df, ref_index, saints_list, start=0, end=None, log
                         logger.info(f"  No territorial filtering applied (no input territorial data)")
 
             # --- Name priority WITHIN the surviving (territory-consistent) set ---
-            nombre_matches = [r for r in row_candidates if r.get("nombre_match", False)]
+            # A nombre match outranks a label match: Lima the city, not a hamlet
+            # labelled Lima.
+            best_name = max((r.get("identical", 0) for r in row_candidates), default=0)
+            identical = [r for r in row_candidates if best_name and r["identical"] == best_name]
+            # Among identical names, one filed at the level the input names beats
+            # one found through the partido / jurisdiccion counterpart.
+            own_level = [r for r in identical if "_via_" not in r["territories_match"]]
+            identical = own_level or identical
             saint_only_matches = [r for r in row_candidates if r.get("saint_only", False)]
             substantive_matches = [r for r in row_candidates if not r.get("saint_only", False)]
 
             if logger:
-                logger.info(f"  Nombre matches (exact on lugar_nombre): {len(nombre_matches)}")
+                logger.info(f"  Identical names (lugar_nombre or lugar_label): {len(identical)}")
                 logger.info(f"  Saint-only matches: {len(saint_only_matches)}")
                 logger.info(f"  Substantive matches: {len(substantive_matches)}")
 
-            # Priority 1: If we have nombre matches, ONLY keep those
-            if nombre_matches:
-                row_candidates = nombre_matches
+            # Priority 1: If we have identical names, ONLY keep those
+            if identical:
+                row_candidates = identical
                 if logger:
-                    logger.info(f"  NOMBRE PRIORITY: Keeping ONLY {len(row_candidates)} nombre matches, discarding {len(substantive_matches) - len(nombre_matches)} others")
+                    logger.info(f"  NAME PRIORITY: Keeping ONLY {len(row_candidates)} identical names")
                     for r in row_candidates:
                         logger.info(f"     gz_id={r['gz_id']}: {r['lugar_label']}")
-            # Priority 2: If we have substantive matches but NO nombre matches, discard saint-only
+            # Priority 2: If we have substantive matches but NO identical names, discard saint-only
             elif substantive_matches:
                 row_candidates = substantive_matches
                 if logger and saint_only_matches:
@@ -1032,7 +1145,7 @@ def match_batch(input_df, ref_df, ref_index, saints_list, start=0, end=None, log
 
             def _finalize(r, outcome):
                 r["phase_1a_outcome"] = outcome
-                r.pop("nombre_match", None)
+                r.pop("identical", None)
                 r.pop("saint_only", None)
                 r.pop("had_mismatch", None)
                 return r

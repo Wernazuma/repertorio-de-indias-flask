@@ -61,6 +61,7 @@
 </head>
 <body>
   <div class="topbar">
+    {% include '_home_link.html' %}
     <h1>Territory matching <span class="prefix">{{ prefix }}</span></h1>
     <div class="progress-wrap">
       <div class="progress-bar"><div class="progress-fill" style="width: {{ ((done)/total*100)|round(1) if total else 0 }}%"></div></div>

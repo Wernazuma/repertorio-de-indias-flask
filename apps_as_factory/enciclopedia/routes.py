@@ -1063,7 +1063,9 @@ def people_detail(OficialID):
 
     oficiales_entity_data = [o for o in oficiales_entity_csv if o.get('OficialID') == OficialID]
     oficiales_foreignkeys_data = [f for f in oficiales_foreignkeys_csv if f.get('OficialID') == OficialID]
-    oficiales_entity_data = sorted(oficiales_entity_data, key=lambda x: x.get('Ultima_Fecha_num'))
+    # Offices in chronological order; their position is their number on the map
+    from .career import career, has_map, office_years
+    oficiales_entity_data, career_places = career(people, oficiales_entity_data)
 
     # Fresh copies carrying a curated '_more' dict for the per-row popup (never
     # mutate the module-level cached rows).
@@ -1071,10 +1073,12 @@ def people_detail(OficialID):
     for o in oficiales_entity_data:
         item = dict(o)
         item['_more'] = _office_more(o)
+        item['_years'] = office_years(o)
         entity_view.append(item)
 
     return render_template('people_detail.html', people=people,
                            oficiales_entity_data=entity_view,
+                           career_places=career_places if has_map(people, career_places) else [],
                            bio_more=_bio_more(people),
                            oficiales_foreignkeys_data=oficiales_foreignkeys_data)
 

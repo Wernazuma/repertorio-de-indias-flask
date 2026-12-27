@@ -9,6 +9,7 @@ from dateutil.parser import parse
 import tempfile
 from datetime import datetime
 from . import bp
+import workdir
 
 #app = Flask(__name__, template_folder=os.path.join(os.path.dirname(__file__), 'templates'))
 #app.secret_key = 'your-secret-key-here'  # Change this to a random secret key
@@ -342,6 +343,7 @@ def upload_file():
 
     folder = current_app.config['UPLOAD_FOLDER']
     os.makedirs(folder, exist_ok=True)
+    workdir.sweep(folder=folder)  # drop runs abandoned for 30 days
 
     # Desired name (chosen by the user after a conflict warning), else the upload name.
     desired = (request.form.get('desired_name') or '').strip()

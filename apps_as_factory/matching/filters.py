@@ -81,7 +81,11 @@ def ensure_dtype_consistency(ref_df: pd.DataFrame) -> pd.DataFrame:
     numeric_exceptions = ["lat", "lon"]
     for col in ref_df.columns:
         if col in numeric_exceptions:
-            ref_df[col] = pd.to_numeric(ref_df[col], errors="coerce")
+            # The gazetteer writes decimals with a comma ("19,4338"), which
+            # to_numeric alone would turn into NaN.
+            ref_df[col] = pd.to_numeric(
+                ref_df[col].astype(str).str.replace(",", ".", regex=False),
+                errors="coerce")
         elif ref_df[col].dtype in ["float64", "int64"]:
             ref_df[col] = ref_df[col].astype("Int64", errors="ignore")
         else:

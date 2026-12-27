@@ -16,9 +16,11 @@ from . import bp
 from . import stash
 from enciclopedia import data_sink, antibot
 import workdir
-from .main import match_phase_1, match_phase_1b, run_pipeline, read_status
+from .main import (match_phase_1, match_phase_1b, run_pipeline, read_status,
+                   load_collapsed_reference)
+from .fast_match import territorial_columns
 from .cleaning import clean_toponym
-from .saints import load_saints, extract_saint, compare_saints
+from . import missing_places, place_search
 from .filters import ensure_dtype_consistency
 from .regions import region_code_to_name
 
@@ -78,7 +80,8 @@ def _identified_places(prefix):
         return []
     df = pd.read_csv(processing_path, sep=";", encoding="utf-8")
     df["gz_id"] = pd.to_numeric(df["gz_id"], errors="coerce").astype("Int64")
-    sub = df[df["phase_1a_outcome"].isin(["auto_adopt", "adopted_candidate"])]
+    sub = df[df["phase_1a_outcome"].isin(["auto_adopt", "adopted_candidate"])
+             & df["gz_id"].notna()].drop_duplicates("gz_id")
     if sub.empty:
         return []
     gaz = _gaz_indexed()   # cached, read-only (deduped + indexed by gz_id)
@@ -618,23 +621,39 @@ def disambiguate():
         if decided:
             _save_undo(prefix, "disambiguation", idx, rowID,
                        "reject" if selected_gz == "reject" else f"adopt {selected_gz}")
-            is_candidate = (df["rowID"] == rowID) & (df["phase_1a_outcome"] == "candidate")
+            # Optional: take the same decision for every still-pending row with the
+            # same label + territorial context (as in manual resolution).
+            targets = [rowID]
+            if request.form.get("apply_same_context"):
+                targets = _same_context_ids(df, rowID) or targets
+            pending = df["phase_1a_outcome"] == "candidate"
             if selected_gz == "reject":
                 # Rejecting all candidates does NOT discard the row — it goes back
                 # to manual resolution in step 3. Collapse to one relegated
                 # placeholder (clear gz_id) and drop the other candidate rows.
-                cand_idx = df.index[is_candidate].tolist()
-                if cand_idx:
-                    df.loc[cand_idx[0], "phase_1a_outcome"] = "relegated"
-                    df.loc[cand_idx[0], "gz_id"] = pd.NA
-                    if len(cand_idx) > 1:
-                        df = df.drop(index=cand_idx[1:])
+                surplus = []
+                for rid in targets:
+                    cand_idx = df.index[pending & (df["rowID"] == rid)].tolist()
+                    if cand_idx:
+                        df.loc[cand_idx[0], "phase_1a_outcome"] = "relegated"
+                        df.loc[cand_idx[0], "gz_id"] = pd.NA
+                        surplus += cand_idx[1:]
+                df = df.drop(index=surplus)
+                if len(targets) > 1:
+                    flash(f"Rejected the candidates of {len(targets)} rows sharing this label & territory context.")
             else:
                 try:
                     gz_val = int(selected_gz)
-                    df.loc[is_candidate & (df["gz_id"] == gz_val), "phase_1a_outcome"] = "adopted_candidate"
-                    df.loc[is_candidate & (df["gz_id"] != gz_val), "phase_1a_outcome"] = "deleted_candidate"
+                    chosen = pending & (df["gz_id"] == gz_val).fillna(False)
+                    # A sibling that was never offered this place stays pending.
+                    offered = set(df.loc[chosen, "rowID"])
+                    targets = [rid for rid in targets if rid == rowID or rid in offered]
+                    in_scope = pending & df["rowID"].isin(targets)
+                    df.loc[in_scope & chosen, "phase_1a_outcome"] = "adopted_candidate"
+                    df.loc[in_scope & ~chosen, "phase_1a_outcome"] = "deleted_candidate"
                     _record_attested_variant(prefix, df, rowID, gz_val)
+                    if len(targets) > 1:
+                        flash(f"Adopted Indias ID {gz_val} for {len(targets)} rows sharing this label & territory context.")
                 except ValueError:
                     pass
             df.to_csv(processing_path, sep=";", index=False, encoding="utf-8")
@@ -808,6 +827,7 @@ def disambiguate():
             context_json=json.dumps(context_points),
             input_json=json.dumps(input_point),
             table_context=_submitted_context(prefix, current_row_id, span=2),
+            same_context_count=len(_same_context_ids(df, current_row_id)),
             can_undo=_can_undo(prefix, "disambiguation"),
         )
     except Exception as e:
@@ -1039,8 +1059,7 @@ def lift_adoption(prefix):
 # Cached gazetteer + entidades (for the Phase 3b relaxed search)
 # ---------------------------------------------------------------------------
 
-_GAZ_DF = None
-_SAINTS = None
+_PLACE_INDEX = None
 
 # The 38 MB reference gazetteer, cached in memory (read-only) so the interactive
 # disambiguation / manual-resolution screens never re-parse it per click. Two
@@ -1060,29 +1079,33 @@ def _gaz_int():
 
 
 def _gaz_indexed():
-    """Gazetteer deduped on gz_id and indexed by it (for .loc lookups). Cached."""
+    """One row per place, indexed by gz_id (for .loc lookups). Cached.
+
+    The territorial columns hold the UNION over all of a place's time slices, the
+    same view the matcher uses. Keeping only the first (oldest) slice reported
+    false mismatches: Buenos Aires belonged to the diocese of Paraguay before
+    1627, so an input "Obispado = Buenos Aires" looked contradictory. Everything
+    else (names, raw comma-decimal lat/lon) comes from the first slice."""
     global _GAZ_INDEXED
     if _GAZ_INDEXED is None:
-        _GAZ_INDEXED = _gaz_int().drop_duplicates(subset=["gz_id"]).set_index("gz_id")
+        g = _gaz_int().drop_duplicates(subset=["gz_id"]).set_index("gz_id")
+        union = load_collapsed_reference().set_index("gz_id")
+        for c in territorial_columns(g):
+            if c in union.columns:
+                g[c] = union[c].reindex(g.index)
+        _GAZ_INDEXED = g
     return _GAZ_INDEXED
 _ENTIDADES_DF = None
 
-CENTRAL_IGLESIA = {"Curato", "Mision cabecera"}
-CIUDAD_VILLA = {"Ciudad", "Villa"}
 PLACE_TYPES = ["Ciudad", "Villa", "Pueblo", "Poblacion", "Rural", "Fuerte", "Localidad"]
 
 
-def _load_gaz():
-    global _GAZ_DF, _SAINTS
-    if _GAZ_DF is None:
-        # NOTE: do NOT run ensure_dtype_consistency here — it coerces the
-        # comma-decimal lat/lon ("20,676143") to NaN. _to_coord parses the
-        # raw strings instead.
-        ref = pd.read_csv(GAZETTEER_FILE, sep=";", encoding="utf-8")
-        ref["_gz"] = pd.to_numeric(ref["gz_id"], errors="coerce")
-        _GAZ_DF = ref
-        _SAINTS = load_saints(os.path.join("data", "santos.csv"))
-    return _GAZ_DF, _SAINTS
+def _place_index():
+    """Every place once, for the manual search. Cached; treat as read-only."""
+    global _PLACE_INDEX
+    if _PLACE_INDEX is None:
+        _PLACE_INDEX = place_search.build_index(_entidades(), _gzinfo(), _to_coord)
+    return _PLACE_INDEX
 
 
 def _entidades():
@@ -1108,140 +1131,6 @@ def _all_region_codes():
     d = _entidades()
     return sorted(c for c in d["region"].dropna().astype(str).str.strip().unique()
                   if c and c.lower() not in ("dummy", "nan"))
-
-
-def _best_toponym(lc, cand):
-    """Best (field, score 0-100) of the cleaned input vs nombre/label/variantes."""
-    best_field, best = None, 0
-    for field, col in (("nombre", "lugar_nombre"), ("label", "lugar_label"), ("variante", "lugar_variantes")):
-        val = cand.get(col)
-        if pd.isna(val) or not str(val).strip():
-            continue
-        for piece in clean_toponym(str(val)).split("@"):
-            piece = piece.strip()
-            if not piece:
-                continue
-            s = fuzz.partial_ratio(lc, piece)
-            if s > best:
-                best, best_field = s, field
-    return best_field, best
-
-
-def _search_relegated(ref_label, region_code, province, district, central, ciudadvilla,
-                      bbox=None, limit=20):
-    """Search the gazetteer for candidates within the chosen territory + place-type
-    filters, ranked by toponym field (nombre>label>variante) and saint match.
-
-    No fuzzy cut-off is applied: the relegated label can be misleading (e.g.
-    "Curato de la Catedral" is actually "Charcas"), so every place in the chosen
-    territory is offered, just ranked by name similarity.
-
-    ``bbox`` is the optional global bounding box [west, south, east, north] the
-    user drew on the constraints map; when present, candidates whose coordinates
-    fall outside it (or that have no coordinates) are dropped, mirroring the
-    Phase 1 global constraint so the box also binds the manual-resolution draw."""
-    ref, saints = _load_gaz()
-    lc = clean_toponym(str(ref_label or ""))
-    if not lc:
-        return []
-
-    # Parse the optional bounding box once into (west, south, east, north).
-    box = None
-    if bbox and len(bbox) == 4:
-        try:
-            w, s, e, n = (float(x) for x in bbox)
-            box = (min(w, e), min(s, n), max(w, e), max(s, n))
-        except (TypeError, ValueError):
-            box = None
-
-    df = ref
-    if district and district != "Unknown":
-        df = df[df["lugar_partido_generico"].astype(str).str.strip() == district]
-    elif province:
-        df = df[df["lugar_provincia_generica"].astype(str).str.strip() == province]
-    elif region_code:
-        # lugar_region in the current gazetteer stores the 3-letter CODE ("PER"),
-        # but older/rebuilt gazetteers stored the verbose name ("Peru"). Accept
-        # EITHER, so the region filter survives that schema drift. (The previous
-        # code compared ONLY the verbose name and so matched nothing region-wide.)
-        code = str(region_code).strip()
-        allowed = {code}
-        name = region_code_to_name(code)
-        if name:
-            allowed.add(name)
-        df = df[df["lugar_region"].astype(str).str.strip().isin(allowed)]
-    else:
-        return []  # need at least a region to bound the search
-
-    if central:
-        df = df[df["lugar_iglesia_cat"].astype(str).str.strip().isin(CENTRAL_IGLESIA)]
-    if ciudadvilla:
-        df = df[df["lugar_categoria"].astype(str).str.strip().isin(CIUDAD_VILLA)]
-    if df.empty:
-        return []
-
-    saint_in = extract_saint(lc, saints)
-    field_weight = {"nombre": 3, "label": 2, "variante": 1}
-    out, seen = [], set()
-    for _, c in df.iterrows():
-        gz = c.get("_gz")
-        if pd.isna(gz):
-            continue
-        gzi = int(gz)
-        if gzi in seen:
-            continue
-        clat, clon = _to_coord(c.get("lat")), _to_coord(c.get("lon"))
-        if box is not None:
-            # Drawn bounding box is a hard spatial filter: a candidate must have
-            # coordinates and fall inside the box to be offered.
-            if (clat is None or clon is None
-                    or not (box[1] <= clat <= box[3] and box[0] <= clon <= box[2])):
-                continue
-        field, score = _best_toponym(lc, c)
-        if field is None:
-            field, score = "label", 0  # no name match, but still listed (ranked low)
-        name_clean = clean_toponym(str(c.get("lugar_nombre") or c.get("lugar_label") or ""))
-        saint_status = compare_saints(saint_in, extract_saint(name_clean, saints))
-        # A saint input must not surface a DIFFERENT saint (San Diego → San Tadeo):
-        # partial_ratio inflates the shared "San …" prefix. Drop it outright rather
-        # than merely ranking it low. Only fires when both carry a distinct saint;
-        # a non-saint candidate (misleading label like "Curato de la Catedral")
-        # still passes, since that is exactly what the relegated search is for.
-        if saint_in and saint_status == "saint_mismatch":
-            continue
-        # Toponym floor: a best-field similarity below 0.75 is noise, not a real
-        # lead ("San Diego" dredging up half the gazetteer). Drop it rather than
-        # list nonsense — the territory filters and free-text lookup remain the
-        # way to reach a place whose stored name differs from the input label.
-        if score < 75:
-            continue
-        seen.add(gzi)
-        rank = (field_weight[field] * 100 + score
-                + (50 if saint_status == "saint_match" else (-200 if saint_status == "saint_mismatch" else 0)))
-        out.append({
-            "gz_id": gzi,
-            "lugar_label": str(c.get("lugar_label", "") or ""),
-            "lugar_nombre": str(c.get("lugar_nombre", "") or ""),
-            "lugar_variantes": str(c.get("lugar_variantes", "") or ""),
-            "lugar_categoria": str(c.get("lugar_categoria", "") or ""),
-            "lugar_iglesia_cat": str(c.get("lugar_iglesia_cat", "") or ""),
-            "lugar_partido_generico": str(c.get("lugar_partido_generico", "") or ""),
-            "lugar_provincia_generica": str(c.get("lugar_provincia_generica", "") or ""),
-            "lugar_region": str(c.get("lugar_region", "") or ""),
-            "match_field": field,
-            "match_score": round(score / 100, 3),
-            "saint_status": saint_status,
-            "rank": rank,
-            "lat": clat,
-            "lon": clon,
-        })
-    # Two tiers: strong name matches (score >= 0.6) ranked by toponym+saint;
-    # everything else (label can be misleading) listed alphabetically by label.
-    strong = [r for r in out if r["match_score"] >= 0.6]
-    weak = [r for r in out if r["match_score"] < 0.6]
-    strong.sort(key=lambda r: r["rank"], reverse=True)
-    weak.sort(key=lambda r: (r["lugar_label"] or "").lower())
-    return (strong + weak)[:limit]
 
 
 # ---------------------------------------------------------------------------
@@ -1437,6 +1326,18 @@ def _ref_context_key(row, cols):
     return tuple(key)
 
 
+def _same_context_ids(df, row_id):
+    """rowIDs still awaiting disambiguation whose label + territorial context equal
+    those of ``row_id`` (which is included when it is pending itself)."""
+    pend = df[df["phase_1a_outcome"] == "candidate"].drop_duplicates("rowID")
+    cur = pend[pend["rowID"] == row_id]
+    if cur.empty:
+        return []
+    cols = _ref_context_cols(df)
+    key = _ref_context_key(cur.iloc[0], cols)
+    return [r["rowID"] for _, r in pend.iterrows() if _ref_context_key(r, cols) == key]
+
+
 @bp.route("/territory_choice/<prefix>", methods=["GET", "POST"])
 def territory_choice(prefix):
     processing_path = os.path.join(UPLOAD_FOLDER, f"{prefix}_processing.csv")
@@ -1482,7 +1383,7 @@ def territory_choice(prefix):
             # reject) to EVERY still-relegated row that shares this row's label +
             # reference territorial context, not just this one.
             apply_all = bool(request.form.get("apply_same_context"))
-            if apply_all and action in ("adopt", "adopt_new", "reject"):
+            if apply_all and action in ("adopt", "adopt_new", "missing_unlocated", "reject"):
                 cur = df[df["rowID"] == rowID]
                 if not cur.empty:
                     ctx_cols = _ref_context_cols(df)
@@ -1496,15 +1397,14 @@ def territory_choice(prefix):
                 except ValueError:
                     gz = None
                 if gz is not None:
-                    ref_df, _ = _load_gaz()
-                    grow = ref_df[ref_df["_gz"] == gz]
+                    place = next((p for p in _place_index() if p["gz_id"] == gz), None)
                     df.loc[mask, "gz_id"] = gz
                     df.loc[mask, "phase_1a_outcome"] = "adopted_relegated"
-                    if not grow.empty:
-                        g0 = grow.iloc[0]
-                        df.loc[mask, "lugar_label"] = str(g0.get("lugar_label", "") or "")
-                        df.loc[mask, "lugar_partido_generico"] = str(g0.get("lugar_partido_generico", "") or "")
-                        df.loc[mask, "lugar_provincia_generica"] = str(g0.get("lugar_provincia_generica", "") or "")
+                    if place:
+                        for col in ("lugar_label", "lugar_partido_generico",
+                                    "lugar_provincia_generica"):
+                            df[col] = df[col].astype(object) if col in df.columns else None
+                            df.loc[mask, col] = place[col]
                     if apply_all and bulk_n > 1:
                         flash(f"Adopted Indias ID {gz} for {bulk_n} rows sharing this label & territory context.")
                     decided = True
@@ -1524,6 +1424,14 @@ def territory_choice(prefix):
                     decided = True
                 else:
                     flash("New place needs coordinates and a place type.")
+            elif action == "missing_unlocated":
+                # Not in the database and nobody knows where it was: no coordinates,
+                # but ARCA is told about it at export.
+                df.loc[mask, "phase_1a_outcome"] = missing_places.UNLOCATED
+                df.loc[mask, "gz_id"] = pd.NA
+                if apply_all and bulk_n > 1:
+                    flash(f"Marked {bulk_n} rows sharing this label & territory context as not in the database.")
+                decided = True
             elif action == "reject":
                 df.loc[mask, "phase_1a_outcome"] = "rejected_relegated"
                 if apply_all and bulk_n > 1:
@@ -1576,35 +1484,25 @@ def territory_choice(prefix):
         _ref_context_key(r, ctx_cols) == cur_key for _, r in relegated_now.iterrows()))
 
     filters = _terr_filter_args(request.args)
-    # On a fresh entry (no filter args) default the territory to the constraints.
-    fresh = not any(k in request.args for k in ("region", "province", "district", "central", "ciudadvilla"))
-    if fresh:
-        if len(constraints.get("regions", [])) == 1:
-            filters["region"] = constraints["regions"][0]
-        if len(constraints.get("provinces", [])) == 1:
-            filters["province"] = constraints["provinces"][0]
-
-    # Selector options (region/province limited to the global constraints)
-    region_codes = constraints.get("regions") or _all_region_codes()
+    # Selector options. The filters are optional; the global constraints only mark
+    # candidates, so they limit neither list.
+    region_codes = _all_region_codes()
     region_options = [(code, region_code_to_name(code) or code) for code in region_codes]
     if filters["region"]:
         province_options = _provinces_for_region(filters["region"])
-        if constraints.get("provinces"):
-            allowed = set(constraints["provinces"])
-            province_options = [p for p in province_options if p in allowed] or province_options
     else:
         province_options = constraints.get("provinces") or []
     district_options = _districts_for_province(filters["province"]) if filters["province"] else []
 
     # Optional free-text lookup: overrides the row's label but keeps the
-    # territory + place-type filters (search within the 3b constraints).
+    # territory + place-type filters. Places that break the global constraints are
+    # still listed, flagged as outside.
     lookup = (request.args.get("q") or "").strip()
     search_term = lookup or ref_label
-    candidates = _search_relegated(
-        search_term, filters["region"], filters["province"], filters["district"],
-        filters["central"] == "1", filters["ciudadvilla"] == "1",
-        bbox=constraints.get("bbox"),
-    )
+    from .fast_match import row_reference_point
+    candidates, direct = place_search.search(
+        _place_index(), search_term, filters, constraints,
+        near=row_reference_point(case, _gaz_indexed()), typed=bool(lookup))
 
     # Cross-row awareness: which candidate places are already adopted for ANOTHER
     # input row, so the user is warned before matching the same place twice
@@ -1650,6 +1548,7 @@ def territory_choice(prefix):
         total=total,
         lookup=lookup,
         search_term=search_term,
+        direct=direct,
         row_id=current_row_id,
         ref_label=ref_label,
         ref_info=ref_info,
@@ -1687,6 +1586,9 @@ def get_districts(province):
 
 _GZINFO_DF = None
 ADOPTED_OUTCOMES = {"auto_adopt", "adopted_candidate", "adopted_relegated"}
+# "yes" on a row whose years lie outside every gazetteer record of the place, so its
+# coordinates and attributes are those of the record closest in time.
+OUTSIDE_COL = "outside_gazetteer_dates"
 OPTIONAL_EXPORT_FIELDS = ["cert", "iglesia_cat", "categoria", "categoria_esp"]
 
 
@@ -1700,6 +1602,17 @@ def _gzinfo():
         g["_end"] = pd.to_numeric(g["end_"], errors="coerce")
         _GZINFO_DF = g
     return _GZINFO_DF
+
+
+def _gzinfo_slices(gz_id):
+    """The place's gz_info_1 records in chronological order, as dicts."""
+    g = _gzinfo()
+    return (g[g["_gz"] == gz_id].sort_values(["_start", "_end"], na_position="first")
+            .to_dict("records"))
+
+
+def _attr(v):
+    return "" if v is None or pd.isna(v) else str(v)
 
 
 def _to_year(v):
@@ -1759,6 +1672,24 @@ def _coord_key(lat, lon):
     return (round(float(lat), 6), round(float(lon), 6))
 
 
+# gz_info_1 writes an open end as 9998 or 9999.
+_OPEN_END = 9998
+
+
+def _uncovered(spans, start, end):
+    """Parts of [start, end] that none of the (first, last) year spans covers."""
+    gaps, year = [], start
+    for s, e in sorted(spans):
+        if s > year:
+            gaps.append((year, min(s - 1, end)))
+        year = max(year, e + 1)
+        if year > end:
+            break
+    if year <= end:
+        gaps.append((year, end))
+    return [(s, e) for s, e in gaps if s <= e]
+
+
 def _derive_place_periods(gz_id, start, end):
     """One or more coordinate *periods* for a gz_id over the row's [start, end].
 
@@ -1768,64 +1699,100 @@ def _derive_place_periods(gz_id, start, end):
     overlap — so the caller can emit one output row per period. Example: a
     1701-1750 row over slices 1701-1720 @X and 1721-1790 @Y yields 1701-1720 @X
     and 1721-1750 @Y. Consecutive slices that share one coordinate are merged into
-    a single period (so an unchanging place still produces exactly one row, as
-    before), and the merged period carries the latest slice's attributes. When the
-    row has no time fields, the slices' own spans are used unclipped. Falls back to
-    the gz_entidades base entry (a single, undated period) when there is no
-    overlapping chronology.
+    a single period, which carries the latest slice's attributes.
+
+    Years of the row that NO slice covers (before the place appears, after it is
+    gone, between two records) are kept as periods of their own, marked
+    ``outside`` = "yes", with the coordinates and attributes of the slice closest
+    in time. When the row has no time fields, the slices' own spans are used
+    unclipped. A place without any slice falls back to the gz_entidades base entry
+    (a single, undated period).
 
     Returns a non-empty list of dicts with the same keys as _derive_place plus
-    coord_start / coord_end (ints, or "" when unknown)."""
-    g = _gzinfo()
-    sl = g[g["_gz"] == gz_id]
-    if not sl.empty:
-        sub = sl
-        if start is not None and end is not None:
-            sub = sl[(sl["_start"] <= end) & (sl["_end"] >= start)]
-        if not sub.empty:
-            sub = sub.sort_values(["_start", "_end"])
-            periods = []
-            for _, s in sub.iterrows():
-                lat = _to_coord(s.get("lat"))
-                lon = _to_coord(s.get("lon"))
-                s0, e0 = _to_year(s.get("_start")), _to_year(s.get("_end"))
-                cs = max(s0, start) if (s0 is not None and start is not None) else (start if start is not None else s0)
-                ce = min(e0, end) if (e0 is not None and end is not None) else (end if end is not None else e0)
-                attrs = dict(
-                    cert=str(s.get("cert", "") or ""),
-                    iglesia_cat=str(s.get("iglesia_cat", "") or ""),
-                    categoria=str(s.get("categoria", "") or ""),
-                    categoria_esp=str(s.get("categoria_especial", "") or ""),
-                )
-                key = _coord_key(lat, lon)
-                if periods and key is not None and periods[-1]["_key"] == key:
-                    # Same coordinate as the previous slice: extend its validity
-                    # window and adopt the later slice's attributes.
-                    prev = periods[-1]
-                    if cs is not None and (prev["coord_start"] == "" or cs < prev["coord_start"]):
-                        prev["coord_start"] = cs
-                    if ce is not None and (prev["coord_end"] == "" or ce > prev["coord_end"]):
-                        prev["coord_end"] = ce
-                    prev.update(attrs)
-                    continue
-                periods.append({
-                    "_key": key,
-                    "lat_y": lat if lat is not None else "",
-                    "lon_x": lon if lon is not None else "",
-                    "source": "gz_info_1",
-                    "coord_start": cs if cs is not None else "",
-                    "coord_end": ce if ce is not None else "",
-                    **attrs,
-                })
-            for p in periods:
-                p.pop("_key", None)
-            if periods:
-                return periods
+    coord_start / coord_end (ints, or "" when unknown) and outside."""
+    if start is not None and end is not None and start > end:
+        start, end = end, start      # mistyped dates still describe one period
+    dated = start is not None and end is not None
 
-    # Fallback: gz_entidades base (no overlapping chronology) -> one period.
+    def _period(sl, first, last, outside=""):
+        lat, lon = _to_coord(sl["lat"]), _to_coord(sl["lon"])
+        return {
+            "_key": _coord_key(lat, lon),
+            "lat_y": lat if lat is not None else "",
+            "lon_x": lon if lon is not None else "",
+            "source": "gz_info_1",
+            "coord_start": first if first is not None else "",
+            "coord_end": last if last is not None else "",
+            "cert": _attr(sl["cert"]), "iglesia_cat": _attr(sl["iglesia_cat"]),
+            "categoria": _attr(sl["categoria"]),
+            "categoria_esp": _attr(sl["categoria_especial"]),
+            "outside": outside,
+        }
+
+    def _add(periods, p):
+        """Append p, or merge it into the previous period when that one has the
+        same coordinate, the same standing, and no gap in between."""
+        prev = periods[-1] if periods else None
+        if (prev is None or p["_key"] is None or prev["_key"] != p["_key"]
+                or prev["outside"] != p["outside"]):
+            periods.append(p)
+            return
+        if ("" not in (prev["coord_end"], p["coord_start"])
+                and p["coord_start"] > prev["coord_end"] + 1):
+            periods.append(p)
+            return
+        first = [y for y in (prev["coord_start"], p["coord_start"]) if y != ""]
+        last = [y for y in (prev["coord_end"], p["coord_end"]) if y != ""]
+        prev.update({k: v for k, v in p.items() if k not in ("coord_start", "coord_end")})
+        prev["coord_start"] = min(first) if first else ""
+        prev["coord_end"] = max(last) if last else ""
+
+    slices = []
+    for sl in _gzinfo_slices(gz_id):
+        s0, e0 = _to_year(sl["_start"]), _to_year(sl["_end"])
+        slices.append((s0, e0, sl))
+
+    if slices:
+        periods = []
+        for s0, e0, sl in slices:
+            if dated and ((s0 is not None and s0 > end) or (e0 is not None and e0 < start)):
+                continue
+            first = max(s0, start) if None not in (s0, start) else (start if start is not None else s0)
+            last = min(e0, end) if None not in (e0, end) else (end if end is not None else e0)
+            _add(periods, _period(sl, first, last))
+
+        if dated:
+            spans = [(s0 if s0 is not None else start,
+                      end if e0 is None or e0 >= _OPEN_END else e0) for s0, e0, _ in slices]
+            # Prefer a slice that knows where the place was.
+            located = [x for x in slices if _to_coord(x[2]["lat"]) is not None
+                       and _to_coord(x[2]["lon"]) is not None] or slices
+            extra = []
+            for first, last in _uncovered(spans, start, end):
+                before = [x for x in located if x[1] is not None and x[1] < first]
+                after = [x for x in located if x[0] is not None and x[0] > last]
+                prev = max(before, key=lambda x: x[1]) if before else None
+                nxt = min(after, key=lambda x: x[0]) if after else None
+                if prev and nxt:
+                    # Between two records: each year goes to the closer one.
+                    middle = (prev[1] + nxt[0]) // 2
+                    if first <= middle:
+                        _add(extra, _period(prev[2], first, min(last, middle), "yes"))
+                    if last > middle:
+                        _add(extra, _period(nxt[2], max(first, middle + 1), last, "yes"))
+                elif prev or nxt:
+                    _add(extra, _period((prev or nxt)[2], first, last, "yes"))
+            periods = sorted(periods + extra, key=lambda p: p["coord_start"])
+
+        for p in periods:
+            p.pop("_key", None)
+        if periods:
+            return periods
+
+    # Fallback: gz_entidades base (no chronology at all) -> one period.
     base = {"lat_y": "", "lon_x": "", "cert": "", "iglesia_cat": "",
             "categoria": "", "categoria_esp": "", "source": "none",
-            "coord_start": "", "coord_end": ""}
+            "coord_start": "", "coord_end": "", "outside": ""}
     ent = _entidades()
     er = ent[pd.to_numeric(ent["gz_id"], errors="coerce") == gz_id]
     if not er.empty:
@@ -1891,7 +1858,7 @@ def _with_coord_names(add_df, base_cols):
     low = {str(c).strip().lower() for c in base_cols}
     ren = {}
     ren["lat_y"], ren["lon_x"] = ("matched_lat", "matched_lon") if ("lat" in low or "lon" in low) else ("lat", "lon")
-    for c in ("coord_start", "coord_end"):
+    for c in ("coord_start", "coord_end", OUTSIDE_COL):
         ren[c] = f"matched_{c}" if c in low else c
     return add_df.rename(columns={k: v for k, v in ren.items() if k in add_df.columns})
 
@@ -1905,17 +1872,94 @@ def _find_formatted(prefix):
     return max(cands, key=os.path.getmtime) if cands else None
 
 
-def _resolve_rows(proc):
-    """Per rowID -> {ID, gz_id, lat_y, lon_x, cert, iglesia_cat, categoria, categoria_esp}."""
+def _with_row_key(prefix, base):
+    """``base`` (a table the results are joined onto) with a ``_row`` column: the
+    rowID the pipeline used for each row. None when the rows cannot be identified.
+
+    The transform step numbers the rows itself unless the user mapped a column to
+    rowID, so the table's own "ID" is not necessarily the rowID. The cleaned input
+    holds both, in the table's row order. A visible rowID column is added where it
+    says more than ID does; the geometry refresh pairs rows by it."""
+    base = base.copy()
+    if "ID" in base.columns:
+        base["ID"] = _id_key(base["ID"])
+    ids = None
+    path = os.path.join(UPLOAD_FOLDER, f"{prefix}_cleaned.csv")
+    if os.path.exists(path):
+        inp = pd.read_csv(path, sep=";", encoding="utf-8", low_memory=False)
+        same = "rowID" in inp.columns and len(inp) == len(base)
+        if same and "ID" in inp.columns and "ID" in base.columns:
+            same = list(_id_key(inp["ID"])) == list(base["ID"])
+        if same:
+            ids = list(_id_key(inp["rowID"]))
+    if ids is None:
+        key = next((k for k in ("rowID", "ID") if k in base.columns), None)
+        if key is None:
+            return None
+        ids = list(_id_key(base[key]))
+    if "rowID" not in base.columns and not ("ID" in base.columns and list(base["ID"]) == ids):
+        base["rowID"] = ids
+    base["_row"] = ids
+    return base
+
+
+def _input_rows(prefix):
+    """{rowID: [(ref_Label, start, end), ...]} for every row of the cleaned input,
+    in table order; {} when the cleaned file is not available.
+
+    An ID may cover several input rows (one per period of the same institution),
+    each with its own dates. The processing file cannot be used for this: it
+    carries the first row's dates on all rows that share an ID."""
+    path = os.path.join(UPLOAD_FOLDER, f"{prefix}_cleaned.csv")
+    if not os.path.exists(path):
+        return {}
+    inp = pd.read_csv(path, sep=";", encoding="utf-8", low_memory=False)
+    if "rowID" not in inp.columns:
+        return {}
+    _norm_rowid(inp)
+    out = {}
+    for r in inp.to_dict("records"):
+        out.setdefault(r["rowID"], []).append(
+            (str(r.get("ref_Label", "")), _to_year(r.get("ref_START")),
+             _to_year(r.get("ref_END"))))
+    return out
+
+
+def _resolve_rows(proc, input_rows=None):
+    """One or more records per input row -> {ID, _occ, gz_id, lat_y, lon_x, cert,
+    iglesia_cat, categoria, categoria_esp, coord_start, coord_end,
+    outside_gazetteer_dates}.
+
+    ``_occ`` numbers the input rows sharing an ID (0, 1, …), so each one is paired
+    with gz_info over its OWN dates. Without ``input_rows`` (see _input_rows) an ID
+    counts as a single row dated by the processing file."""
     proc = proc.copy()
     proc["_gz"] = pd.to_numeric(proc["gz_id"], errors="coerce")
-    records = []
+    jobs = []
     for rid, grp in proc.groupby("rowID"):
-        s = _to_year(grp["ref_START"].iloc[0]) if "ref_START" in grp.columns else None
-        e = _to_year(grp["ref_END"].iloc[0]) if "ref_END" in grp.columns else None
-        rec = {"ID": _rid(rid), "gz_id": "", "lat_y": "", "lon_x": "", "cert": "",
+        rows = (input_rows or {}).get(_rid(rid))
+        if not rows:
+            rows = [(None,
+                     _to_year(grp["ref_START"].iloc[0]) if "ref_START" in grp.columns else None,
+                     _to_year(grp["ref_END"].iloc[0]) if "ref_END" in grp.columns else None)]
+        for occ, (label, s, e) in enumerate(rows):
+            # Rows sharing an ID may name different places: prefer the decision
+            # taken for this row's own label, else the ID's decision as a whole.
+            own = grp
+            if label is not None and "ref_Label" in grp.columns:
+                same = grp[(grp["ref_Label"].astype(str) == label)
+                           & (grp["phase_1a_outcome"].isin(missing_places.OUTCOMES)
+                              | (grp["phase_1a_outcome"].isin(ADOPTED_OUTCOMES)
+                                 & grp["_gz"].notna()))]
+                if not same.empty:
+                    own = same
+            jobs.append((rid, own, occ, s, e))
+
+    records = []
+    for rid, grp, occ, s, e in jobs:
+        rec = {"ID": _rid(rid), "_occ": occ, "gz_id": "", "lat_y": "", "lon_x": "", "cert": "",
                "iglesia_cat": "", "categoria": "", "categoria_esp": "",
-               "coord_start": "", "coord_end": ""}
+               "coord_start": "", "coord_end": "", OUTSIDE_COL: ""}
 
         manual = grp[grp["phase_1a_outcome"] == "manual_new"]
         adopted = grp[grp["phase_1a_outcome"].isin(ADOPTED_OUTCOMES) & grp["_gz"].notna()]
@@ -1937,36 +1981,50 @@ def _resolve_rows(proc):
                 r.update(gz_id=gz, lat_y=d["lat_y"], lon_x=d["lon_x"], cert=d["cert"],
                          iglesia_cat=d["iglesia_cat"], categoria=d["categoria"],
                          categoria_esp=d["categoria_esp"],
-                         coord_start=d["coord_start"], coord_end=d["coord_end"])
+                         coord_start=d["coord_start"], coord_end=d["coord_end"],
+                         **{OUTSIDE_COL: d["outside"]})
                 records.append(r)
         else:
             records.append(rec)
     return pd.DataFrame(records)
 
 
-def _build_export(prefix, opt_fields):
-    """Build the results files + zip; returns (zip_bytes, stats)."""
+def _missing_places(prefix, proc):
+    """The run's places that are not in the database (see missing_places)."""
+    proc = _norm_rowid(proc.copy())
+    return missing_places.collect(prefix, proc, _input_rows(prefix), _to_coord)
+
+
+def _build_export(prefix, opt_fields, extra_files=None):
+    """Build the results files + zip; returns (zip_bytes, stats). ``extra_files``
+    ({name: bytes}) are added to the bundle."""
     processing_path = os.path.join(UPLOAD_FOLDER, f"{prefix}_processing.csv")
     proc = pd.read_csv(processing_path, sep=";", encoding="utf-8")
     _norm_rowid(proc)
 
-    resolved = _resolve_rows(proc)
-    cols = (["ID", "gz_id", "lat_y", "lon_x", "coord_start", "coord_end"]
+    resolved = _resolve_rows(proc, _input_rows(prefix))
+    cols = (["ID", "gz_id", "lat_y", "lon_x", "coord_start", "coord_end", OUTSIDE_COL]
             + [f for f in opt_fields if f in OPTIONAL_EXPORT_FIELDS])
     add_df = resolved[cols]
+    n_occ = resolved.groupby("ID")["_occ"].nunique()
 
     outdir = os.path.join(UPLOAD_FOLDER, "results", prefix)
     os.makedirs(outdir, exist_ok=True)
     written = []
 
     def _merge_and_write(src_path, out_name):
-        base = pd.read_csv(src_path, sep=";", encoding="utf-8-sig")
-        if "ID" not in base.columns:
+        base = _with_row_key(prefix, pd.read_csv(src_path, sep=";", encoding="utf-8-sig"))
+        if base is None:
             return None
-        # ID is a user identifier that may be text -> join on the canonical string
-        # form (so "1"/1/"1.0" all match, and "/place/1" joins too).
-        base["ID"] = _id_key(base["ID"])
-        merged = base.merge(_with_coord_names(add_df, base.columns), on="ID", how="left")
+        # Pair the n-th row of a rowID with the n-th input row of that rowID. If this
+        # table holds a different number of rows for it, fall back to its first.
+        occ = base.groupby("_row").cumcount()
+        same_n = base["_row"].map(base["_row"].value_counts()) == base["_row"].map(n_occ)
+        base["_occ"] = occ.where(same_n, 0)
+        add = add_df.rename(columns={"ID": "_row"}).assign(_occ=resolved["_occ"])
+        merged = (base.merge(_with_coord_names(add, base.columns),
+                             on=["_row", "_occ"], how="left")
+                  .drop(columns=["_row", "_occ"]))
         # keep gz_id as a clean integer string (no trailing .0), empty if unresolved
         merged["gz_id"] = merged["gz_id"].apply(
             lambda v: "" if (pd.isna(v) or str(v).strip() == "") else str(int(float(v)))
@@ -2002,6 +2060,13 @@ def _build_export(prefix, opt_fields):
     shutil.copy(processing_path, os.path.join(outdir, f"{prefix}_processing.csv"))
     written.append(f"{prefix}_processing.csv")
 
+    # The cleaned input carries each row's own dates, which a later geometry
+    # refresh (matching/refresh.py) needs to pair rows with gz_info again.
+    cleaned_path = os.path.join(UPLOAD_FOLDER, f"{prefix}_cleaned.csv")
+    if os.path.exists(cleaned_path):
+        shutil.copy(cleaned_path, os.path.join(outdir, f"{prefix}_cleaned.csv"))
+        written.append(f"{prefix}_cleaned.csv")
+
     # Dataset metadata: the Dublin Core metadata (if produced in transform) with
     # "Arca de las Indias" added as an additional contributor and publisher.
     # Named {prefix}_metadata.txt (was README.txt).
@@ -2028,6 +2093,8 @@ def _build_export(prefix, opt_fields):
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
         for fn in written:
             z.write(os.path.join(outdir, fn), arcname=fn)
+        for fn, content in (extra_files or {}).items():
+            z.writestr(fn, content)
     buf.seek(0)
 
     # Stats count input places (unique IDs), not the possibly-split output rows.
@@ -2036,7 +2103,7 @@ def _build_export(prefix, opt_fields):
         "total": int(by_id.shape[0]),
         "with_gz": int((by_id["gz_id"].astype(str).str.strip() != "").sum()),
         "with_coords": int((by_id["lat_y"].astype(str).str.strip() != "").sum()),
-        "split_rows": int(len(resolved) - by_id.shape[0]),
+        "split_rows": int(len(resolved) - n_occ.sum()),
         "files": written,
         "formatted_used": os.path.basename(fmt_path) if fmt_path else None,
     }
@@ -2051,7 +2118,7 @@ _DATASET_SUFFIXES = (
     "_constraints.json", "_status.json", "_status.json.tmp", "_status.txt",
     "_phase1a_complete.flag", "_phase1b_complete.flag",
     "_reviewed.flag", "_undo.csv", "_undo.json", "_token.txt",
-    "_territory_results.csv",
+    missing_places.SENT_SUFFIX, "_territory_results.csv",
     "_results.csv", "_original_results.csv", ".geojson",
 )
 
@@ -2092,6 +2159,7 @@ def _export_context(prefix, form=None, error=None):
         total_rows=int(proc["rowID"].nunique()),
         resolved=outcome_counts.get("resolved", 0),
         unresolved=outcome_counts.get("unresolved", 0),
+        missing=_missing_places(prefix, proc),
         formatted_name=os.path.basename(fmt_path) if fmt_path else None,
         optional_fields=OPTIONAL_EXPORT_FIELDS,
         metadata_done=os.path.exists(os.path.join(UPLOAD_FOLDER, f"{prefix}_metadata.txt")),
@@ -2101,6 +2169,14 @@ def _export_context(prefix, form=None, error=None):
         form=form or {},
         error=error,
     )
+
+
+def _mark_download(resp, unsent=0):
+    """Tell the export page its download has started (see _download_done.html)."""
+    token = request.form.get("download_token", "")
+    if re.fullmatch(r"[a-z0-9]{1,40}", token):
+        resp.set_cookie("arca_download", f"{token}-{unsent}", max_age=300, samesite="Lax")
+    return resp
 
 
 @bp.route("/export/<prefix>", methods=["GET", "POST"])
@@ -2145,9 +2221,18 @@ def export_results(prefix):
                   "in a new tab, then reload this page), or pause & resume later to add it.")
 
     opt_fields = [f for f in OPTIONAL_EXPORT_FIELDS if form.get(f)]
-    zip_bytes, stats = _build_export(prefix, opt_fields)
-
     submitter = {"name": name, "institution": institution, "email": email}
+
+    # Tell ARCA about places missing from the database. A failure never blocks the
+    # download: the list in the bundle says what was sent.
+    missing = _missing_places(prefix, pd.read_csv(processing_path, sep=";", encoding="utf-8"))
+    extra_files, unsent = {}, 0
+    if missing:
+        status = missing_places.send(UPLOAD_FOLDER, prefix, missing, submitter, purpose)
+        extra_files[f"{prefix}_missing_places.csv"] = missing_places.as_csv(missing, status)
+        unsent = sum(1 for s in status.values() if s == "not sent")
+    zip_bytes, stats = _build_export(prefix, opt_fields, extra_files)
+
     ts = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
 
     # If the user opts to release, archive the bundle permanently FIRST — if that
@@ -2185,7 +2270,7 @@ def export_results(prefix):
         finally:
             _delete_dataset(prefix)
     resp.call_on_close(_finalize)
-    return resp
+    return _mark_download(resp, unsent)
 
 
 # ---------------------------------------------------------------------------
@@ -2553,11 +2638,12 @@ def _build_territory_export(prefix):
     add_df = pd.DataFrame(recs)
 
     def _merge_write(src_path, out_name):
-        base = pd.read_csv(src_path, sep=";", encoding="utf-8-sig")
-        if "ID" not in base.columns:
+        base = _with_row_key(prefix, pd.read_csv(src_path, sep=";", encoding="utf-8-sig"))
+        if base is None:
             return
-        base["ID"] = _id_key(base["ID"])
-        merged = base.merge(_with_coord_names(add_df, base.columns), on="ID", how="left")
+        add = add_df.rename(columns={"ID": "_row"})
+        merged = (base.merge(_with_coord_names(add, base.columns), on="_row", how="left")
+                  .drop(columns="_row"))
         merged.to_csv(os.path.join(outdir, out_name), sep=";", index=False, encoding="utf-8")
         written.append(out_name)
 
@@ -2604,8 +2690,9 @@ def territory_export(prefix):
 
     if request.method == "POST":
         zip_bytes, _stats = _build_territory_export(prefix)
-        return send_file(io.BytesIO(zip_bytes), mimetype="application/zip",
-                         as_attachment=True, download_name=f"{prefix}_territories.zip")
+        return _mark_download(send_file(
+            io.BytesIO(zip_bytes), mimetype="application/zip",
+            as_attachment=True, download_name=f"{prefix}_territories.zip"))
 
     res = pd.read_csv(results_path, sep=";", encoding="utf-8")
     matched = int((res["outcome"].astype(str) == "matched").sum())

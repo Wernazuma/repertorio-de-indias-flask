@@ -338,6 +338,20 @@
   </section>
 </concept>
 
+<concept id="beaterio">
+  <label xml:lang="es">Beaterio</label>
+  <altLabel xml:lang="es">beatas</altLabel>
+  <categories>
+    <category ref="rel"/>
+  </categories>
+  <relations>
+    <related ref="convento"/>
+  </relations>
+  <section type="encyclopedic" xml:lang="es">
+    <p>Comunidades de beatas - mujeres piadosas pero láicas viviendo de forma apartada del mundo, en comunidad.</p>
+  </section>
+</concept>
+
 <concept id="ofb">
   <label xml:lang="es">Betlemitas</label>
   <label xml:lang="en">Bethlehemites</label>
@@ -1863,6 +1877,15 @@
     <bibl>Juan de Velasco, Historia del Reino de Quito en la América meridional. Historia moderna (1842).</bibl>
     <bibl>Juan Bosco Amores, Cuba en la época de Ezpeleta (1785-1790) (Pamplona 2000).</bibl>
   </bibliography>
+</concept>
+
+<concept id="hermandad">
+  <label xml:lang="es">Hermandad</label>
+  <label xml:lang="en">Brotherhood</label>
+  <altLabel xml:lang="es">Cofradía</altLabel>
+  <categories>
+    <category ref="rel"/>
+  </categories>
 </concept>
 
 <concept id="fbf">
@@ -3825,8 +3848,8 @@
   <label xml:lang="es">Orden religiosa</label>
   <label xml:lang="en">Religious Order</label>
   <categories>
-    <category ref="dbc"/>
     <category ref="rel"/>
+    <category ref="dbc"/>
   </categories>
 </concept>
 

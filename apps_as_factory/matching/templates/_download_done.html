@@ -1,0 +1,38 @@
+{# Replaces an export page once its download has started. A file download leaves the
+   page as it is, so the server confirms it with a cookie (routes._mark_download)
+   holding the token sent with the form. Include inside .wrap; needs `run_deleted`. #}
+<div id="downloadDone" class="card" style="display:none;" role="status" tabindex="-1">
+  <h3>✓ Finished: your download has started</h3>
+  <p class="mand">{% if run_deleted %}This run is complete and its working copy has been removed from
+    our server. Keep the downloaded file safe.{% else %}You can come back to this run later to
+    download it again.{% endif %}</p>
+  <p class="mand" id="doneUnsent" style="display:none; color:#b36b00;"><b><span></span> missing place(s)
+    could not be sent to ARCA.</b> They are listed in <code>{{ prefix }}_missing_places.csv</code> in your download.</p>
+  <p style="margin:1.1em 0 0; display:flex; gap:1.4em; align-items:center; flex-wrap:wrap;">
+    <a href="{{ url_for('index') }}" style="background:#157a2b;color:#fff;padding:.6em 1.2em;border-radius:6px;text-decoration:none;">Back to the ARCA website</a>
+    <a class="link" href="{{ url_for('bring_your_data') }}">Work on another table</a>
+  </p>
+</div>
+<script>
+  (function () {
+    const panel = document.getElementById('downloadDone');
+    const form = panel.parentElement.querySelector('form.export-form');
+    const field = document.createElement('input');
+    field.type = 'hidden'; field.name = 'download_token';
+    form.appendChild(field);
+    let timer = null;
+    form.addEventListener('submit', () => {
+      field.value = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      clearInterval(timer);
+      timer = setInterval(() => {
+        const m = document.cookie.match(/(?:^|; )arca_download=([a-z0-9]+)-(\d+)/);
+        if (!m || m[1] !== field.value) return;
+        clearInterval(timer);
+        for (const el of panel.parentElement.children) if (el !== panel) el.style.display = 'none';
+        const unsent = document.getElementById('doneUnsent');
+        if (m[2] !== '0') { unsent.querySelector('span').textContent = m[2]; unsent.style.display = ''; }
+        panel.style.display = ''; panel.focus(); window.scrollTo(0, 0);
+      }, 400);
+    });
+  })();
+</script>

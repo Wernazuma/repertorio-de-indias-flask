@@ -3,11 +3,10 @@
 {% block title %}HGIS de las Indias — Atlas — ARCA{% endblock %}
 
 {% block content %}
-<div class="hero" id="top">
+<div class="hero hero-atlas" id="top">
   <img class="hero-logo" src="{{ url_for('static', filename='images/logo_hgis.jpg') }}" alt="HGIS de las Indias">
-  <span class="eyebrow">Atlas</span>
+  <span class="eyebrow">Project FWF, P-26379-G18</span>
   <h1>HGIS de las Indias</h1>
-  <p class="funding">FWF, P-26379-G18.</p>
   <p class="lead">A historical geographic information system of colonial Spanish
     America, 1701–1808 — the cartographic backbone of ARCA, mapping places and
     territories across time.</p>
@@ -23,7 +22,7 @@
   <h2>Explore the atlas</h2>
   <span class="rule"></span>
 </div>
-<div class="card-grid trio">
+<div class="card-grid">
   <a class="card" href="#explorative">
     <img class="card-illus" src="{{ url_for('static', filename='images/cards/card_apps_explorative.png') }}" alt="">
     <h3>Explorative GIS</h3>
@@ -42,6 +41,13 @@
     <p>Explore map-driven stories on historical topics and events, plus curated
       walkthroughs of the atlas.</p>
     <span class="go">Browse the stories ↓</span>
+  </a>
+  <a class="card" href="{{ url_for('enciclopedia.territory_search') }}">
+    <img class="card-illus" src="{{ url_for('static', filename='images/cards/card_basemap.png') }}" alt="">
+    <h3>Base maps</h3>
+    <p>Every territory's landing page can build a base map of its area — the
+      outline with its places — that you can tailor and download for your own use.</p>
+    <span class="go">Find a territory →</span>
   </a>
 </div>
 

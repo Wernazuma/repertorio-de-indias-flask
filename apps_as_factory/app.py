@@ -108,6 +108,7 @@ def create_app():
     # User uploads / working files are ephemeral scratch outside the repo — the
     # authoritative copy lives in the ARCA-data GitHub stash. (Was data/uploads.)
     app.config['UPLOAD_FOLDER'] = workdir.ensure()
+    workdir.sweep()  # drop runs abandoned for 30 days (also on every new upload)
     app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024
     # Session cookie hardening. HttpOnly is Flask's default; SameSite=Lax stops the
     # admin session cookie riding along on cross-site requests (defence in depth for

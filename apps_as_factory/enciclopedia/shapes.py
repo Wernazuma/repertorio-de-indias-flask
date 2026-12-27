@@ -48,8 +48,8 @@ class ShapeServiceError(Exception):
     pass
 
 
-def _ask(path, params, timeout):
-    url = '{}{}?{}'.format(SHAPES_SERVICE, path, urllib.parse.urlencode(params))
+def _ask(path, params, timeout, service=SHAPES_SERVICE):
+    url = '{}{}?{}'.format(service, path, urllib.parse.urlencode(params))
     try:
         with urllib.request.urlopen(url, timeout=timeout) as resp:
             data = json.load(resp)

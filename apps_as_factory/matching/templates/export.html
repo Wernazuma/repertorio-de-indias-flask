@@ -60,11 +60,27 @@
       {% if unresolved %}<p class="note">Unresolved rows will get empty gz_id / coordinates.</p>{% endif %}
     </div>
 
-    <form method="POST" action="{{ url_for('matching.export_results', prefix=prefix) }}">
+    {% if missing %}
+    <div class="card">
+      <h3>Places missing from the database ({{ missing|length }})</h3>
+      <p class="mand">When you download, these places are <b>sent to ARCA for review</b> so the
+        gazetteer can be completed: name, type, coordinates, territory and years, the dataset name
+        and row IDs, with your name, institution, email and dataset description. They are not
+        published. This does not depend on releasing the dataset.</p>
+      <ul class="mand" style="margin:0.2em 0 0; padding-left:1.2em;">
+        {% for m in missing %}
+        <li><b>{{ m.place_name }}</b>{% if m.category %} · {{ m.category }}{% endif %} ·
+          {% if m.lat != '' %}{{ '%.4f'|format(m.lat) }}, {{ '%.4f'|format(m.lon) }}{% else %}location unknown{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    <form class="export-form" method="POST" action="{{ url_for('matching.export_results', prefix=prefix) }}">
       <div class="card">
         <h3>Fields to add to your table</h3>
         <p class="mand">Always added: <code>gz_id</code> · <code>lat</code> · <code>lon</code>
-          · <code>coord_start</code> · <code>coord_end</code>
+          · <code>coord_start</code> · <code>coord_end</code> · <code>outside_gazetteer_dates</code>
           <span class="desc">— the matched coordinates (the HGIS place, or the point you
           placed for a place not in the database) and the years those coordinates are
           valid for. Named <code>matched_lat</code>/<code>matched_lon</code> (and
@@ -82,6 +98,9 @@
           When a place sits at <b>different coordinates in different periods</b> within a
           row's date range, that row is <b>duplicated</b> — one row per period, with
           <code>coord_start</code>/<code>coord_end</code> clipped to the overlap.
+          Years in which the gazetteer does not record the place (before it appears, after
+          it is gone) are kept as a row of their own, with the coordinates and attributes of
+          the closest record and <code>outside_gazetteer_dates</code> = <code>yes</code>.
         </p>
       </div>
 
@@ -95,6 +114,7 @@
           <li><code>{{ prefix }}.geojson</code> — matched places as points</li>
           <li><code>{{ prefix }}_processing.csv</code> — the working match table</li>
           <li><code>{{ prefix }}_metadata.txt</code> — dataset metadata</li>
+          {% if missing %}<li><code>{{ prefix }}_missing_places.csv</code> — places not in the database, and whether they were sent to ARCA</li>{% endif %}
           <li><code>CITATION.txt</code> — how to cite the geodata</li>
           <li><code>{{ prefix }}_field_definitions.csv</code> — column definitions (if provided)</li>
         </ul>
@@ -165,6 +185,7 @@
     </form>
 
     <p style="margin-top:1.5em;"><a class="link" href="{{ url_for('matching.match_status', prefix=prefix) }}">← Back to status</a></p>
+    {% with run_deleted = true %}{% include '_download_done.html' %}{% endwith %}
   </div>
 </body>
 </html>

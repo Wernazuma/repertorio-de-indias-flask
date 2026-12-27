@@ -190,6 +190,10 @@ p { margin: 0; }
 .hero-compact h1 { font-size: var(--step-2); }
 /* home hero: also shrink the intro line to match the smaller heading */
 .hero--home p.lead { font-size: var(--step-0); }
+/* atlas hero: smaller intro line and tighter space around the button row */
+.hero-atlas { margin-bottom: var(--sp-3); }
+.hero-atlas p.lead { font-size: var(--step-0); }
+.hero-atlas + .btn-row { margin-bottom: var(--sp-3); }
 .hero-actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: var(--sp-1); }
 
 .section-head { display: flex; align-items: baseline; gap: var(--sp-3);
@@ -241,6 +245,10 @@ p { margin: 0; }
   border: 1px solid rgba(43,75,104,.10); border-radius: 8px; padding: 12px; }
 /* illustrative vignette at the top of a card (map roundels etc.) */
 .card-illus { width: 100%; height: 170px; object-fit: contain; }
+/* illustrated cards (atlas): smaller text + vignette so the cards sit shorter */
+.card:has(.card-illus) h3 { font-size: var(--step-0); }
+.card:has(.card-illus) p { font-size: var(--step--1); line-height: 1.5; }
+.card:has(.card-illus) .card-illus { height: 140px; }
 
 /* greyed-out "under construction" card */
 .card.card-soon { background: var(--surface-2); opacity: .72; }

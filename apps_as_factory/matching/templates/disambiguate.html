@@ -88,6 +88,7 @@
     .btn-reject { background: #fff; color: #a00; border-color: #d99; }
     .btn-reject:hover { background: #fff0f0; }
     .btn-skip { background: #f4f5f7; }
+    .apply-all { font-size: 0.85em; color: #334; cursor: pointer; }
     .btn-reject-all { background: #fff; color: #a00; border-color: #d99; font-weight: 600; margin-left: 0.4em; }
     .btn-reject-all:hover { background: #ffe3e3; }
     .btn-undo { background: transparent; border: none; padding: 0.3em 0.2em; color: #0056b3;
@@ -200,6 +201,12 @@
 
         <div class="actionbar">
           <button type="button" class="btn-primary" id="btnConfirm">✓ Accept &amp; continue</button>
+          {% if same_context_count > 1 %}
+          <label class="apply-all" title="Accept or reject for every still-pending row that shares this row's label and reference territorial context. Dates are ignored.">
+            <input type="checkbox" name="apply_same_context" value="1">
+            Apply to all {{ same_context_count }} rows with this label &amp; context
+          </label>
+          {% endif %}
           <button type="button" class="btn-reject" id="btnReject">✗ Reject</button>
           <button type="button" class="btn-skip" id="btnSkip">→ Skip</button>
           <button type="button" class="btn-reject-all" id="btnRejectAll">✗✗ Reject all remaining</button>
@@ -227,6 +234,8 @@
               {% if c.terr_level %}
                 {% if c.terr_status == 'exact' %}
                   <span class="mb mb-green">Territory: {{ c.terr_level }} match</span>
+                {% elif c.terr_status in ('via_partido', 'via_jurisdiccion') %}
+                  <span class="mb mb-green" title="The gazetteer files this territory at the other level">Territory: {{ c.terr_level }} matches as {{ 'partido' if c.terr_status == 'via_partido' else 'jurisdicción' }}</span>
                 {% elif c.terr_status == 'fuzzy' %}
                   <span class="mb mb-orange">Territory: {{ c.terr_level }} (fuzzy)</span>
                 {% else %}
