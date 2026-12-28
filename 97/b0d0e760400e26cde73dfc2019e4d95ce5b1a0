@@ -1,0 +1,19 @@
+.github/workflows/docker-hub.yml
+  s_a8e9e3890e2b93::t_24ea7e50b0b4f2 15,23,44-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "97b0d0e760400e26cde73dfc2019e4d95ce5b1a0",
+  "prompts": {},
+  "sessions": {
+    "s_a8e9e3890e2b93": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b88f2bf3-514c-4f6a-9574-39233582dc45",
+        "model": "unknown"
+      },
+      "human_author": "Micah <micah.iserman@gmail.com>"
+    }
+  }
+}
