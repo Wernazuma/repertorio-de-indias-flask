@@ -1,0 +1,14 @@
+.github/workflows/docker-hub.yml
+  h_80d81d66dc92e7 61-62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f6cd91f5f0270d615af46d279b113e29f53d2a50",
+  "prompts": {},
+  "humans": {
+    "h_80d81d66dc92e7": {
+      "author": "Micah <micah.iserman@gmail.com>"
+    }
+  }
+}
