@@ -28,7 +28,7 @@ def reformat_territorial_table(input_csv, output_csv):
     # Define levels and polygon fields to extract
     niveles = ['jurisdiccion', 'provincia', 'provincia_menor', 'provincia_mayor',
                'partido', 'audiencia', 'obispado', 'principal']
-    polygon_fields = ['label', 'nombre', 'variantes', 'entidad_id']
+    polygon_fields = ['label', 'variantes', 'entidad_id']
 
     # Basic lugar fields to preserve
     lugar_fields = [

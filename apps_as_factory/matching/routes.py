@@ -11,7 +11,8 @@ import urllib.parse
 import urllib.request
 import pandas as pd
 from rapidfuzz import fuzz
-from flask import render_template, request, redirect, url_for, flash, jsonify, send_file, abort, session
+from flask import (render_template, request, redirect, url_for, flash, jsonify, send_file,
+                   abort, session, current_app, stream_with_context)
 from . import bp
 from . import stash
 from enciclopedia import data_sink, antibot
@@ -2134,6 +2135,7 @@ def _delete_dataset(prefix):
                 removed.append(os.path.basename(p))
         except OSError:
             pass
+    shutil.rmtree(os.path.join(UPLOAD_FOLDER, "results", prefix), ignore_errors=True)
     return removed
 
 
@@ -2262,14 +2264,23 @@ def export_results(prefix):
 
     resp = send_file(io.BytesIO(zip_bytes), mimetype="application/zip",
                      as_attachment=True, download_name=f"{prefix}_results.zip")
-    # The run is complete: once the bundle has streamed, drop the workspace stash
-    # and wipe the transient working files from the server.
-    def _finalize():
+
+    # The run is complete once the whole bundle has gone out: drop the workspace
+    # stash and wipe the working files. An interrupted download never gets past the
+    # loop, so the run survives it. (call_on_close is no use here: it is skipped for
+    # send_file responses, and otherwise also fires on interrupted downloads.)
+    def _stream():
+        for pos in range(0, len(zip_bytes), 65536):
+            yield zip_bytes[pos:pos + 65536]
         try:
-            stash.finish(prefix)
-        finally:
-            _delete_dataset(prefix)
-    resp.call_on_close(_finalize)
+            stash.finish(prefix)        # reads the token file, so before the wipe
+        except Exception:
+            current_app.logger.exception("Stash of finished run %s not deleted", prefix)
+        _delete_dataset(prefix)
+
+    resp.direct_passthrough = False
+    resp.response = stream_with_context(_stream())
+    resp.content_length = len(zip_bytes)
     return _mark_download(resp, unsent)
 
 

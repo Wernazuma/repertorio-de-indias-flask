@@ -163,6 +163,10 @@ def _terr_type_options(lang):
 entidad_region = {t['Entidad']: (t.get('Region') or '').strip()
                   for t in entidades_csv if t.get('Entidad')}
 
+# Territory Entidad ID -> its own name.
+entidad_nombre = {t['Entidad']: (t.get('Nombre') or '').strip()
+                  for t in entidades_csv if t.get('Entidad')}
+
 # Places carry a 3-letter region CODE (gz_entidades.region); territories carry a
 # full name (entidades.Region). The place-search "generic region" filter narrows
 # by the PLACE's own region, so it uses the codes (and the friendly names below).
@@ -228,11 +232,8 @@ def _build_territory_index():
                 continue
             rec = name_index.get(ent)
             if rec is None:
-                names = set()
-                for key in (prefix + '_nombre', prefix + '_label'):
-                    v = (row.get(key) or '').strip()
-                    if v:
-                        names.add(fold_name(v))
+                names = {fold_name(v) for v in ((row.get(prefix + '_label') or '').strip(),
+                                                entidad_nombre.get(ent, '')) if v}
                 for vv in (territory_variants.get(ent, []) if territory_variants
                            else (row.get(prefix + '_variantes') or '').split('@')):
                     vv = vv.strip()
@@ -369,7 +370,6 @@ def reference_belongings(row):
             'gz_id': row['gz_id'],
             'Nivel': nivel,
             'polygon_label': label,
-            'polygon_nombre': row.get(prefix + '_nombre', ''),
             'polygon_variantes': row.get(prefix + '_variantes', ''),
             'polygon_entidad_id': ent,
             'polygon_tipo': _tipo_for_period(ent, ostart) or nivel,

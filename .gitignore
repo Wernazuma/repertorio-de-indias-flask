@@ -33,3 +33,6 @@ apps_as_factory/matching/logs/_path_test.txt
 apps_as_factory/data/mapas_base/
 apps_as_factory/data/mapas_base_web/
 
+# Large additional-data source table kept in the ARCA-data repo, not here (35 MB)
+apps_as_factory/data/datos_adicionales/Cuentas_generales.csv
+

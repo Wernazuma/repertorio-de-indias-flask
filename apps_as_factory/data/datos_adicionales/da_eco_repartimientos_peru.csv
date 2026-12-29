@@ -1,0 +1,68 @@
+Nombre;Entidad_ID;Nivel;START_;END_;Total_en_pesos;Mulas;Mulas_Pesos;Mulas_precio_calc;Mulas_precio_of;Ropa_Tierra_varas;Ropa_Tierra_pesos;precio;Source
+Cercado;JUPELICL;Jurisdiccion;1753;1753;10100;300;9000;30;;;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Santa;JUPELISA;Jurisdiccion;1753;1753;25000;300;13500;45;;500;2500;5;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Huailas;JUPETAHY;Jurisdiccion;1753;1753;140000;2000;96000;48;;600;3000;5;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Huamalíes;JUPETAHM;Jurisdiccion;1753;1753;100000;1600;56000;35;;4000;20000;5;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Cajatambo;JUPETACA;Jurisdiccion;1753;1753;130800;2000;96000;48;;500;2500;5;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Conchucos;JUPETACO;Jurisdiccion;1753;1753;150000;3500;87500;25;;2000;10000;5;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Huanuco;JUPETAHN;Jurisdiccion;1753;1753;50000;1200;36000;30;;;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Tarma;JUPETATA;Jurisdiccion;1753;1753;200000;3000;75000;25;;8000;41500;5.1875;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Cañete;JUPELICA;Jurisdiccion;1753;1753;124000;2800;112000;40;;200;1000;5;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Huarochiri;JUPELIHU;Jurisdiccion;1753;1753;140000;3500;140000;40;;;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Yauyos;JUPELIYA;Jurisdiccion;1753;1753;125000;2500;110000;44;;300;1500;5;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Yca y Pisco;JUPELIIC;Jurisdiccion;1753;1753;100000;2000;80000;40;;;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Lambayeque;JUPETRSA;Jurisdiccion;1753;1753;100000;1000;40000;40;;6000;30000;5;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Piura;JUPETRPI;Jurisdiccion;1753;1753;50000;200;5000;25;;500;2000;4;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Chachapoyas;JUPETRCH;Jurisdiccion;1753;1753;32000;300;7500;25;;;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Luya y Chillaos;JUPETRLU;Jurisdiccion;1753;1753;25000;200;5000;25;;;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Cajamarca;JUPETRCA;Jurisdiccion;1753;1753;80000;1500;45000;30;;;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Cajamarquilla;JUPETRPA;Jurisdiccion;1753;1753;50000;600;24000;40;;;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Arequipa;JUPEARAR;Jurisdiccion;1753;1753;123400;2500;87500;35;;2000;8000;4;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Chancay;JUPELICH;Jurisdiccion;1753;1753;122000;2500;112500;45;;;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Canta;JUPELICN;Jurisdiccion;1753;1753;125000;2800;123200;44;;;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Moqueua;JUPEARMO;Jurisdiccion;1753;1753;110650;2000;70000;35;;1000;4000;4;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Condesuyos;JUPEARCS;Jurisdiccion;1753;1753;65300;1200;42000;35;;1000;6000;6;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Cailloma;JUPEARCG;Jurisdiccion;1753;1753;57100;1000;35000;35;;800;4800;6;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Arica;JUPEARAC;Jurisdiccion;1753;1753;88920;2000;70000;35;;1000;4000;4;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Camaná;JUPEARCA;Jurisdiccion;1753;1753;52600;1000;35000;35;;800;4800;6;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Huamanga;JUPEHUHU;Jurisdiccion;1753;1753;63800;1000;38000;38;;1000;5000;5;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Lucanas;JUPEHULU;Jurisdiccion;1753;1753;124000;2000;76000;38;;1000;6000;6;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Huanta;JUPEHUHT;Jurisdiccion;1753;1753;119200;2000;76000;38;;1000;6000;6;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Parinacochas;JUPEHUPA;Jurisdiccion;1753;1753;86400;1500;57000;38;;800;4800;6;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Castrovirreina;JUPEHVCA;Jurisdiccion;1753;1753;86400;1500;57000;38;;800;4800;6;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Vilcashuaman;JUPEHUCA;Jurisdiccion;1753;1753;92400;1500;57000;38;;800;4800;6;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Angaraes;JUPEHVAN;Jurisdiccion;1753;1753;36420;500;19000;38;;400;2400;6;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Cuzco;JUPECUCU;Jurisdiccion;1753;1753;76600;500;17500;35;;800;4800;6;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Quispicanchi;JUPECUQU;Jurisdiccion;1753;1753;146350;2500;87500;35;;2000;16000;8;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Aimaraes;JUPECUAY;Jurisdiccion;1753;1753;86100;1500;52500;35;;800;6400;8;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Calca y Lares;JUPECUCL;Jurisdiccion;1753;1753;63600;1000;35000;35;;600;4800;8;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Chilques y Masques;JUPECUPA;Jurisdiccion;1753;1753;84550;1300;45500;35;;1000;8000;8;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Urubamba;JUPECUUR;Jurisdiccion;1753;1753;49700;800;28000;35;;400;3200;8;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Cotabamba;JUPECUCB;Jurisdiccion;1753;1753;89000;1600;56000;35;;800;6400;8;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Paucartambo;JUPECUPT;Jurisdiccion;1753;1753;59600;1000;35000;35;;600;4800;8;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Andahuailas;JUPEHUAH;Jurisdiccion;1753;1753;110500;2000;64000;32;;1000;8000;8;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Chumbibilcas;JUPECUCH;Jurisdiccion;1753;1753;85800;1500;52500;35;;800;6400;8;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Canas y Canches;JUPECUTI;Jurisdiccion;1753;1753;112500;2000;64000;32;;1000;8000;8;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Azángaro;JUCCPUAZ;Jurisdiccion;1753;1753;114500;2000;64000;32;;1000;8000;8;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Lampa;JUCCPULA;Jurisdiccion;1753;1753;160000;2500;80000;32;;2000;16000;8;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Carabaya;JUCCPUCA;Jurisdiccion;1753;1753;82800;1500;48000;32;;800;6400;8;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Tarija y Chichas;JUCCPOTA;Jurisdiccion;1753;1753;83350;1500;30000;20;;1500;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Lipes;JUCCPOLI;Jurisdiccion;1753;1753;19800;200;4000;20;;200;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Atacama;JUCCPOAT;Jurisdiccion;1753;1753;24650;500;10500;21;;200;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Pilaya y Paspaya;JUCCCCPP;Jurisdiccion;1753;1753;37400;500;11000;22;;500;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Porco;JUCCPOPR;Jurisdiccion;1753;1753;76365;1400;32200;23;;400;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Chayanta;JUCCPOCY;Jurisdiccion;1753;1753;92665;2000;66000;33;;800;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Misque;JUCCCBMI;Jurisdiccion;1753;1753;11717;100;2400;24;;300;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Yamapares;JUCCCCYA;Jurisdiccion;1753;1753;16567;200;4600;23;;200;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Tomina;JUCCCCTO;Jurisdiccion;1753;1753;31067;400;9600;24;;400;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Cochabamba;JUCCCBCB;Jurisdiccion;1753;1753;186675;2000;28000;14;;4000;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Carangas;JUCCCCCA;Jurisdiccion;1753;1753;84825;700;17500;25;;600;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Paria;JUCCCCPA;Jurisdiccion;1753;1753;50200;800;20800;26;;500;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Oruro;JUCCCCOR;Jurisdiccion;1753;1753;35527;200;5200;26;;500;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Sicasica;JUCCLPSI;Jurisdiccion;1753;1753;226750;4000;108000;27;;2700;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Berenguela;JUCCLPPA;Jurisdiccion;1753;1753;96505;2000;54000;27;;600;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Omasuyo;JUCCLPOM;Jurisdiccion;1753;1753;96505;2000;54000;27;;600;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+La Paz;JUCCLPLP;Jurisdiccion;1753;1753;95990;1000;27000;27;;500;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Larecaja;JUCCLPLA;Jurisdiccion;1753;1753;114634.99999999999;2000;56000;28;;800;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Chucuito;JUCCPUCH;Jurisdiccion;1753;1753;101730;1500;43500;29;;1000;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII
+Paucarcolla;JUCCPUHU;Jurisdiccion;1753;1753;102880;2000;58000;29;;800;;;Alfredo Moreno Cebrián, El corregidor de indios y la economía peruana en el siglo XVIII

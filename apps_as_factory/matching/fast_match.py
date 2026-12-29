@@ -20,13 +20,26 @@ from .disambiguation import _input_core, _candidate_matches_core
 # actual outcome, so a generous prefilter does not by itself create matches.
 FUZZY_PREFILTER_THRESHOLD = 80   # fuzz.ratio cutoff on whole tokens
 FUZZY_PREFILTER_MIN_LEN = 4      # only expand tokens of at least this length
+
+# A place is only adopted automatically when the names are alike as a WHOLE
+# (0-100, see _name_likeness), not when one is merely contained in the other.
+WHOLE_NAME_THRESHOLD = 80
 COMMON_PREFILTER_TOKENS = {"santa", "san", "santo", "nuestra", "senora", "maria"}
+
+
+def _level_columns(columns, level) -> list:
+    """Gazetteer columns that name the territory at ``level``.
+
+    <level>_nombre is ignored: despite its name it holds the modern name of the
+    PLACE, so "Santiago" would match a village in the territory of Arequipa."""
+    return [c for c in columns if level in c and not c.startswith("ref_")
+            and not c.endswith("_nombre")]
 
 
 def territorial_columns(ref_df: pd.DataFrame) -> list:
     """Gazetteer columns that belong to any territorial level."""
-    return [c for c in ref_df.columns if not c.startswith("ref_")
-            and any(level in c for level, _ in _TERRITORY_LEVELS)]
+    wanted = {c for level, _ in _TERRITORY_LEVELS for c in _level_columns(ref_df.columns, level)}
+    return [c for c in ref_df.columns if c in wanted]
 
 
 def collapse_reference(ref_df: pd.DataFrame, logger=None) -> pd.DataFrame:
@@ -162,6 +175,26 @@ def get_candidates(clean_label: str, ref_df: pd.DataFrame, ref_index: dict,
     
     return candidates
 
+
+def _name_likeness(label, ref_row):
+    """0-100: how alike the names are as a whole (best of label, nombre, variants).
+    Unlike partial_ratio, a name contained in a longer one ("Valle" in "Valle de
+    los Chillos") is not alike. Saints and articles may be missing on either side."""
+    def forms(name):
+        clean = clean_toponym(name)
+        return clean, clean.replace(" ", ""), _input_core(name)
+
+    wanted = forms(label)
+    best = 0
+    for col in ("lugar_label", "lugar_nombre", "lugar_variantes"):
+        value = ref_row.get(col)
+        if pd.isna(value):
+            continue
+        for name in str(value).split("@"):
+            best = max([best] + [fuzz.ratio(a, b) for a, b in zip(wanted, forms(name)) if a and b])
+    return best
+
+
 def _fold(text):
     """Lower-cased, without accents: "Vélez" and "Velez" are the same name."""
     text = unicodedata.normalize("NFD", str(text).lower())
@@ -242,7 +275,7 @@ def _input_value_at_level(row, level, possible_fields):
 
 
 def _gazetteer_values_at_level(ref_row, level):
-    ref_cols = [c for c in ref_row.index if level in c and not c.startswith("ref_")]
+    ref_cols = _level_columns(ref_row.index, level)
     vals = [str(ref_row[c]).strip() for c in ref_cols
             if pd.notna(ref_row[c]) and str(ref_row[c]).strip()]
     if level == "region":
@@ -293,7 +326,7 @@ def _level_blob(ref_df: pd.DataFrame, level: str) -> pd.Series:
     blob = cache.get(level)
     if blob is not None and len(blob) == len(ref_df):
         return blob
-    cols = [c for c in ref_df.columns if level in c and not c.startswith("ref_")]
+    cols = _level_columns(ref_df.columns, level)
     if cols and level == "region":
         # Canonicalise region to the code so the context prefilter matches the
         # code-based input value (region_to_code handles code OR verbose name).
@@ -387,7 +420,7 @@ def _all_territory_blob(ref_df):
         return blob
     cols = []
     for level, _ in _TERRITORY_LEVELS:
-        cols += [c for c in ref_df.columns if level in c and not c.startswith("ref_")]
+        cols += _level_columns(ref_df.columns, level)
     cols = list(dict.fromkeys(cols))
     if cols:
         blob = _fold_series(ref_df[cols].replace("nan", "").fillna("")
@@ -643,8 +676,13 @@ def territory_detail(row, ref_row):
     return ("", "")
 
 
-def match_batch(input_df, ref_df, ref_index, saints_list, start=0, end=None, logger=None, debug_logger=None, target_labels=None, constraints=None):
-    """Match a batch of input rows against the reference gazetteer."""
+def match_batch(input_df, ref_df, ref_index, saints_list, start=0, end=None, logger=None, debug_logger=None, target_labels=None, constraints=None, original_df=None):
+    """Match a batch of input rows against the reference gazetteer.
+
+    original_df: the rows as the user wrote them (same index as input_df), when
+    input_df has territorial fields blanked for a relaxed pass. Automatic
+    adoption is always judged against these, never against the blanked rows.
+    """
     results = []
     subset = input_df.iloc[start:end] if end else input_df
     ref_vocab = list(ref_index.keys())  # for the relaxed fuzzy prefilter
@@ -662,6 +700,7 @@ def match_batch(input_df, ref_df, ref_index, saints_list, start=0, end=None, log
         try:
             label = str(row.get("ref_Label", "")).strip()
             row_id = row.get("rowID")
+            full_row = row if original_df is None else original_df.loc[idx]
             
             label_cleaned = clean_toponym(label)
             is_target = label.lower() in target_labels
@@ -913,7 +952,7 @@ def match_batch(input_df, ref_df, ref_index, saints_list, start=0, end=None, log
                     saint_status, toponym_type, score_val = compare_toponyms(label_cleaned, ref_row, saints_list)
 
                 # The label is the whole name too ("Salta", whose nombre is
-                # "Salta del Tucuman"): identical, though second to a nombre match.
+                # "Salta del Tucuman"): as identical as a nombre match.
                 label_match = (not nombre_match and clean_toponym(
                     str(ref_row.get("lugar_label", "") or "")) == label_cleaned)
                 if label_match:
@@ -928,6 +967,11 @@ def match_batch(input_df, ref_df, ref_index, saints_list, start=0, end=None, log
 
                 level, match_type, had_mismatch = territory_match(row, ref_row)
                 territory_value = f"{level}_{match_type}" if level else ""
+                # Does the place contradict the smallest territory the user's
+                # row names (and the gazetteer knows)? Then never auto-adopt.
+                fine_mismatch = had_mismatch or (
+                    full_row is not row
+                    and territory_detail(full_row, ref_row)[1] == "mismatch")
                 phase = decide_phase_outcome(toponym_type, saint_status, cat_status, score / 100)
 
                 # A "saint-only" agreement rests ONLY on the shared saint
@@ -993,10 +1037,12 @@ def match_batch(input_df, ref_df, ref_index, saints_list, start=0, end=None, log
                     "lugar_label": ref_row.get("lugar_label", ""),
                     "lugar_partido_generico": ref_row.get("lugar_partido_generico", ""),
                     "lugar_provincia_generica": ref_row.get("lugar_provincia_generica", ""),
-                    # 2 = whole nombre, 1 = whole label, 0 = anything less.
-                    "identical": 2 if nombre_match else int(label_match and not is_saint_only),
+                    "identical": nombre_match or (label_match and not is_saint_only),
+                    "whole_name": (nombre_match or label_match
+                                   or _name_likeness(label, ref_row) >= WHOLE_NAME_THRESHOLD),
                     "saint_only": is_saint_only,
                     "had_mismatch": had_mismatch,
+                    "fine_level_mismatch": fine_mismatch,
                 })
 
             # Aggregate mismatch flag across all candidates before any filtering
@@ -1095,10 +1141,11 @@ def match_batch(input_df, ref_df, ref_index, saints_list, start=0, end=None, log
                         logger.info(f"  No territorial filtering applied (no input territorial data)")
 
             # --- Name priority WITHIN the surviving (territory-consistent) set ---
-            # A nombre match outranks a label match: Lima the city, not a hamlet
-            # labelled Lima.
-            best_name = max((r.get("identical", 0) for r in row_candidates), default=0)
-            identical = [r for r in row_candidates if best_name and r["identical"] == best_name]
+            # Every namesake in the territory stays, whether nombre or label is the
+            # identical one: "Chota" is also the label of Todos Santos de Chota.
+            # Several of them are for the user to decide (disambiguation lists a
+            # nombre match first).
+            identical = [r for r in row_candidates if r["identical"]]
             # Among identical names, one filed at the level the input names beats
             # one found through the partido / jurisdiccion counterpart.
             own_level = [r for r in identical if "_via_" not in r["territories_match"]]
@@ -1128,7 +1175,9 @@ def match_batch(input_df, ref_df, ref_index, saints_list, start=0, end=None, log
             # Candidate threshold relaxes to 0.80 when the territory matches (a
             # near-miss spelling in the CORRECT territory is a real candidate),
             # 0.85 otherwise. Auto-adopt requires a strong (>=0.90), UNAMBIGUOUS
-            # hit in the correct territory; saint-only never auto-adopts.
+            # hit in the correct territory; saint-only never auto-adopts, nor does
+            # a place outside the smallest territory the user's row names, nor one
+            # whose name is only a part of the user's (or the reverse).
             def _meets_candidate(r):
                 sc = r["fuzzy_score"] / 100.0
                 thr = 0.80 if bool(r["territories_match"]) else 0.85
@@ -1140,6 +1189,8 @@ def match_batch(input_df, ref_df, ref_index, saints_list, start=0, end=None, log
                     saint_ok
                     and bool(r["territories_match"])
                     and not r.get("saint_only", False)
+                    and not r["fine_level_mismatch"]
+                    and r["whole_name"]
                     and (r["fuzzy_score"] / 100.0) >= 0.90
                 )
 
@@ -1147,6 +1198,7 @@ def match_batch(input_df, ref_df, ref_index, saints_list, start=0, end=None, log
                 r["phase_1a_outcome"] = outcome
                 r.pop("identical", None)
                 r.pop("saint_only", None)
+                r.pop("whole_name", None)
                 r.pop("had_mismatch", None)
                 return r
 

@@ -10,10 +10,14 @@ year and at the chosen level:
   pueblos    indigenous peoples of that year (points)
 All but the places come from the same ArcGIS Online account as the shapes.
 """
+import gzip
+import json
 import threading
 import time
+from collections import OrderedDict
+from concurrent.futures import Future
 
-from flask import abort, jsonify
+from flask import Response, abort, jsonify, request
 
 from i18n import resolve_locale, vt
 from . import bp
@@ -76,23 +80,69 @@ def _load_places():
 _places = _load_places()
 
 
-# --- Shape: cached, since every part of the map needs it --------------------
-_shapes = {}
-_shapes_lock = threading.Lock()
+# --- Cache: what comes from ArcGIS Online, in memory only -------------------
+class _Cache:
+    """JSON values, kept compressed for an hour. Over `limit` bytes the entries unused
+    for longest go. Requests for the same key at the same time share one fetch."""
+    OVERHEAD = 500            # rough cost of an entry besides its data
+
+    def __init__(self, limit):
+        self.limit, self.size = limit, 0
+        self._entries = OrderedDict()         # key -> (time, gzipped JSON)
+        self._running = {}                    # key -> Future of the fetch under way
+        self._lock = threading.Lock()
+
+    def _drop(self, key):
+        self.size -= len(self._entries.pop(key)[1]) + self.OVERHEAD
+
+    def zipped(self, key, make):
+        """gzipped JSON of make(), from the cache if possible. Errors are not kept."""
+        with self._lock:
+            hit = self._entries.get(key)
+            if hit and time.time() - hit[0] < _CACHE_SECONDS:
+                self._entries.move_to_end(key)
+                return hit[1]
+            running = self._running.get(key)
+            if running is None:
+                mine = self._running[key] = Future()
+        if running is not None:
+            return running.result()           # also raises the error of that fetch
+        try:
+            data = gzip.compress(json.dumps(make(), separators=(',', ':')).encode('utf-8'), 6)
+        except BaseException as exc:
+            with self._lock:
+                del self._running[key]
+            mine.set_exception(exc)
+            raise
+        with self._lock:
+            del self._running[key]
+            if key in self._entries:
+                self._drop(key)
+            self._entries[key] = (time.time(), data)
+            self.size += len(data) + self.OVERHEAD
+            while self.size > self.limit:
+                self._drop(next(iter(self._entries)))
+        mine.set_result(data)
+        return data
+
+    def get(self, key, make):
+        return json.loads(gzip.decompress(self.zipped(key, make)))
 
 
-def _shape(entidad_id, level, year):
-    key = (entidad_id, level, year)
-    with _shapes_lock:
-        hit = _shapes.get(key)
-    if hit and time.time() - hit[0] < _CACHE_SECONDS:
-        return hit[1]
-    shape = _fetch_shape(entidad_id, level, year, preview=True)
-    with _shapes_lock:
-        if len(_shapes) >= 40:
-            del _shapes[min(_shapes, key=lambda k: _shapes[k][0])]
-        _shapes[key] = (time.time(), shape)
-    return shape
+_cache = _Cache(25 * 1024 * 1024)
+
+
+def _shape(*where):
+    """The shape (entidad_id, level, year) as a FeatureCollection."""
+    return _cache.get(('shape',) + where, lambda: _fetch_shape(*where, preview=True))
+
+
+def _map_bounds(*where):
+    """Bounds of the map around that shape, None if there is no shape."""
+    def make():
+        shape = _shape(*where)
+        return _bounds(shape) if shape['features'] else None
+    return _cache.get(('bounds',) + where, make)
 
 
 def _rings(shape):
@@ -191,6 +241,17 @@ def _peoples(bounds, year):
     return found
 
 
+def _layer_data(part, bounds, year):
+    if part == 'agua':
+        return {'rivers': _query(_EXTRA_SERVICE, _RIOS, bounds, 'NAME'),
+                'lakes': _query(_EXTRA_SERVICE, _LAGOS, bounds, 'Name')}
+    if part == 'obispados':
+        return {'dioceses': _query(SHAPES_SERVICE, _LAYER['obispado'], bounds, 'Label', _in_year(year))}
+    if part == 'fronteras':
+        return {'frontiers': _frontiers(bounds, year)}
+    return {'peoples': _peoples(bounds, year)}
+
+
 @bp.route('/territory/<territory_id>/mapa/<part>')
 def territory_map_data(territory_id, part):
     if territory_id not in _entidad_by_id or part not in _PARTS:
@@ -198,27 +259,25 @@ def territory_map_data(territory_id, part):
     wanted = _shape_request()
     if wanted is None:
         return jsonify({'error': 'request'}), 400
-    level, year = wanted
+    where = (territory_id,) + wanted
+    year = wanted[1]
     try:
-        shape = _shape(territory_id, level, year)
-        if not shape['features']:
+        bounds = _map_bounds(*where)
+        if bounds is None:
             return jsonify({'error': 'empty'}), 404
-        bounds = _bounds(shape)
         if part == 'base':
-            data = {'shape': [f['geometry'] for f in shape['features']], 'bounds': bounds,
-                    'places': _places_around(shape, year, bounds)}
-        elif part == 'agua':
-            data = {'rivers': _query(_EXTRA_SERVICE, _RIOS, bounds, 'NAME'),
-                    'lakes': _query(_EXTRA_SERVICE, _LAGOS, bounds, 'Name')}
-        elif part == 'obispados':
-            data = {'dioceses': _query(SHAPES_SERVICE, _LAYER['obispado'], bounds, 'Label', _in_year(year))}
-        elif part == 'fronteras':
-            data = {'frontiers': _frontiers(bounds, year)}
+            shape = _shape(*where)
+            response = jsonify({'shape': [f['geometry'] for f in shape['features']], 'bounds': bounds,
+                                'places': _places_around(shape, year, bounds)})
         else:
-            data = {'peoples': _peoples(bounds, year)}
+            data = _cache.zipped((part,) + where, lambda: _layer_data(part, bounds, year))
+            if 'gzip' in request.accept_encodings:       # sent as it is kept
+                response = Response(data, mimetype='application/json')
+                response.headers['Content-Encoding'] = 'gzip'
+            else:
+                response = Response(gzip.decompress(data), mimetype='application/json')
     except ShapeServiceError:
         return jsonify({'error': 'service'}), 502
-    response = jsonify(data)
     response.headers['Cache-Control'] = 'private, max-age={}'.format(_CACHE_SECONDS)
-    response.headers['Vary'] = 'Cookie'
+    response.headers['Vary'] = 'Cookie, Accept-Encoding'
     return response

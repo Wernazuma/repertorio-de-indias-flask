@@ -325,7 +325,9 @@ def match_phase_1b(prefix):
     The same strict territory_match rules apply at every step: a mismatch
     on the finest still-present field relegates that candidate immediately.
     A row stops at the first step that yields non-relegated results.
-    Rows with no result after all steps remain relegated.
+    Rows with no result after all steps remain relegated. A place that
+    contradicts the smallest territory of the ORIGINAL row is only ever offered
+    as a candidate (match_batch judges that against original_df).
     """
     upload_dir = UPLOAD_DIR
     processing_path = os.path.join(upload_dir, f"{prefix}_processing.csv")
@@ -368,26 +370,15 @@ def match_phase_1b(prefix):
                     modified[field] = None
 
             batch = match_batch(modified, ref, ref_index, saints, logger=logger,
-                                 constraints=constraints)
+                                 constraints=constraints, original_df=input_rows)
             valid = [r for r in batch if r.get("phase_1a_outcome") != "relegated"]
 
             if valid:
-                # Check if the original 1a-relegated row had a fine-level territory mismatch.
-                # If so, even a successful 1b match must not become auto_adopt —
-                # the input's fine-level field contradicts the gazetteer.
-                orig_rows = processing_df[processing_df["rowID"] == row_id]
-                had_fine_mismatch = False
-                if not orig_rows.empty:
-                    raw = orig_rows.iloc[0].get("fine_level_mismatch", False)
-                    had_fine_mismatch = str(raw).strip().lower() in ("true", "1")
-
                 for r in valid:
                     r["phase_1b_step"] = step["label"]
                     # fix fuzzy_score scale
                     if r.get("fuzzy_score") is not None:
                         r["fuzzy_score"] = round(r["fuzzy_score"] / 100, 3)
-                    if had_fine_mismatch and r.get("phase_1a_outcome") == "auto_adopt":
-                        r["phase_1a_outcome"] = "candidate"
                 new_results.extend(valid)
                 fixed_ids.append(row_id)
                 logger.info(f"  rowID={row_id}: found at step '{step['label']}'")

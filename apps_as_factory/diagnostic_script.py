@@ -166,7 +166,7 @@ def diagnose_row(prefix, row_number):
         print("⚠ ref_Label is empty or NaN!")
     
     # Check if any polygon columns exist
-    polygon_cols = ["polygon_label", "polygon_nombre", "polygon_variantes"]
+    polygon_cols = ["polygon_label", "polygon_variantes"]
     missing_cols = [col for col in polygon_cols if col not in gazetteer_df.columns]
     if missing_cols:
         print(f"⚠ Missing polygon columns in gazetteer: {missing_cols}")

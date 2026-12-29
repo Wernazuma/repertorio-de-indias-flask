@@ -20,4 +20,4 @@ ENV PATH="$VIRTUAL_ENV/bin:$PATH"
 RUN pip install -r requirements.txt
 RUN pip install waitress
 
-CMD ["waitress-serve", "--port", "8000", "--call", "app:create_app"]
+CMD ["waitress-serve", "--port", "8000", "--threads", "16", "--call", "app:create_app"]
