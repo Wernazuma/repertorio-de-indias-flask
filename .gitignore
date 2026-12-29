@@ -36,3 +36,8 @@ apps_as_factory/data/mapas_base_web/
 # Large additional-data source table kept in the ARCA-data repo, not here (35 MB)
 apps_as_factory/data/datos_adicionales/Cuentas_generales.csv
 
+# Gazetteer-build source table kept in the ARCA-data repo, not here (51 MB).
+# The running app uses the derived reference_gazetteer.csv (tracked); espartede.csv
+# is only the offline "11create reference gazetteer" build input + diagnostic_script.
+apps_as_factory/data/espartede.csv
+
