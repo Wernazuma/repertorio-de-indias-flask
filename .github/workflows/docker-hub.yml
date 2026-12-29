@@ -57,7 +57,7 @@ jobs:
     env:
       LIGHTSAIL_SERVICE: ${{ vars.LIGHTSAIL_SERVICE }}
       APP_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/hgis-indias-app:${{ github.sha }}
-      PROXY_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/hgis-indias-proxy:${{ github.sha }}
+      PROXY_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/hgis-indias-nginx:${{ github.sha }}
     steps:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v6
