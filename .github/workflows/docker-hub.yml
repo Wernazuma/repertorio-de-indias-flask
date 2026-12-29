@@ -28,7 +28,9 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: '{{defaultContext}}:apps_as_factory'
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/hgis-indias-app:latest
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/hgis-indias-app:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/hgis-indias-app:${{ github.sha }}
           push: true
           provenance: true
           sbom: true
@@ -37,22 +39,25 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: '{{defaultContext}}:nginx_proxy'
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/hgis-indias-nginx:latest
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/hgis-indias-nginx:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/hgis-indias-nginx:${{ github.sha }}
           push: true
           provenance: true
           sbom: true
 
   deploy:
     needs: build
-    if: vars.ECS_DEPLOY_ENABLED == 'true'
+    if: vars.LIGHTSAIL_DEPLOY == 'true'
     runs-on: ubuntu-latest
     concurrency:
-      group: ecs-deploy
+      group: lightsail-deploy
     permissions:
       id-token: write
     env:
-      ECS_CLUSTER: ${{ vars.ECS_CLUSTER }}
-      ECS_SERVICE: ${{ vars.ECS_SERVICE }}
+      LIGHTSAIL_SERVICE: ${{ vars.LIGHTSAIL_SERVICE }}
+      APP_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/hgis-indias-app:${{ github.sha }}
+      PROXY_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/hgis-indias-proxy:${{ github.sha }}
     steps:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v6
@@ -61,8 +66,36 @@ jobs:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
 
-      - name: Update ECS service
+      - name: Deploy to Lightsail
         run: |
-          aws ecs update-service --cluster "$ECS_CLUSTER" --service "$ECS_SERVICE" \
-            --force-new-deployment --no-cli-pager
-          aws ecs wait services-stable --cluster "$ECS_CLUSTER" --services "$ECS_SERVICE"
+          cat > deployment.json <<EOF
+          {
+            "serviceName": "$LIGHTSAIL_SERVICE",
+            "containers": {
+              "flask-app": {"image": "$APP_IMAGE"},
+              "nginx-proxy": {
+                "image": "$PROXY_IMAGE",
+                "ports": {"80": "HTTP"}
+              }
+            },
+            "publicEndpoint": {
+              "containerName": "nginx-proxy",
+              "containerPort": 80,
+              "healthCheck": {"path": "/health-check"}
+            }
+          }
+          EOF
+          version=$(aws lightsail create-container-service-deployment \
+            --cli-input-json file://deployment.json \
+            --query containerService.nextDeployment.version --output text)
+
+          for _ in $(seq 60); do
+            state=$(aws lightsail get-container-service-deployments \
+              --service-name "$LIGHTSAIL_SERVICE" \
+              --query "deployments[?version==\`$version\`].state" --output text)
+            echo "Deployment $version: $state"
+            [ "$state" = ACTIVE ] && exit 0
+            [ "$state" = FAILED ] && exit 1
+            sleep 15
+          done
+          exit 1
